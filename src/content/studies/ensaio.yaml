@@ -1,0 +1,10 @@
+name:
+  en: "Ensaio: real-time audio with AI"
+  pt-br: "Ensaio: áudio em tempo real com IA"
+goal:
+  en: Measure whether an app can change the guitar tone in the middle of a song, and design a tone advisor built with an LLM.
+  pt-br: Medir se um app consegue trocar o timbre da guitarra no meio da música, e desenhar um conselheiro de timbre feito com LLM.
+status: in-progress
+start: 2026-11
+links:
+  project: ensaio

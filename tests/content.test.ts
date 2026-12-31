@@ -102,7 +102,7 @@ describe("content in files", { concurrency: true }, () => {
 
   test("a study shows the texts that came from it, without repeating the link", async () => {
     const { studies } = await contentOf(await example);
-    const study = studies.find(({ id }) => id === "spec-driven-development-with-ai-agents");
+    const study = studies.find(({ id }) => id === "out-of-the-rabbit-hole");
     assert.deepEqual(study?.links.texts, ["example-study-note"]);
   });
 
@@ -261,13 +261,10 @@ describe("content in files", { concurrency: true }, () => {
   test("a completed study without the end month stops the build", async () => {
     const built = await build({
       write: {
-        "studies/spec-driven-development-with-ai-agents.yaml": STUDY.replace(
-          "in-progress",
-          "completed",
-        ),
+        "studies/out-of-the-rabbit-hole.yaml": STUDY.replace("in-progress", "completed"),
       },
     });
-    assertStopped(built, /studies\/spec-driven-development-with-ai-agents\.yaml/, /end/);
+    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /end/);
   });
 
   test("a role without achievements stops the build", async () => {
@@ -304,32 +301,28 @@ describe("content in files", { concurrency: true }, () => {
   test("a study linked to a text that does not exist stops the build", async () => {
     const built = await build({
       write: {
-        "studies/spec-driven-development-with-ai-agents.yaml": `${STUDY}links:\n  texts: [no-such-text]\n`,
+        "studies/out-of-the-rabbit-hole.yaml": `${STUDY}links:\n  texts: [no-such-text]\n`,
       },
     });
-    assertStopped(built, /studies\/spec-driven-development-with-ai-agents\.yaml/, /no-such-text/);
+    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /no-such-text/);
   });
 
   test("a study linked to a project that does not exist stops the build", async () => {
     const built = await build({
       write: {
-        "studies/spec-driven-development-with-ai-agents.yaml": `${STUDY}links:\n  project: no-such-project\n`,
+        "studies/out-of-the-rabbit-hole.yaml": `${STUDY}links:\n  project: no-such-project\n`,
       },
     });
-    assertStopped(
-      built,
-      /studies\/spec-driven-development-with-ai-agents\.yaml/,
-      /no-such-project/,
-    );
+    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /no-such-project/);
   });
 
   test("a study linked to a research item that does not exist stops the build", async () => {
     const built = await build({
       write: {
-        "studies/spec-driven-development-with-ai-agents.yaml": `${STUDY}links:\n  research: [no-such-item]\n`,
+        "studies/out-of-the-rabbit-hole.yaml": `${STUDY}links:\n  research: [no-such-item]\n`,
       },
     });
-    assertStopped(built, /studies\/spec-driven-development-with-ai-agents\.yaml/, /no-such-item/);
+    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /no-such-item/);
   });
 
   // Validation: a project or a study that exists in one language and is
@@ -347,23 +340,20 @@ describe("content in files", { concurrency: true }, () => {
   test("a study missing in one language stops the build", async () => {
     const built = await build({
       write: {
-        "studies/spec-driven-development-with-ai-agents.yaml": STUDY.replace(
-          "  en: A test goal.\n",
-          "",
-        ),
+        "studies/out-of-the-rabbit-hole.yaml": STUDY.replace("  en: A test goal.\n", ""),
       },
     });
-    assertStopped(built, /studies\/spec-driven-development-with-ai-agents\.yaml/, /goal/, /en/);
+    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /goal/, /en/);
   });
 
   test("the link of a study to a draft is left out of the published build", async () => {
     const built = await build({
       write: {
-        "studies/spec-driven-development-with-ai-agents.yaml": `${STUDY}links:\n  texts: [example-draft, example-study-note]\n`,
+        "studies/out-of-the-rabbit-hole.yaml": `${STUDY}links:\n  texts: [example-draft, example-study-note]\n`,
       },
     });
     const { studies } = await contentOf(built);
-    const study = studies.find(({ id }) => id === "spec-driven-development-with-ai-agents");
+    const study = studies.find(({ id }) => id === "out-of-the-rabbit-hole");
     assert.deepEqual(study?.links.texts, ["example-study-note"]);
   });
 });

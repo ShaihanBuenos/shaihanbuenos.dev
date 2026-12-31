@@ -391,7 +391,10 @@ describe("the research items come from the content", { concurrency: true }, () =
   });
 
   // A copy without the thesis. No study of the repo links to it.
-  const withoutThesis = build({ remove: [`research/${THESIS_ID}.yaml`] });
+  // The study that leads to the thesis goes with it.
+  const withoutThesis = build({
+    remove: [`research/${THESIS_ID}.yaml`, "studies/llms-in-hypertension-care.yaml"],
+  });
 
   test("deleting the thesis file takes its item away, and the page stands with the paper alone", async () => {
     const built = await withoutThesis;

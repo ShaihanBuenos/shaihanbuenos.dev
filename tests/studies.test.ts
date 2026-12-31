@@ -318,7 +318,7 @@ test("no link of the study list of the repo leaves the site", async () => {
 });
 
 // The study the example study note came from: a study in progress.
-const NOTE_STUDY = "spec-driven-development-with-ai-agents";
+const NOTE_STUDY = "out-of-the-rabbit-hole";
 
 // The example study note names a study in progress as the study it came
 // from, and the file of the study does not list it. It has no translation.
@@ -355,10 +355,7 @@ describe("the studies come from the content", { concurrency: true }, () => {
   // year between. Two drafts are linked to studies: one names its study, the
   // other is listed by one.
   const changed = build({
-    remove: [
-      "studies/react-and-typescript.yaml",
-      "studies/prompt-evaluation-for-structured-outputs.yaml",
-    ],
+    remove: ["studies/ensaio.yaml", "studies/llms-in-hypertension-care.yaml"],
     write: {
       "pages/en.yaml": PAGES,
       "lists/studies.yaml": "checkedOn: 2025-04\n",
@@ -383,7 +380,7 @@ describe("the studies come from the content", { concurrency: true }, () => {
         "status: completed\nstart: 2021-10\nend: 2022-03\n",
       ),
       "texts/draft-from-study/text.yaml":
-        "publishedOn: 2026-07-01\ntype: study-note\ntopics: [ai]\noriginalLanguage: en\nstudy: spec-driven-development-with-ai-agents\ndraft: true\n",
+        "publishedOn: 2026-07-01\ntype: study-note\ntopics: [ai]\noriginalLanguage: en\nstudy: out-of-the-rabbit-hole\ndraft: true\n",
       "texts/draft-from-study/en.md":
         "---\ntitle: Draft from a study\nsummary: Summary.\nslug: draft-from-a-study\n---\n\nBody.\n",
     },

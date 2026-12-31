@@ -192,12 +192,10 @@ test("a text that came from a study names it, with a link to the study on the st
   const page = await examplePage(TEXT.en("example-study-note-without-translation"));
   const study = element(page.slice(page.indexOf('<div class="prose">')), "dl");
   assert.equal(textOf(element(study, "dt")), "source study");
-  assert.deepEqual(hrefsOf(study), ["/studies#spec-driven-development-with-ai-agents"]);
+  assert.deepEqual(hrefsOf(study), ["/studies#out-of-the-rabbit-hole"]);
   // The name of the study, as the study list shows it.
   const studies = await examplePage("studies.html");
-  const name = textOf(
-    element(element(studies, "article", "spec-driven-development-with-ai-agents"), "h3"),
-  );
+  const name = textOf(element(element(studies, "article", "out-of-the-rabbit-hole"), "h3"));
   assert.ok(name.length > 0);
   assert.equal(textOf(element(study, "dd")), name);
 });
