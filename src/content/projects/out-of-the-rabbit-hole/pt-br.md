@@ -1,5 +1,5 @@
 ---
-whatItIs: "Um app pessoal de finanças, que roda só na minha máquina: lê faturas, extratos e contracheques com IA e mostra para onde o dinheiro vai."
+whatItIs: "Um app pessoal de finanças que lê faturas, extratos e contracheques com IA e mostra para onde o dinheiro vai."
 description: "A história do Out of the Rabbit Hole: um app pessoal de finanças que lê documentos com IA, e as decisões de engenharia por trás dele."
 ---
 
@@ -19,7 +19,7 @@ description: "A história do Out of the Rabbit Hole: um app pessoal de finanças
 
 **A escolha.** As restrições `CHECK` do banco são geradas a partir dos tipos de união do TypeScript. Uma função auxiliar, conferida na compilação, faz a construção falhar se faltar algum membro de uma união.
 
-**O que foi descartado.** Escrever as restrições à mão no SQL e contar com a revisão para manter as duas listas iguais.
+**O que foi descartado.** Conferir os valores só no app, que ignoraria o que não cabe nos tipos. O banco e as telas discordariam até alguém corrigir o registro.
 
 ### A IA propõe, e eu aceito
 

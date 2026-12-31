@@ -1,5 +1,5 @@
 ---
-whatItIs: "A personal finance app that runs only on my own machine: it reads card statements, bank statements and payslips with AI and shows where the money goes."
+whatItIs: "A personal finance app that reads card statements, bank statements and payslips with AI and shows where the money goes."
 description: "The story of Out of the Rabbit Hole: a personal finance app that reads documents with AI, and the engineering decisions behind it."
 ---
 
@@ -19,7 +19,7 @@ description: "The story of Out of the Rabbit Hole: a personal finance app that r
 
 **The choice.** The `CHECK` constraints of the database are generated from the TypeScript union types. A helper, checked at compile time, makes the build fail if any member of a union is missing.
 
-**What was ruled out.** Writing the constraints by hand in SQL and counting on review to keep the two lists the same.
+**What was ruled out.** Checking the values only in the app, which would skip whatever does not fit the types. The database and the screens would disagree until someone fixed the record.
 
 ### The AI proposes, and I accept
 
