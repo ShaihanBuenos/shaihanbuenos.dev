@@ -13,7 +13,7 @@ common:
 
 home:
   name: Home
-  description: "The site of Shaihan Buenos, a software engineer focused on backend and AI: projects, research and experience."
+  description: "The site of Shaihan Buenos, a software engineer focused on backend and AI: projects, writing, research and experience."
   label: Software Engineer focused on backend and AI
   intro: I build backend services and systems that use LLMs.
   # The blocks of the floor plan: the title of each one and, where the caption
@@ -62,6 +62,8 @@ writing:
     ai: AI
     career: career
     academic: academic
+  # What the list says while no text is published.
+  empty: I haven't published any text yet. For now, the project stories tell the decisions behind each project.
   # The link that closes the page of a text and leads back to the list.
   all: All texts
   # Comes before the date of the content revision of a text.

@@ -19,7 +19,7 @@ _Evitar_: post; artigo, quando se quer dizer qualquer texto
 _No código_: text (`Text`, `texts/`)
 
 **Lançamento**:
-A primeira vez que o site vai ao ar, o que só acontece com todas as seções prontas. A de Textos pode faltar: ela entra com o primeiro texto. Depois dele, cada texto novo é uma publicação, não um lançamento.
+A primeira vez que o site vai ao ar, o que só acontece com todas as seções prontas. A de Textos pode estar vazia: ela se enche com o tempo. Depois dele, cada texto novo é uma publicação, não um lançamento.
 _Evitar_: go-live; deploy (é o envio de cada nova versão)
 _No código_: launch
 

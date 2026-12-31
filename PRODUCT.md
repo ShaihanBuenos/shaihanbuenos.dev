@@ -53,7 +53,7 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 - A página inicial é um resumo: abertura, chamada do paper, projetos, textos recentes e bio.
 - Sobre reúne a bio, a experiência, a formação e o contato.
 - Menu: Projetos · Textos · Pesquisa · Sobre, mais o botão de idioma ("EN" e "PT"), no canto superior direito.
-- Textos só aparece quando há um texto publicado. Até lá, o site não fala dela: nem no menu, nem no Início, nem num feed.
+- Textos está no menu desde o lançamento. Enquanto não há texto, a página diz isso numa frase e leva aos projetos.
 
 **Regra de edição:** editar o site tem de ser fácil. Trocar um texto, um estado ou uma conquista é mudar um arquivo de conteúdo, não código de página. A ordem de qualquer lista é conteúdo. Acrescentar ou tirar um projeto ou um texto é criar ou apagar um arquivo.
 
@@ -80,7 +80,7 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 - **Rótulo:** "Engenheiro de software com foco em backend e IA"; em inglês, "Software Engineer focused on backend and AI". "Full stack" não aparece.
 - **Frase de apresentação:** "Construo serviços de backend e sistemas que usam LLMs."; em inglês, "I build backend services and systems that use LLMs."
 - **Voz:** primeira pessoa, frases diretas, sem anos de experiência e sem promessa de ritmo de publicação.
-- **Marcas dos projetos:** cada projeto tem uma marca desenhada, tipo logo, no mesmo estilo. As três direções aceitas: duas orelhas saindo de uma toca (Out of the Rabbit Hole), o "ô" com duas linhas que viram um ponto (Betô) e uma palheta com o sinal de repetição (Ensaio).
+- **Marcas dos projetos:** cada projeto tem uma marca desenhada, tipo logo, no mesmo estilo. São três: um recibo com orelhas de coelho (Out of the Rabbit Hole), um "b" que também é um "ô", com o registro marcado dentro (Betô), e uma palheta com o sinal de repetição (Ensaio). Cada uma mostra o que o projeto é.
 - **Referências que Shaihan indicou:** [joaoac.com](https://www.joaoac.com/pt-BR) e [yudiganeko.com](https://www.yudiganeko.com/). São referências de conteúdo e de estrutura; nenhuma direção visual foi fixada.
 
 ## Evidence on Hand
@@ -92,7 +92,7 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 
 **O que não existe e não pode ser inventado:**
 
-- Nenhum texto publicado ainda. O site é lançado sem a seção Textos.
+- Nenhum texto publicado ainda. O site é lançado assim, e Shaihan publica com o tempo.
 - Capturas de tela, só as do Out of the Rabbit Hole, de uma demonstração com dados fictícios. Os outros projetos não têm.
 - Nenhuma foto de Shaihan foi fornecida.
 - Sem depoimentos, sem números de uso, sem logotipos de empresas.

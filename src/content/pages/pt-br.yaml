@@ -13,7 +13,7 @@ common:
 
 home:
   name: Início
-  description: "O site de Shaihan Buenos, engenheiro de software com foco em backend e IA: projetos, pesquisa e experiência."
+  description: "O site de Shaihan Buenos, engenheiro de software com foco em backend e IA: projetos, textos, pesquisa e experiência."
   label: Engenheiro de software com foco em backend e IA
   intro: Construo serviços de backend e sistemas que usam LLMs.
   # The blocks of the floor plan: the title of each one and, where the caption
@@ -62,6 +62,8 @@ writing:
     ai: IA
     career: carreira
     academic: acadêmico
+  # What the list says while no text is published.
+  empty: Ainda não publiquei nenhum texto. Por enquanto, as histórias contam as decisões por trás de cada projeto.
   # The link that closes the page of a text and leads back to the list.
   all: Todos os textos
   # Comes before the date of the content revision of a text.

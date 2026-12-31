@@ -1,6 +1,6 @@
-// Tests of the site before the first text is published (section 4 of the
-// spec): Writing is not on the site at all, and it comes back by itself with
-// the first text. They look at copies of the site that have no text.
+// Tests of the site before the first text is published. Writing is on the menu
+// from the start, and says that there is nothing to read yet; Home only speaks
+// of texts when there is one. They look at a copy of the site without texts.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { build } from "./support/copy.ts";
@@ -16,47 +16,57 @@ const DRAFT = {
 };
 
 describe("the site without a published text", { concurrency: true }, () => {
-  // A draft is not a published text: it does not bring Writing back.
+  // A draft is not a published text.
   const without = build({ texts: "none", write: DRAFT });
 
-  test("the menu has Projects, Research and About, in both languages", async () => {
-    const menus = { en: ["Projects", "Research", "About"], pt: ["Projetos", "Pesquisa", "Sobre"] };
+  test("Writing is on the menu, in both languages", async () => {
+    const menus = {
+      en: ["Projects", "Writing", "Research", "About"],
+      pt: ["Projetos", "Textos", "Pesquisa", "Sobre"],
+    };
     for (const language of ["en", "pt"] as const) {
       const menu = element(await (await without).read(HOME[language]), "nav");
       assert.deepEqual(elements(menu, "li").map(textOf), menus[language]);
     }
   });
 
-  test("Home has no block and no section of the texts", async () => {
-    for (const language of ["en", "pt"] as const) {
+  test("the list says that there is no text yet, and leads to the projects", async () => {
+    for (const [file, projects] of [
+      ["writing.html", "/projects"],
+      ["pt-br/textos.html", "/pt-br/projetos"],
+    ] as const) {
+      const main = element(await (await without).read(file), "main");
+      assert.equal(elements(main, "li").length, 0, file);
+      const [says = ""] = elements(main, "p").map(textOf);
+      assert.ok(says.length > 0, file);
+      assert.deepEqual(hrefsOf(main), [projects], file);
+    }
+  });
+
+  test("Home leads to Writing and has no section of the texts", async () => {
+    for (const [language, list] of [
+      ["en", "/writing"],
+      ["pt", "/pt-br/textos"],
+    ] as const) {
       const main = element(await (await without).read(HOME[language]), "main");
       assert.deepEqual(
         [...main.matchAll(/<section\b[^>]*\bid="([^"]*)"/g)].map(([, id]) => id),
         ["research", "projects", "about"],
         language,
       );
+      assert.equal(hrefsOf(main).filter((href) => href === list).length, 1, language);
     }
   });
 
-  test("no page leads to Writing or to a feed, and none of them exists", async () => {
-    const { files, read } = await without;
-    assert.deepEqual(
-      files.filter((file) => /^(pt-br\/)?(writing|textos|rss)\b/.test(file)),
-      [],
-    );
-    for (const file of files.filter((file) => file.endsWith(".html"))) {
-      const page = await read(file);
-      assert.deepEqual(
-        hrefsOf(page).filter((href) => /\/(writing|textos|rss\.xml)\b/.test(href)),
-        [],
-        file,
-      );
-      assert.doesNotMatch(page, /application\/rss\+xml/, file);
+  test("the feeds are there, with nothing in them", async () => {
+    for (const file of ["rss.xml", "pt-br/rss.xml"]) {
+      const feed = await (await without).read(file);
+      assert.match(feed, /<rss\b/, file);
+      assert.doesNotMatch(feed, /<item>|<lastBuildDate>/, file);
     }
-    assert.doesNotMatch(await read("sitemap.xml"), /writing|textos/);
   });
 
-  test("the first published text brings Writing back, on the menu, on Home and in the feeds", async () => {
+  test("the first published text goes to the list, to Home and to the feeds", async () => {
     const back = await build({
       texts: "none",
       write: {
@@ -67,16 +77,11 @@ describe("the site without a published text", { concurrency: true }, () => {
         ),
       },
     });
-    const home = await back.read(HOME.pt);
-    assert.deepEqual(elements(element(home, "nav"), "li").map(textOf), [
-      "Projetos",
-      "Textos",
-      "Pesquisa",
-      "Sobre",
-    ]);
-    assert.match(textOf(element(element(home, "main"), "section", "writing")), /Primeiro texto/);
-    assert.match(home, /application\/rss\+xml/);
+    const list = element(await back.read("pt-br/textos.html"), "main");
+    assert.equal(elements(list, "li").length, 1);
+    assert.ok(!hrefsOf(list).includes("/pt-br/projetos"));
+    const home = element(await back.read(HOME.pt), "main");
+    assert.match(textOf(element(home, "section", "writing")), /Primeiro texto/);
     assert.match(await back.read("pt-br/rss.xml"), /Primeiro texto/);
-    assert.match(await back.read("sitemap.xml"), /\/pt-br\/textos\/primeiro-texto</);
   });
 });

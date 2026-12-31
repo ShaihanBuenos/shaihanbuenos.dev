@@ -59,6 +59,8 @@ export const pagesSchema = z.strictObject({
     types: z.record(z.enum(TEXT_TYPES), phrase),
     // The name of each topic.
     topics: z.record(z.enum(TOPICS), phrase),
+    // What the list says while no text is published.
+    empty: phrase,
     // The link that closes the page of a text and leads back to the list.
     all: phrase,
     // Comes before the date of the content revision of a text.
