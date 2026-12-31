@@ -110,7 +110,7 @@ _Evitar_: status, fase
 _No código_: project state (`state`): `in-development`, `in-planning`
 
 **Decisão de engenharia**:
-Uma escolha técnica contada numa história do projeto, com o problema, a escolha e o que foi descartado.
+Uma escolha técnica contada numa história do projeto, com o problema, a escolha, o que foi descartado e o que Shaihan aprendeu.
 _Evitar_: destaque, feature
 _No código_: engineering decision
 

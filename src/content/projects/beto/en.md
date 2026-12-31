@@ -1,6 +1,6 @@
 ---
 whatItIs: "A product I am building, not launched yet: a PWA designed to work offline."
-description: "The story of Betô, a product that is not launched yet: writes that never repeat, passwordless login of its own and the method of writing code with AI agents, measured."
+description: "The story of Betô, a product that is not launched yet: writes that never repeat, a build that protects the architecture and the method of writing code with AI agents, measured."
 ---
 
 ## Engineering decisions
@@ -13,6 +13,8 @@ description: "The story of Betô, a product that is not launched yet: writes tha
 
 **What was ruled out.** Doing it all in one statement, with a CTE: under concurrency, it can come back empty.
 
+**What I learned.** In a single statement, the read uses the snapshot from when it started and does not see the row that has just been written. Two simple steps get right what one elegant step gets wrong.
+
 ![The same record leaves the device twice. On the server, the first send writes a row, and the second one finds the unique key and only reads the row that is already there.](./one-write.en.svg "Two sends of the same record, one write.")
 
 ### Nothing is deleted: undoing marks the record as voided
@@ -23,13 +25,7 @@ description: "The story of Betô, a product that is not launched yet: writes tha
 
 **What was ruled out.** Removing the row with a `DELETE`. The unique key would go with it, and a resend would bring the record back.
 
-### Passwordless login of its own, in place of an authentication service
-
-**The problem.** The app needs login without a password, and the first decision was to use a managed authentication service.
-
-**The choice.** Its own login with a Google account, through OIDC with PKCE, and a session kept on the server, in Postgres, on the same origin as the app, with CSRF protection. No JWT reaches the browser. The login is tested end to end against a stand-in for Google, written for the tests. Login by a link sent by e-mail is planned, not built yet.
-
-**What was ruled out.** Amazon Cognito, chosen in an earlier decision. The new decision supersedes the old one and records why.
+**What I learned.** A limit in the contract holds on both sides. Undoing many records at once went over the most the server accepts, and the request failed until the frontend split it into batches.
 
 ### The build stops what breaks the architecture
 
@@ -39,13 +35,17 @@ description: "The story of Betô, a product that is not launched yet: writes tha
 
 **What was ruled out.** On the backend, ArchUnit: Spring Modulith was already in the project, and keeping both would mean two tools for the same rule. On the frontend, a separate build for each module: there is no second team that needs to release its part on its own.
 
+**What I learned.** A green test does not prove that the rule is protected. Faults injected on purpose revealed tests that passed with part of the rule broken. Now each part has a test that fails when only that part breaks.
+
 ## How it was built
 
 The code was written by AI agents, with Claude Code, under the specification and the review I defined.
 
 The method has four rules. The specification comes first. The tests are derived from the specification. Whoever verifies is not whoever implemented. And each change goes through two independent AI reviewers that never see each other's findings.
 
-The backend is Java with Spring Boot and PostgreSQL; the frontend, React with TypeScript. The backend tests run against a real Postgres, with Testcontainers, and faults injected on purpose show that they catch regressions.
+The backend is Java, where I have the most experience, with Spring Boot. The database is plain PostgreSQL, and not a service such as Supabase: everything runs locally for now, and the destination is AWS. The frontend is React with TypeScript, without Next.js, because every screen sits behind the login and nothing has to show up in search engines.
+
+The backend tests run against a real Postgres, with Testcontainers, and faults injected on purpose show that they catch regressions.
 
 I measured the method. The first measurement showed that, out of 19 PRs, 7 were process work and only 3 shipped product. A comparison between two ways of reviewing found two defects the old flow had let through. The bad result stays here too: by my own measure, with the new flow the lines of process went up from 1.20 to 1.81 per line of code and test. After that, I removed two tools from the process.
 

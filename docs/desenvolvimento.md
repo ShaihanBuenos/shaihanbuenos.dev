@@ -445,6 +445,8 @@ A página do texto mostra o título, o resumo de uma linha, o tipo de texto, a d
 
    **O que foi descartado.** A alternativa que ficou de fora, e por quê.
 
+   **O que aprendi.** O que ficou dessa decisão.
+
    ### O título da segunda decisão
 
    ...
@@ -458,7 +460,7 @@ A página da história mostra, nesta ordem: a marca do projeto e o nome, o estad
 
 - Duas partes, cada uma sob um título `##`: primeiro as decisões de engenharia, depois "Como foi construído". Os títulos são escritos no idioma do arquivo.
 - De duas a quatro decisões, cada uma sob um título `###`.
-- Cada decisão tem o problema, a escolha e o que foi descartado. Um parágrafo que começa com uma frase em negrito (`**O problema.** ...`) vira um item da decisão: a frase em negrito é a legenda e o resto é a resposta. Uma decisão tem pelo menos esses três itens.
+- Cada decisão tem o problema, a escolha, o que foi descartado e o que foi aprendido. Um parágrafo que começa com uma frase em negrito (`**O problema.** ...`) vira um item da decisão: a frase em negrito é a legenda e o resto é a resposta. A construção pede pelo menos três itens por decisão, e os testes pedem os quatro.
 - O primeiro parágrafo de "Como foi construído" aparece em destaque.
 - Nenhum link sai do site: uma história do projeto não tem link para repo nem para demo. Links para páginas do site (`/research`) podem.
 - O corpo é só Markdown, sem tags de HTML: é o que deixa a construção conferir os links.
