@@ -328,11 +328,8 @@
 .research-item dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  margin-top: 0.4rem;
-}
-
-.research-item dt {
-  padding-top: 0.9rem;
+  gap: 0.25rem;
+  margin-top: 1rem;
 }
 
 .research-item figure {
@@ -432,7 +429,6 @@
   .research-item dl {
     grid-template-columns: 8.5rem minmax(0, 1fr);
     gap: 0.9rem 1.2rem;
-    margin-top: 1rem;
   }
 
   /* The term sits on the first line of its field. */
