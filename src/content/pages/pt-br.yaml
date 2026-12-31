@@ -1,5 +1,5 @@
 # The phrases of the fixed pages, in Portuguese. The file en.yaml has the same
-# keys, in English. Phrases marked with [Exemplo] are still to be written.
+# keys, in English.
 
 # Phrases of the layout shared by every page.
 common:
@@ -13,7 +13,7 @@ common:
 
 home:
   name: Início
-  description: "O site de Shaihan Buenos, engenheiro de software com foco em backend e IA: projetos, textos, estudos, pesquisa e experiência."
+  description: "O site de Shaihan Buenos, engenheiro de software com foco em backend e IA: projetos, textos, pesquisa e experiência."
   label: Engenheiro de software com foco em backend e IA
   intro: Construo serviços de backend e sistemas que usam LLMs.
   # The blocks of the floor plan: the title of each one and, where the caption
@@ -33,7 +33,6 @@ home:
     research: Sobre a pesquisa
     projects: Todos os projetos
     writing: Todos os textos
-    studies: Todos os estudos
     about: Mais sobre mim
 
 projects:
@@ -63,12 +62,12 @@ writing:
     ai: IA
     career: carreira
     academic: acadêmico
+  # What the list says while no text is published.
+  empty: Ainda não publiquei nenhum texto. Por enquanto, as histórias contam as decisões por trás de cada projeto.
   # The link that closes the page of a text and leads back to the list.
   all: Todos os textos
   # Comes before the date of the content revision of a text.
   updatedOn: atualizado em
-  # Comes before the study a text came from.
-  study: estudo de origem
   # The translation note. A translation shown in Portuguese was written in
   # English: `from` names the original language, `original` is the link to
   # the original and `withAI` is the notice of a translation made with AI.
@@ -76,29 +75,6 @@ writing:
     from: Traduzido do inglês.
     original: Ler o original
     withAI: Esta tradução foi feita com IA.
-
-studies:
-  name: Estudos
-  description: "Os estudos em andamento e os que já concluí, com o status de cada um e os textos e projetos ligados a ele."
-  # Comes before the month of the last check of the study list.
-  checkedOn: conferida em
-  # The title of the group of the studies in progress.
-  inProgress: Em andamento
-  # Comes before the year in the title of a group of completed studies.
-  completedIn: Concluídos em
-  # The name of each study status.
-  statuses:
-    in-progress: em andamento
-    completed: concluído
-  # Comes before the start month of a study in progress.
-  since: desde
-  # What comes before each kind of link of a study.
-  links:
-    texts: Textos
-    project: Projeto
-    certificate: Certificado
-    education: Formação
-    research: Pesquisa
 
 research:
   name: Pesquisa
@@ -113,8 +89,8 @@ research:
   readPaper: Ler no IEEE Xplore
   # What the thesis says in place of a file. It is the link to the contact.
   onRequest: Disponível a pedido, pelo contato
-  # The caption of the paper's diagram. The diagram itself is still to be drawn.
-  diagramCaption: "[Exemplo] O diagrama da arquitetura, redesenhado no estilo do site, entra aqui."
+  # The caption of the paper's diagram.
+  diagramCaption: A arquitetura, da leitura de um paciente simulado à resposta em JSON. Desenho feito para o site, a partir do paper.
 
 about:
   name: Sobre
@@ -124,6 +100,8 @@ about:
   avatarAlt: Avatar de Shaihan Buenos em pixel art
   # The end of a period while the role is the current one.
   present: hoje
+  # The title of the section of the education, and the education in one line.
+  educationTitle: Formação
   education: Bacharelado em Sistemas de Informação, UNISINOS, concluído em 2025
   # The title of the section of the contact.
   contact: Contato

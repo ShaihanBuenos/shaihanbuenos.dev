@@ -5,12 +5,13 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
+import { DIST_WITH_TEXTS } from "./support/dist.ts";
 import { type Rule, cssOf, valueOf } from "./support/css.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
 function page(file: string): Promise<string> {
-  return readFile(`${root}dist/${file}`, "utf8");
+  return readFile(`${DIST_WITH_TEXTS}/${file}`, "utf8");
 }
 
 const HOME = { en: "index.html", pt: "pt-br.html" };
@@ -28,13 +29,11 @@ const PROJECTS = ["out-of-the-rabbit-hole", "beto", "ensaio"];
 const READING_PAGES = [
   "writing.html",
   "writing/example-article-with-translation.html",
-  "studies.html",
   "research.html",
   "about.html",
   "404.html",
   "pt-br/textos.html",
   "pt-br/textos/exemplo-de-artigo-com-traducao.html",
-  "pt-br/estudos.html",
   "pt-br/pesquisa.html",
   "pt-br/sobre.html",
   "pt-br/404.html",

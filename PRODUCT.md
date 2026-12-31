@@ -19,7 +19,7 @@ Decidida em [Stack, hospedagem, domínio e quem constrói](https://github.com/Sh
 ## Users
 
 - **Principal: quem avalia Shaihan profissionalmente.** Recrutadores, gestores e colegas que chegam para decidir se querem conversar com ele. Leem rápido, muitas vezes sem conta no GitHub, e querem ver o que ele faz, onde trabalhou e a prova do que o rótulo afirma.
-- **Segundo: quem lê o que ele escreve e estuda.** Outros engenheiros que chegam por um texto ou por um estudo.
+- **Segundo: quem lê o que ele escreve e estuda.** Outros engenheiros que chegam por um texto.
 
 Quando os dois entram em conflito, manda quem avalia (confirmado por Shaihan em 2026-11-15).
 
@@ -49,12 +49,13 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 
 **Páginas** (decididas em [Estrutura do site: páginas, seções e navegação](https://github.com/ShaihanBuenos/ShaihanBuenos/issues/10)):
 
-- Início, Projetos, Textos, Estudos, Pesquisa e Sobre, mais uma página por projeto e uma por texto.
-- A página inicial é um resumo: abertura, chamada do paper, projetos, textos recentes, estudos em andamento e bio.
+- Início, Projetos, Textos, Pesquisa e Sobre, mais uma página por projeto e uma por texto.
+- A página inicial é um resumo: abertura, chamada do paper, projetos, textos recentes e bio.
 - Sobre reúne a bio, a experiência, a formação e o contato.
-- Menu: Projetos · Textos · Estudos · Pesquisa · Sobre, mais o botão de idioma ("EN" e "PT"), no canto superior direito.
+- Menu: Projetos · Textos · Pesquisa · Sobre, mais o botão de idioma ("EN" e "PT"), no canto superior direito.
+- Textos está no menu desde o lançamento. Enquanto não há texto, a página diz isso numa frase e leva aos projetos.
 
-**Regra de edição:** editar o site tem de ser fácil. Trocar um texto, um estado, uma conquista ou um status é mudar um arquivo de conteúdo, não código de página. A ordem de qualquer lista é conteúdo. Acrescentar ou tirar um projeto, um texto ou um estudo é criar ou apagar um arquivo.
+**Regra de edição:** editar o site tem de ser fácil. Trocar um texto, um estado ou uma conquista é mudar um arquivo de conteúdo, não código de página. A ordem de qualquer lista é conteúdo. Acrescentar ou tirar um projeto ou um texto é criar ou apagar um arquivo.
 
 **O que o site não tem:** comentários, busca no lançamento, currículo em PDF, tabela de skills, página "agora", seção pessoal no lançamento, link para código ou demo no ar de qualquer projeto, PDF do paper ou do TCC.
 
@@ -79,7 +80,7 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 - **Rótulo:** "Engenheiro de software com foco em backend e IA"; em inglês, "Software Engineer focused on backend and AI". "Full stack" não aparece.
 - **Frase de apresentação:** "Construo serviços de backend e sistemas que usam LLMs."; em inglês, "I build backend services and systems that use LLMs."
 - **Voz:** primeira pessoa, frases diretas, sem anos de experiência e sem promessa de ritmo de publicação.
-- **Marcas dos projetos:** cada projeto tem uma marca desenhada, tipo logo, no mesmo estilo. As três direções aceitas: duas orelhas saindo de uma toca (Out of the Rabbit Hole), o "ô" com duas linhas que viram um ponto (Betô) e uma palheta com o sinal de repetição (Ensaio). O desenho final fica para a construção.
+- **Marcas dos projetos:** cada projeto tem uma marca desenhada, tipo logo, no mesmo estilo. São três: um recibo com orelhas de coelho (Out of the Rabbit Hole), um "b" que também é um "ô", com o registro marcado dentro (Betô), e uma palheta com o sinal de repetição (Ensaio). Cada uma mostra o que o projeto é.
 - **Referências que Shaihan indicou:** [joaoac.com](https://www.joaoac.com/pt-BR) e [yudiganeko.com](https://www.yudiganeko.com/). São referências de conteúdo e de estrutura; nenhuma direção visual foi fixada.
 
 ## Evidence on Hand
@@ -87,13 +88,12 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 - **Paper:** "Integrating Large Language Models into Hypertension Care: Architecture and Prompt Tuning Evaluation", HAXD 2026, IEEE, DOI [10.1109/HAXD70072.2026.11621018](https://doi.org/10.1109/HAXD70072.2026.11621018).
 - **Experiência:** duas empresas e três cargos, com as conquistas já escolhidas e um único número, um percentual de qualidade.
 - **Projetos:** três histórias do projeto, com as partes fixas definidas.
-- **Esboços:** as três marcas e uma primeira versão navegável do site, guardados fora do git.
+- **Marcas e diagramas:** as três marcas dos projetos, o diagrama do Betô e o da arquitetura do paper, desenhados para o site.
 
 **O que não existe e não pode ser inventado:**
 
-- Nenhum texto publicado ainda; o lançamento pede pelo menos um artigo e uma nota de estudo.
-- A lista de estudos ainda não foi escrita.
-- Nenhuma captura de tela dos projetos; só o Out of the Rabbit Hole terá, de uma demonstração com dados fictícios.
+- Nenhum texto publicado ainda. O site é lançado assim, e Shaihan publica com o tempo.
+- Capturas de tela, só as do Out of the Rabbit Hole, de uma demonstração com dados fictícios. Os outros projetos não têm.
 - Nenhuma foto de Shaihan foi fornecida.
 - Sem depoimentos, sem números de uso, sem logotipos de empresas.
 

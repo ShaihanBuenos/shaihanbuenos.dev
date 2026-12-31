@@ -7,14 +7,11 @@ import { textPathOf } from "../lib/pages.ts";
 
 interface Props {
   text: Text;
-  // The level of the title of the item: the one below the title above the list.
-  level: 2 | 4;
 }
 
-const { text, level } = Astro.props;
+const { text } = Astro.props;
 const language = languageOf(Astro.currentLocale);
 const phrases = await phrasesOf(language);
-const Title = `h${level}` as const;
 
 // The version this page shows: the one in the page's language when there is
 // one, and the original, with the language mark, when there is not.
@@ -23,11 +20,11 @@ const lang = foreignLangOf(shown.language, language);
 ---
 
 <li>
-  <Title>
+  <h2>
     <a href={textPathOf(shown.version.slug, shown.language)} hreflang={lang} lang={lang}>
       {shown.version.title}
     </a>
-  </Title>
+  </h2>
   <p class="summary" lang={lang}>
     {shown.version.summary}
   </p>

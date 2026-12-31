@@ -8,7 +8,7 @@ import ProjectRows from "../components/ProjectRows.astro";
 import StructuredData from "../components/StructuredData.astro";
 import Base from "../layouts/Base.astro";
 import { content, versionIn } from "../lib/content.ts";
-import { dayIn, isoDayOf, monthIn } from "../lib/dates.ts";
+import { dayIn, isoDayOf } from "../lib/dates.ts";
 import { periodOf } from "../lib/experience.ts";
 import { DEFAULT_LANGUAGE, foreignLangOf, homeOf, languageOf } from "../lib/languages.ts";
 import { NAME } from "../lib/site.ts";
@@ -23,17 +23,16 @@ import {
 } from "../lib/pages.ts";
 
 const language = languageOf(Astro.currentLocale);
-const { pages, research, projects, roles, texts, studies } = await content();
+const { pages, research, projects, roles, texts } = await content();
 const phrases = pages[language];
 
 const paper = research.find((item) => item.type === "paper");
 
-// The three most recent texts, each in the version this page shows.
+// The three most recent texts, each in the version this page shows. Without a
+// published text, Home only has the way to the list.
 const recentTexts = texts
   .slice(0, 3)
   .map((text) => ({ ...text, shown: versionIn(text, language) }));
-
-const studiesInProgress = studies.filter(({ status }) => status === "in-progress");
 
 // The experience goes from the year of the first role to the year the last
 // one ended, or to "today" while there is a current role.
@@ -110,9 +109,6 @@ const lastYear = experience?.end?.slice(0, 4);
     <a class="block exit writing" href={pathOf("writing", language)}>
       <strong>{phrases.writing.name}</strong>
     </a>
-    <a class="block exit studies" href={pathOf("studies", language)}>
-      <strong>{phrases.studies.name}</strong>
-    </a>
     <span class="plan-end" aria-hidden="true"></span>
   </div>
 
@@ -142,52 +138,37 @@ const lastYear = experience?.end?.slice(0, 4);
     </div>
   </section>
 
-  <section class="section sapphire" id="writing">
-    <h2>{phrases.writing.name}</h2>
-    <div class="body">
-      <ul class="list">
-        {recentTexts.map(({ type, publishedOn, shown }) => (
-          <li>
-            <a href={textPathOf(shown.version.slug, shown.language)}>
-              <strong lang={foreignLangOf(shown.language, language)}>{shown.version.title}</strong>
-              <span class="caption">
-                {phrases.writing.types[type]} ·{" "}
-                <time datetime={isoDayOf(publishedOn)}>{dayIn(publishedOn, language)}</time>
-                {shown.language !== language && (
-                  <>
-                    {" · "}
-                    <LanguageMark language={shown.language} />
-                  </>
-                )}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="more">
-        <a href={pathOf("writing", language)}>{phrases.home.more.writing}</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="section" id="studies">
-    <h2>{phrases.studies.name}</h2>
-    <div class="body">
-      <ul class="list">
-        {studiesInProgress.map(({ name, start }) => (
-          <li>
-            <strong>{name[language]}</strong>
-            <span class="caption">
-              {phrases.studies.since} <time datetime={start}>{monthIn(start, language)}</time>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p class="more">
-        <a href={pathOf("studies", language)}>{phrases.home.more.studies}</a>
-      </p>
-    </div>
-  </section>
+  {recentTexts.length > 0 && (
+    <section class="section sapphire" id="writing">
+      <h2>{phrases.writing.name}</h2>
+      <div class="body">
+        <ul class="list">
+          {recentTexts.map(({ type, publishedOn, shown }) => (
+            <li>
+              <a href={textPathOf(shown.version.slug, shown.language)}>
+                <strong lang={foreignLangOf(shown.language, language)}>
+                  {shown.version.title}
+                </strong>
+                <span class="caption">
+                  {phrases.writing.types[type]} ·{" "}
+                  <time datetime={isoDayOf(publishedOn)}>{dayIn(publishedOn, language)}</time>
+                  {shown.language !== language && (
+                    <>
+                      {" · "}
+                      <LanguageMark language={shown.language} />
+                    </>
+                  )}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="more">
+          <a href={pathOf("writing", language)}>{phrases.home.more.writing}</a>
+        </p>
+      </div>
+    </section>
+  )}
 
   <section class="section grey" id="about">
     <h2>{phrases.about.name}</h2>

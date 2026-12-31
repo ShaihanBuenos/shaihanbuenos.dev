@@ -294,11 +294,7 @@
   }
 
   .plan .exit.writing {
-    grid-area: 14 / 13 / 16 / 16;
-  }
-
-  .plan .exit.studies {
-    grid-area: 14 / 17 / 16 / 20;
+    grid-area: 14 / 14 / 16 / 20;
   }
 
   .plan-end {

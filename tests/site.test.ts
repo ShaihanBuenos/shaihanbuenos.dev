@@ -1,10 +1,12 @@
-// Tests of the built site: they serve the result of `astro build` (the dist/
-// folder) and request each address over HTTP, as a visitor would.
+// Tests of the built site: they serve the site with the example texts and
+// request each address over HTTP, as a visitor would. The last ones read the
+// files of the site as it goes to the visitors.
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { preview } from "astro";
-import { forbiddenWordsIn } from "./support/rules.ts";
+import { DIST, DIST_WITH_TEXTS } from "./support/dist.ts";
+import { PLACEHOLDER, forbiddenWordsIn } from "./support/rules.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -14,6 +16,7 @@ let stop: () => Promise<void>;
 before(async () => {
   const server = await preview({
     root,
+    outDir: DIST_WITH_TEXTS,
     logLevel: "silent",
     server: { port: 4391 },
   });
@@ -38,7 +41,6 @@ const PAGES = [
   { page: "Home", en: "/", pt: "/pt-br" },
   { page: "Projects", en: "/projects", pt: "/pt-br/projetos" },
   { page: "Writing", en: "/writing", pt: "/pt-br/textos" },
-  { page: "Studies", en: "/studies", pt: "/pt-br/estudos" },
   { page: "Research", en: "/research", pt: "/pt-br/pesquisa" },
   { page: "About", en: "/about", pt: "/pt-br/sobre" },
 ];
@@ -111,14 +113,12 @@ const MENU = {
   en: [
     { href: "/projects", text: "Projects" },
     { href: "/writing", text: "Writing" },
-    { href: "/studies", text: "Studies" },
     { href: "/research", text: "Research" },
     { href: "/about", text: "About" },
   ],
   pt: [
     { href: "/pt-br/projetos", text: "Projetos" },
     { href: "/pt-br/textos", text: "Textos" },
-    { href: "/pt-br/estudos", text: "Estudos" },
     { href: "/pt-br/pesquisa", text: "Pesquisa" },
     { href: "/pt-br/sobre", text: "Sobre" },
   ],
@@ -160,7 +160,9 @@ for (const { name, path, language } of ALL_PAGES) {
     const menu = linksOf(element(await (await request(path)).text(), "nav"));
     assert.equal(menu[0]?.attributes.href, HOME[language]);
     assert.deepEqual(
-      menu.slice(1, 6).map(({ attributes, text }) => ({ href: attributes.href, text })),
+      menu
+        .slice(1, 1 + MENU[language].length)
+        .map(({ attributes, text }) => ({ href: attributes.href, text })),
       MENU[language],
     );
   });
@@ -293,12 +295,13 @@ test('"not found" in Portuguese lives at /pt-br/404', async () => {
 // test reads every page and every feed as they are written, with the
 // alternative texts and the descriptions, and not only what a visitor sees.
 test("no page and no feed has a word the story of Betô leaves out", async () => {
-  const dist = `${root}dist`;
-  const files = (await readdir(dist, { recursive: true })).filter((f) => /\.(html|xml)$/.test(f));
-  assert.ok(files.length >= 16, `expected the pages and the two feeds, found ${files.length}`);
+  const files = (await readdir(DIST, { recursive: true })).filter((f) =>
+    /\.(html|xml|svg)$/.test(f),
+  );
+  assert.ok(files.length >= 16, `expected the pages and the site map, found ${files.length}`);
 
   for (const file of files) {
-    const written = (await readFile(`${dist}/${file}`, "utf8")).replace(
+    const written = (await readFile(`${DIST}/${file}`, "utf8")).replace(
       /<(script|style)\b(?![^>]*ld\+json)[\s\S]*?<\/\1>/g,
       " ",
     );
@@ -306,16 +309,28 @@ test("no page and no feed has a word the story of Betô leaves out", async () =>
   }
 });
 
+// The made-up content of the construction carries a mark, "[Example]", and
+// none of it goes to the visitors.
+test("nothing on the site is still an example", async () => {
+  const files = (await readdir(DIST, { recursive: true })).filter((f) =>
+    /\.(html|xml|svg)$/.test(f),
+  );
+  const examples = [];
+  for (const file of files) {
+    if (PLACEHOLDER.test(await readFile(`${DIST}/${file}`, "utf8"))) examples.push(file);
+  }
+  assert.deepEqual(examples, []);
+});
+
 // Until launch, nothing that is built may be indexed. The test looks at every
 // HTML file in dist/, so it also holds for the pages still to come.
 test("no built page can be indexed", async () => {
-  const dist = `${root}dist`;
-  const files = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith(".html"));
-  assert.ok(files.length >= 14, `expected the pages of section 4, found ${files.length}`);
+  const files = (await readdir(DIST, { recursive: true })).filter((f) => f.endsWith(".html"));
+  assert.ok(files.length >= 16, `expected the pages of section 4, found ${files.length}`);
 
   const indexable = [];
   for (const file of files) {
-    const html = await readFile(`${dist}/${file}`, "utf8");
+    const html = await readFile(`${DIST}/${file}`, "utf8");
     const robots = html.match(/<meta[^>]*\bname="robots"[^>]*\bcontent="([^"]*)"/)?.[1] ?? "";
     if (!robots.split(/\s*,\s*/).includes("noindex")) indexable.push(file);
   }
@@ -340,6 +355,6 @@ for (const { path, language } of [
 // Feeds and other files that are not HTML carry no <meta>. For them the host
 // (Cloudflare) reads the _headers file and sends the header on everything.
 test("what is not a page is also marked not to be indexed", async () => {
-  const headers = await readFile(`${root}dist/_headers`, "utf8");
+  const headers = await readFile(`${DIST}/_headers`, "utf8");
   assert.match(headers, /^\/\*\n[ \t]+X-Robots-Tag: noindex$/m);
 });

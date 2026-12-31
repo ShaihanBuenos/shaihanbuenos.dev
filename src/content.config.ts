@@ -8,8 +8,6 @@ import {
   projectStorySchema,
   researchItemSchema,
   roleSchema,
-  studyListSchema,
-  studySchema,
   textSchema,
   textVersionSchema,
 } from "./lib/schemas.ts";
@@ -50,11 +48,6 @@ export const collections = {
   projectStories: defineCollection({
     loader: languageFilesOf("projects"),
     schema: projectStorySchema,
-  }),
-  studies: defineCollection({ loader: filesOf("studies"), schema: studySchema }),
-  lists: defineCollection({
-    loader: glob({ base: "./src/content/lists", pattern: "studies.yaml" }),
-    schema: studyListSchema,
   }),
   roles: defineCollection({ loader: filesOf("roles"), schema: roleSchema }),
   research: defineCollection({ loader: filesOf("research"), schema: researchItemSchema }),

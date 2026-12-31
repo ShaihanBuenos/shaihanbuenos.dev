@@ -22,7 +22,6 @@ home:
     research: Test research link
     projects: Test projects link
     writing: Test writing link
-    studies: Test studies link
     about: Test about link
 projects:
   name: Works
@@ -45,29 +44,13 @@ writing:
     ai: test ai
     career: test career
     academic: test academic
+  empty: Test no texts yet.
   all: Test all texts
   updatedOn: test revised on
-  study: test source study
   translationNote:
     from: Test translated from.
     original: Test read the original
     withAI: Test made with AI.
-studies:
-  name: Studies
-  description: Test description.
-  checkedOn: test checked in
-  inProgress: Test in progress
-  completedIn: Test completed in
-  statuses:
-    in-progress: test in progress
-    completed: test completed
-  since: test since
-  links:
-    texts: Test texts
-    project: Test project
-    certificate: Test certificate
-    education: Test education link
-    research: Test research
 research:
   name: Research
   description: Test description.
@@ -85,6 +68,7 @@ about:
   bio: Test bio.
   avatarAlt: Test avatar
   present: test present
+  educationTitle: Test education title
   education: Test education.
   contact: Test contact
 notFound:

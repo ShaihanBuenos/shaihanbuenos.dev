@@ -9,7 +9,7 @@ O código é escrito em inglês. A linha "No código" de cada termo dá o nome d
 ### Conteúdo do site
 
 **Página fixa**:
-Página que apresenta Shaihan e é atualizada no lugar, sem data de publicação, como abertura, experiência, projetos, lista de estudos, paper e TCC, e contato. Existe nos dois idiomas.
+Página que apresenta Shaihan e é atualizada no lugar, sem data de publicação, como abertura, experiência, projetos, paper e TCC, e contato. Existe nos dois idiomas.
 _Evitar_: página estática, página institucional
 _No código_: fixed page (`FixedPage`, `pages/`)
 
@@ -19,7 +19,7 @@ _Evitar_: post; artigo, quando se quer dizer qualquer texto
 _No código_: text (`Text`, `texts/`)
 
 **Lançamento**:
-A primeira vez que o site vai ao ar, o que só acontece com todas as seções prontas. Depois dele, cada texto novo é uma publicação, não um lançamento.
+A primeira vez que o site vai ao ar, o que só acontece com todas as seções prontas. A de Textos pode estar vazia: ela se enche com o tempo. Depois dele, cada texto novo é uma publicação, não um lançamento.
 _Evitar_: go-live; deploy (é o envio de cada nova versão)
 _No código_: launch
 
@@ -82,6 +82,11 @@ Uma frase sobre um resultado que Shaihan entregou num cargo: o que mudou, como f
 _Evitar_: realização, responsabilidade, atividade
 _No código_: achievement
 
+**Formação**:
+Os cursos formais de Shaihan, como graduação, pós e mestrado, cada um com a instituição e o ano de conclusão. Um curso em andamento também é formação.
+_Evitar_: estudos
+_No código_: education
+
 ### Projetos
 
 **Projeto**:
@@ -101,11 +106,11 @@ _No código_: project mark (`mark.svg`)
 
 **Estado do projeto**:
 Em que pé um projeto está no dia: em desenvolvimento ou WIP, quando ainda está em planejamento. Um projeto que já funciona não mostra estado.
-_Evitar_: status (é o do estudo), fase
+_Evitar_: status, fase
 _No código_: project state (`state`): `in-development`, `in-planning`
 
 **Decisão de engenharia**:
-Uma escolha técnica contada numa história do projeto, com o problema, a escolha e o que foi descartado.
+Uma escolha técnica contada numa história do projeto, com o problema, a escolha, o que foi descartado e o que Shaihan aprendeu.
 _Evitar_: destaque, feature
 _No código_: engineering decision
 
@@ -129,7 +134,7 @@ _Evitar_: post; ensaio (é o nome de um projeto)
 _No código_: article (`article`)
 
 **Nota de estudo**:
-Texto curto que registra o que Shaihan aprendeu estudando, sem polimento.
+Texto curto que registra o que Shaihan aprendeu ao estudar um assunto ou ao fazer um projeto, sem polimento. O site não tem uma lista de estudos: o que ficou de um estudo é uma nota.
 _Evitar_: TIL; "nota" sozinho (confunde com nota de tradução)
 _No código_: study note (`study-note`)
 
@@ -139,31 +144,9 @@ _Evitar_: label (são as das issues), categoria
 _No código_: text type (`type`)
 
 **Tema**:
-A área de um texto, escolhida numa lista curta e fixa, como backend ou IA. Todo texto tem de um a três temas; um tema é mais amplo que um estudo.
+A área de um texto, escolhida numa lista curta e fixa, como backend ou IA. Todo texto tem de um a três temas.
 _Evitar_: tag, categoria
 _No código_: topic (`topics`)
-
-### Estudos
-
-**Estudo**:
-Um assunto de carreira, acadêmico ou não, que Shaihan está estudando ou já estudou, com um status. Um curso formal não é estudo: é formação.
-_Evitar_: trilha, tópico
-_No código_: study (`Study`, `studies/`)
-
-**Formação**:
-Os cursos formais de Shaihan, como graduação, pós e mestrado, cada um com a instituição e o ano de conclusão. Um curso em andamento também é formação.
-_Evitar_: estudos, quando se quer dizer os cursos formais
-_No código_: education
-
-**Status do estudo**:
-Em que pé está um estudo: em andamento ou concluído.
-_Evitar_: situação; WIP ou estudando, para dizer em andamento
-_No código_: study status (`status`): `in-progress`, `completed`
-
-**Lista de estudos**:
-A página fixa com os estudos de Shaihan e o status de cada um.
-_Evitar_: roadmap, roteiro de estudos
-_No código_: study list (`lists/studies.yaml`)
 
 ### Idiomas
 
@@ -222,9 +205,9 @@ _Evitar_: draft, texto oculto
 _No código_: draft (`draft`)
 
 **Conferência**:
-A revisão que Shaihan faz a cada três meses para confirmar que as páginas fixas continuam certas e iguais nos dois idiomas. A lista de estudos mostra a data da última.
+A revisão que Shaihan faz a cada três meses para confirmar que as páginas fixas continuam certas e iguais nos dois idiomas.
 _Evitar_: revisão trimestral, auditoria
-_No código_: check (`checkedOn`)
+_No código_: check
 
 **Revisão de conteúdo**:
 Mudança num texto publicado que altera o que ele diz. Preenche a data de atualização e sai no original e na tradução juntos. Corrigir erro de digitação não é revisão de conteúdo.

@@ -117,14 +117,14 @@ const STORY_WORDS = {
     updatedOn: "updated on",
     decisions: "Engineering decisions",
     built: "How it was built",
-    items: ["The problem", "The choice", "What was ruled out"],
+    items: ["The problem", "The choice", "What was ruled out", "What I learned"],
     credit: /\bAI agents\b/,
   },
   pt: {
     updatedOn: "atualizada em",
     decisions: "Decisões de engenharia",
     built: "Como foi construído",
-    items: ["O problema", "A escolha", "O que foi descartado"],
+    items: ["O problema", "A escolha", "O que foi descartado", "O que aprendi"],
     credit: /\bagentes de IA\b/,
   },
 };
@@ -211,10 +211,10 @@ function decisionsOf(story: string) {
 }
 
 // Section 7.2 of the spec: from two to four engineering decisions, each with
-// the problem, the choice and what was ruled out. They come from the
+// the problem, the choice, what was ruled out and what was learned. They come from the
 // Markdown of the language, and both languages tell the same decisions.
 for (const { id } of PROJECTS) {
-  test(`the story of ${id} has from two to four decisions, each with the problem, the choice and what was ruled out`, async () => {
+  test(`the story of ${id} has from two to four decisions, each with the problem, the choice, what was ruled out and what was learned`, async () => {
     const decisions = {
       en: decisionsOf(await examplePage(STORY.en(id))),
       pt: decisionsOf(await examplePage(STORY.pt(id))),
@@ -225,7 +225,7 @@ for (const { id } of PROJECTS) {
       for (const { title, legends, items } of decisions[language]) {
         assert.ok(title.length > 0, language);
         assert.deepEqual(legends, STORY_WORDS[language].items, `${language}: ${title}`);
-        assert.equal(items.length, 3, `${language}: ${title}`);
+        assert.equal(items.length, 4, `${language}: ${title}`);
         for (const item of items) assert.ok(item.length > 0, `${language}: ${title}`);
       }
     }
@@ -366,8 +366,7 @@ describe("the projects come from the content", { concurrency: true }, () => {
   // repo deleted, and test phrases in English.
   const changed = build({
     write: { "pages/en.yaml": PAGES, ...projectFolder("new-project", "New Project") },
-    // The study that leads to the project goes with it.
-    remove: ["projects/ensaio", "studies/ensaio.yaml"],
+    remove: ["projects/ensaio"],
   });
 
   async function changedPage(file: string): Promise<string> {

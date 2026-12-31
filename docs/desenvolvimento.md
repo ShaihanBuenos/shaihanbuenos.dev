@@ -38,15 +38,15 @@ npm run typecheck   # tipos e erros nos arquivos .astro e .ts
 npm test            # constrói o site do zero e roda os testes
 ```
 
-Os testes em `tests/` olham o site construído: sobem a pasta `dist/` num servidor local e pedem cada endereço, como um visitante faria. Eles conferem que cada endereço responde no idioma certo e que nada pode ser indexado. Testes de uma função ficam ao lado dela, em `src/lib/<nome>.test.ts`.
+O `npm test` constrói o site duas vezes: em `dist/`, com o conteúdo do repo, como vai ao ar, e em `dist-with-texts/`, com os três textos de exemplo de `tests/fixtures/texts/`, que só existem para os testes. O que há para conferir num texto é conferido neles, então publicar um texto não muda teste nenhum.
+
+Os testes em `tests/` olham o site construído: sobem uma das pastas num servidor local e pedem cada endereço, como um visitante faria. Eles conferem que cada endereço responde no idioma certo e que nada pode ser indexado. Testes de uma função ficam ao lado dela, em `src/lib/<nome>.test.ts`.
 
 Os testes do Início, em `tests/home.test.ts`, olham a página construída com o conteúdo do repo e a de uma cópia com o conteúdo trocado.
 
 Os testes de Projetos, em `tests/projects.test.ts`, olham a lista e as histórias do projeto do mesmo jeito: com o conteúdo do repo e em cópias com uma pasta de projeto criada, apagada ou trocada.
 
-Os testes de Textos, em `tests/writing.test.ts`, olham a lista de textos e a página de um texto: com o conteúdo do repo e numa cópia com textos criados, um deles com tradução.
-
-Os testes de Estudos, em `tests/studies.test.ts`, olham a lista de estudos: com o conteúdo do repo e numa cópia com estudos criados, um apagado e outro mês de conferência.
+Os testes de Textos, em `tests/writing.test.ts`, olham a lista de textos e a página de um texto: com os textos de exemplo e numa cópia com textos criados, um deles com tradução. O que muda quando não há nenhum texto publicado está em `tests/without-texts.test.ts`.
 
 Os testes de Pesquisa, em `tests/research.test.ts`, olham a página Pesquisa: com o conteúdo do repo e em cópias com um paper e um TCC de teste, com o TCC apagado e com a ordem trocada.
 
@@ -54,7 +54,7 @@ Os testes de Sobre, em `tests/about.test.ts`, olham a página Sobre: com o conte
 
 Os testes do movimento, em `tests/motion.test.ts`, olham as páginas, o CSS e o JavaScript construídos: o que é animado, o que sobra com o movimento reduzido e com o JavaScript desligado, onde cada parte do movimento existe e quanto JavaScript vai para o navegador. Quem lê o CSS construído é `tests/support/css.ts`. Ver "Movimento", abaixo.
 
-Os testes da descoberta, em `tests/discovery.test.ts`, olham os dois feeds, o `<head>` de cada página, as imagens de compartilhamento, o mapa do site e o `robots.txt`: com o conteúdo do repo e em cópias com um texto criado, traduzido e revisado, e com a chave do lançamento ligada. Ver "Descoberta", abaixo.
+Os testes da descoberta, em `tests/discovery.test.ts`, olham os dois feeds, o `<head>` de cada página, as imagens de compartilhamento, o mapa do site e o `robots.txt`: com os textos de exemplo e em cópias com um texto criado, traduzido e revisado, e com a chave do lançamento ligada. Ver "Descoberta", abaixo.
 
 Os testes da issue de conferência, em `tests/check-issue.test.ts`, não olham o site: rodam `scripts/open-check-issue` com um `gh` falso, sem a rede, e leem o arquivo do workflow. Ver "A issue de conferência", abaixo.
 
@@ -153,17 +153,17 @@ Na prévia de verdade, o mesmo `curl` vale com o endereço dela.
 | `src/pages/` | Um arquivo por endereço. As páginas em inglês ficam na raiz. `projects/[project].astro` gera uma página por pasta de projeto, e `writing/[text].astro`, uma página por texto que tem versão em inglês. Também ficam aqui os arquivos que não são páginas: os feeds (`rss.xml.ts`), o mapa do site (`sitemap.xml.ts`), o `robots.txt.ts` e as imagens de compartilhamento (`share/[...image].png.ts`). |
 | `src/pages/pt-br/` | As páginas em português. `textos/[text].astro` gera uma página por texto que tem versão em português. |
 | `src/layouts/Base.astro` | O layout comum a todas as páginas: a moldura, o menu, o botão de idioma, o rodapé e a troca de página. Ele monta o `<head>` de toda página: o título da aba, a descrição, o endereço canônico, o hreflang, o feed do idioma e a imagem de compartilhamento (ver "Descoberta", abaixo). O slot `head` recebe o que uma página acrescenta ao `<head>`: o movimento, nas páginas que têm, e os dados estruturados. |
-| `src/layouts/Reading.astro` | A coluna de leitura simples: o título e, abaixo dele, o que a página puser. É a da lista de textos, da página de um texto, da lista de estudos, da página Pesquisa, da página Sobre e do "não encontrado". |
-| `src/views/` | O corpo de cada página, usado pelos arquivos dos dois idiomas: `Home.astro` (o Início), `Projects.astro` (a lista de projetos), `ProjectStory.astro` (a história do projeto), `Writing.astro` (a lista de textos), `Text.astro` (a página de um texto), `Studies.astro` (a lista de estudos), `Research.astro` (a página Pesquisa) e `About.astro` (a página Sobre). |
-| `src/components/` | As peças comuns: menu, botão de idioma, rodapé, os links do contato (`ContactLinks.astro`), usados no rodapé e na página Sobre, e as linhas de projeto (`ProjectRows.astro`), usadas no Início e em Projetos, a marca de idioma (`LanguageMark.astro`), usada no Início e nos itens de texto, o item de texto (`TextItem.astro`), usado na lista de textos e nos textos ligados a um estudo, o título de um item de pesquisa (`ResearchTitle.astro`), usado na página Pesquisa e na lista de estudos, o período de uma empresa ou de um cargo (`Period.astro`), usado na página Sobre, o movimento (`Motion.astro`), usado no Início, em Projetos e na história do projeto, e os dados estruturados (`StructuredData.astro`), usados no Início e na página de um texto. |
-| `src/styles/` | O CSS do sistema visual, portado do protótipo: `fonts`, `base`, `frame` (a moldura), `reading` (a leitura: a coluna, o corpo de um texto, a lista de textos, a lista de estudos, os itens de pesquisa e a página Sobre), `plan` (a planta do Início), `sections` (as seções, as linhas de projeto e as listas) e `story` (a história do projeto). Parte do celular e cresce com `min-width`. O movimento "Traçado" fica em três arquivos: `page-change` (a troca de página, em todas as páginas), `motion-opening` (a abertura e os pulsos, só no Início) e `motion-scroll` (a barra de progresso e a revelação das seções). |
+| `src/layouts/Reading.astro` | A coluna de leitura simples: o título e, abaixo dele, o que a página puser. É a da lista de textos, da página de um texto, da página Pesquisa, da página Sobre e do "não encontrado". |
+| `src/views/` | O corpo de cada página, usado pelos arquivos dos dois idiomas: `Home.astro` (o Início), `Projects.astro` (a lista de projetos), `ProjectStory.astro` (a história do projeto), `Writing.astro` (a lista de textos), `Text.astro` (a página de um texto), `Research.astro` (a página Pesquisa) e `About.astro` (a página Sobre). |
+| `src/components/` | As peças comuns: menu, botão de idioma, rodapé, os links do contato (`ContactLinks.astro`), usados no rodapé e na página Sobre, e as linhas de projeto (`ProjectRows.astro`), usadas no Início e em Projetos, a marca de idioma (`LanguageMark.astro`), usada no Início e nos itens de texto, o item de texto (`TextItem.astro`), usado na lista de textos, o título de um item de pesquisa (`ResearchTitle.astro`), usado na página Pesquisa, o período de uma empresa ou de um cargo (`Period.astro`), usado na página Sobre, o movimento (`Motion.astro`), usado no Início, em Projetos e na história do projeto, e os dados estruturados (`StructuredData.astro`), usados no Início e na página de um texto. |
+| `src/styles/` | O CSS do sistema visual, portado do protótipo: `fonts`, `base`, `frame` (a moldura), `reading` (a leitura: a coluna, o corpo de um texto, a lista de textos, os itens de pesquisa e a página Sobre), `plan` (a planta do Início), `sections` (as seções, as linhas de projeto e as listas) e `story` (a história do projeto). Parte do celular e cresce com `min-width`. O movimento "Traçado" fica em três arquivos: `page-change` (a troca de página, em todas as páginas), `motion-opening` (a abertura e os pulsos, só no Início) e `motion-scroll` (a barra de progresso e a revelação das seções). |
 | `src/scripts/` | O JavaScript que roda no navegador: `motion.ts`, o do movimento (ver "Movimento", abaixo). |
 | `public/fonts/` | As três fontes, servidas pelo próprio site. |
 | `src/assets/` | As imagens que as páginas importam: hoje, o avatar (ver "O avatar", abaixo). |
 | `tools/avatar.py` | O script que desenha o avatar. |
 | `src/lib/config.ts` | A chave do lançamento (ver abaixo). |
 | `src/lib/languages.ts` | Os dois idiomas e o `lang` de cada um. |
-| `src/lib/pages.ts` | Os endereços das páginas fixas nos dois idiomas, o equivalente de cada página, para o botão de idioma e para o hreflang, os endereços de uma história do projeto, de um texto, de um estudo, de um item de pesquisa e de uma seção da página Sobre, o equivalente de um texto e o endereço absoluto de um caminho (`addressOf`). |
+| `src/lib/pages.ts` | Os endereços das páginas fixas nos dois idiomas, o equivalente de cada página, para o botão de idioma e para o hreflang, os endereços de uma história do projeto, de um texto, de um item de pesquisa e de uma seção da página Sobre, o equivalente de um texto e o endereço absoluto de um caminho (`addressOf`). |
 | `src/lib/project-story.ts` | A estrutura do corpo de uma história do projeto: transforma o Markdown nas seções da página e barra o corpo fora do formato. |
 | `src/lib/dates.ts` | Como as datas do conteúdo são escritas em cada idioma. |
 | `src/lib/experience.ts` | A linha do tempo da experiência: os cargos reunidos por empresa, e o período de um conjunto de cargos, usado na página Sobre e no Início. |
@@ -364,27 +364,19 @@ Tudo o que o site diz fica em `src/content/`. Trocar uma frase, um estado ou uma
 
 | Pasta | O que guarda | Formato |
 |---|---|---|
-| `pages/` | As frases das páginas fixas: nomes do menu, descrições das páginas, rótulo, frase de apresentação, as frases do Início (blocos da planta, chamada do paper, links das seções), os nomes dos estados do projeto, dos tipos de texto e dos temas, as frases da página de um texto (a nota de tradução, "atualizado em", "estudo de origem"), as frases da lista de estudos ("conferida em", os títulos dos grupos, os nomes dos status do estudo, "desde" e os rótulos das ligações), as frases da página Pesquisa (os rótulos dos campos, o link do DOI, "disponível a pedido" e a legenda do diagrama), as frases da página Sobre (bio, texto alternativo do avatar, "hoje", formação e o título do contato) a descrição do "não encontrado" e as frases do layout comum. | `en.yaml` e `pt-br.yaml`, com as mesmas chaves. |
+| `pages/` | As frases das páginas fixas: nomes do menu, descrições das páginas, rótulo, frase de apresentação, as frases do Início (blocos da planta, chamada do paper, links das seções), os nomes dos estados do projeto, dos tipos de texto e dos temas, as frases da página de um texto (a nota de tradução, "atualizado em"), as frases da página Pesquisa (os rótulos dos campos, o link do DOI, "disponível a pedido" e a legenda do diagrama), as frases da página Sobre (bio, texto alternativo do avatar, "hoje", formação e o título do contato) a descrição do "não encontrado" e as frases do layout comum. | `en.yaml` e `pt-br.yaml`, com as mesmas chaves. |
 | `texts/` | Os textos. | Uma pasta por texto: `text.yaml` e um `.md` por idioma. |
 | `projects/` | Os projetos e as histórias do projeto. | Uma pasta por projeto: `project.yaml`, `mark.svg` e a história do projeto em `en.md` e `pt-br.md`. |
-| `studies/` | Os estudos. | Um `.yaml` por estudo, com os dois idiomas dentro. |
-| `lists/studies.yaml` | A data "conferida em" da lista de estudos. | Um arquivo só. |
 | `roles/` | Os cargos da experiência. | Um `.yaml` por cargo, com os dois idiomas dentro. |
 | `research/` | Os itens de pesquisa: o paper e o TCC. | Um `.yaml` por item, com os dois idiomas dentro. |
 
 O nome do arquivo (ou da pasta) é o identificador do item: é ele que as ligações usam. Os campos de cada coleção estão em `src/lib/schemas.ts`. Os nomes dos campos e das pastas são em inglês; o que se escreve dentro deles segue o idioma do site.
 
-**Parte do conteúdo ainda é de exemplo.** O que é de exemplo é inventado, está marcado com `[Exemplo]` ou `[Example]`, e sai do repo antes do lançamento:
-
-- os três textos de `texts/` (um artigo, uma nota de estudo e um rascunho);
-- a marca de cada projeto, `mark.svg`;
-- `image-to-come.svg`, nas pastas de `out-of-the-rabbit-hole` e de `beto`: marca o lugar de uma captura ou de um diagrama que ainda vai ser feito, com o texto alternativo e a legenda também marcados;
-- a legenda do diagrama do paper, `research.diagramCaption`;
-- o avatar, `src/assets/avatar.png`.
-
-O resto é rascunho do conteúdo de verdade, à espera da redação final. O repo é público: nada dos dossiês locais entra aqui sem passar pelas regras da seção 11 da spec.
+O conteúdo do repo é o de verdade. Um trecho inventado, para guardar lugar, leva a marca `[Exemplo]` ou `[Example]`, e o teste `nothing on the site is still an example` barra qualquer página com ela. O repo é público: nada dos dossiês locais entra aqui sem passar pelas regras da seção 11 da spec.
 
 ### Criar um texto
+
+Enquanto não há nenhum texto publicado, a lista mostra a frase `writing.empty` e leva aos projetos, e o Início não tem a seção de textos. O primeiro texto muda os dois sozinho. Um rascunho não conta.
 
 1. Crie a pasta `src/content/texts/<nome-do-texto>/`. O nome da pasta não aparece no site.
 2. Crie `text.yaml`, com o que vale para todas as versões:
@@ -394,7 +386,6 @@ O resto é rascunho do conteúdo de verdade, à espera da redação final. O rep
    type: article # o tipo de texto: article (artigo) ou study-note (nota de estudo)
    topics: [backend, architecture] # de um a três temas, da lista em src/lib/schemas.ts
    originalLanguage: pt-br # o idioma original: pt-br ou en
-   study: nome-do-estudo # opcional: o estudo de origem
    updatedOn: 2026-02-03 # opcional: a data de atualização, só depois de uma revisão de conteúdo
    draft: true # opcional: rascunho
    ```
@@ -415,7 +406,7 @@ O resto é rascunho do conteúdo de verdade, à espera da redação final. O rep
 
 O título e o resumo de uma linha também vão para o feed, para o `<head>` da página e para a imagem de compartilhamento do texto (ver "Descoberta").
 
-A página do texto mostra o título, o resumo de uma linha, o tipo de texto, a data, a data de atualização quando houver, os temas, o corpo e, no fim, o estudo de origem, com link para ele na lista de estudos. O corpo é o Markdown do arquivo, sem mudança. Um bloco de código aparece sobre o cinza do site, sem cores por linguagem.
+A página do texto mostra o título, o resumo de uma linha, o tipo de texto, a data, a data de atualização quando houver, os temas e o corpo. O corpo é o Markdown do arquivo, sem mudança. Um bloco de código aparece sobre o cinza do site, sem cores por linguagem.
 
 **Tradução.** Crie o arquivo do outro idioma na mesma pasta, com `title`, `summary` e `slug` no idioma dele, e mais o campo `translatedWithAI: true` (ou `false`), que toda tradução tem. Nada muda em `text.yaml`. Um texto sem tradução é só um texto sem esse segundo arquivo. A página da tradução mostra a nota de tradução: o idioma original, o link para o original e, com `translatedWithAI: true`, o aviso de que foi feita com IA.
 
@@ -454,6 +445,8 @@ A página do texto mostra o título, o resumo de uma linha, o tipo de texto, a d
 
    **O que foi descartado.** A alternativa que ficou de fora, e por quê.
 
+   **O que aprendi.** O que ficou dessa decisão.
+
    ### O título da segunda decisão
 
    ...
@@ -467,7 +460,7 @@ A página da história mostra, nesta ordem: a marca do projeto e o nome, o estad
 
 - Duas partes, cada uma sob um título `##`: primeiro as decisões de engenharia, depois "Como foi construído". Os títulos são escritos no idioma do arquivo.
 - De duas a quatro decisões, cada uma sob um título `###`.
-- Cada decisão tem o problema, a escolha e o que foi descartado. Um parágrafo que começa com uma frase em negrito (`**O problema.** ...`) vira um item da decisão: a frase em negrito é a legenda e o resto é a resposta. Uma decisão tem pelo menos esses três itens.
+- Cada decisão tem o problema, a escolha, o que foi descartado e o que foi aprendido. Um parágrafo que começa com uma frase em negrito (`**O problema.** ...`) vira um item da decisão: a frase em negrito é a legenda e o resto é a resposta. A construção pede pelo menos três itens por decisão, e os testes pedem os quatro.
 - O primeiro parágrafo de "Como foi construído" aparece em destaque.
 - Nenhum link sai do site: uma história do projeto não tem link para repo nem para demo. Links para páginas do site (`/research`) podem.
 - O corpo é só Markdown, sem tags de HTML: é o que deixa a construção conferir os links.
@@ -480,45 +473,9 @@ Quem dá essa estrutura ao corpo é `src/lib/project-story.ts`. O Astro guarda o
 ![O que a imagem mostra, para quem não a vê](./diagrama.svg "A legenda, que aparece abaixo da imagem.")
 ```
 
-A imagem fica sozinha no parágrafo e aparece com a moldura de um fio; a legenda, entre aspas, é opcional. Cada imagem é um arquivo só, que encolhe até a largura da tela: um diagrama largo precisa continuar legível em 390 px. Um arquivo de imagem serve aos dois idiomas, com o texto alternativo e a legenda escritos em cada um. Use SVG para diagramas e PNG para capturas, com no máximo a largura da coluna em dobro (cerca de 1600 px). Enquanto uma imagem não existe, `image-to-come.svg` marca o lugar dela, com `[Exemplo]` no texto alternativo e na legenda.
+A imagem fica sozinha no parágrafo e aparece com a moldura de um fio; a legenda, entre aspas, é opcional. Cada imagem é um arquivo só, que encolhe até a largura da tela: um diagrama largo precisa continuar legível em 390 px. Uma captura serve aos dois idiomas, com o texto alternativo e a legenda escritos em cada um. Um diagrama com palavras tem um arquivo por idioma, como `one-write.en.svg` e `one-write.pt-br.svg`. Use SVG para diagramas e PNG para capturas, com no máximo a largura da coluna em dobro (cerca de 1600 px).
 
-### Criar um estudo
-
-Crie `src/content/studies/<nome-do-estudo>.yaml`:
-
-```yaml
-name:
-  en: Study name
-  pt-br: Nome do estudo
-goal:
-  en: The goal, in one line.
-  pt-br: O objetivo, numa linha.
-status: in-progress # o status do estudo: in-progress ou completed
-start: 2026-02
-end: 2026-08 # só quando o status é completed
-links: # tudo opcional
-  texts: [nome-do-texto]
-  project: nome-do-projeto
-  certificate: https://exemplo.com/certificado
-  education: true # o estudo fez parte da formação
-  research: [nome-do-item-de-pesquisa]
-```
-
-Um texto que tem o estudo no campo `study` (o estudo de origem) já aparece ligado a ele: `links.texts` é só para os outros textos que o estudo quiser mostrar.
-
-A lista de estudos (`/studies` e `/pt-br/estudos`) mostra primeiro os estudos em andamento e depois os concluídos, agrupados pelo ano de `end`, do mais recente ao mais antigo. Um grupo sem estudos não aparece. Cada estudo mostra o nome, o objetivo, o status do estudo com os meses e as ligações que tiver:
-
-| Ligação | O que aparece | Para onde leva |
-|---|---|---|
-| `texts` e os textos que têm o estudo em `study` | O item da lista de textos, na versão do idioma da página ou no original, com a marca de idioma. Rascunhos ficam de fora. | O endereço dessa versão. |
-| `project` | O nome do projeto. | A história do projeto. |
-| `certificate` | O site do endereço, como `exemplo.com`. | O endereço do campo. É o único link que sai do site. |
-| `education` | A linha da formação, de `about.education`. | A formação, na página Sobre (`/about#education`). |
-| `research` | O título de cada item de pesquisa. | O item, na página Pesquisa. |
-
-Um estudo sem ligações mostra só o nome, o objetivo e o status. A página não tem porcentagem nem contagens. O nome do arquivo é o `id` do estudo na página: a página de um texto leva ao estudo de origem por `/studies#<nome-do-estudo>`.
-
-Um estudo que parou sai da lista: apague o arquivo. Ao terminar uma conferência, mude `checkedOn` em `src/content/lists/studies.yaml` (ver "A issue de conferência", abaixo).
+As capturas do Out of the Rabbit Hole vêm da demonstração do app, que só tem dados fictícios.
 
 ### Criar um item de pesquisa
 
@@ -557,12 +514,12 @@ whatItIs:
 
 A página Pesquisa (`/research` e `/pt-br/pesquisa`) mostra os itens na ordem de `order`. Cada item mostra o título e os campos; os rótulos dos campos vêm de `research`, nos arquivos de `src/content/pages/`.
 
-- **Paper:** o título fica em inglês nos dois idiomas. Depois vêm o lugar da publicação, os autores, o resumo, o que foi construído, o resultado, o link "Ler no IEEE Xplore", que leva a `https://doi.org/<doi>`, e o lugar do diagrama. O link é o único link da página que sai do site.
+- **Paper:** o título fica em inglês nos dois idiomas. Depois vêm o lugar da publicação, os autores, o resumo, o que foi construído, o resultado, o link "Ler no IEEE Xplore", que leva a `https://doi.org/<doi>`, e o diagrama. O link é o único link da página que sai do site.
 - **TCC:** o título fica em português, com a tradução entre parênteses na página em inglês. Depois vêm o que é, o resumo, o que foi construído, o resultado e "disponível a pedido", que leva ao contato, na página Sobre (`/about#contact`). Não tem imagem.
 
-O diagrama do paper ainda não foi desenhado: a página guarda o lugar dele, com a legenda de `research.diagramCaption`. A página não tem PDF nem figura copiada dos trabalhos. Os números de cada trabalho ficam só no arquivo dele, e a regra de saúde da seção 11 da spec vale para cada frase: pacientes sempre "simulados", e número só junto da ressalva.
+O diagrama do paper é um SVG por idioma, ao lado do arquivo do item: `haxd-paper.en.svg` e `haxd-paper.pt-br.svg`. Ele entra direto na página, com as fontes dela, e a legenda é `research.diagramCaption`. Um item sem os dois arquivos não mostra figura; com um só, a construção para. A página não tem PDF nem figura copiada dos trabalhos. Os números de cada trabalho ficam só no arquivo dele, e a regra de saúde da seção 11 da spec vale para cada frase: pacientes sempre "simulados", e número só junto da ressalva.
 
-O nome do arquivo é o `id` do item na página: a lista de estudos e o Início levam a ele por `/research#<nome-do-item>`.
+O nome do arquivo é o `id` do item na página: o Início leva a ele por `/research#<nome-do-item>`.
 
 ### Criar um cargo
 
@@ -594,15 +551,15 @@ Para tirar um cargo, apague o arquivo. O conteúdo de verdade segue a regra de c
 
 ### A página Sobre
 
-A página mostra, nesta ordem: a bio ao lado do avatar, a experiência, a formação e o contato. A bio e a linha da formação vêm de `about.bio` e `about.education`, nos dois arquivos de `src/content/pages/`. Os títulos das seções também vêm dali: o da experiência é `home.blocks.experienceCaption`, o mesmo do bloco do Início; o da formação é `studies.links.education`, o mesmo da ligação da lista de estudos; o do contato é `about.contact`.
+A página mostra, nesta ordem: a bio ao lado do avatar, a experiência, a formação e o contato. A bio e a linha da formação vêm de `about.bio` e `about.education`, nos dois arquivos de `src/content/pages/`. Os títulos das seções também vêm dali: o da experiência é `home.blocks.experienceCaption`, o mesmo do bloco do Início; o da formação é `about.educationTitle`; o do contato é `about.contact`.
 
 O contato mostra os canais de `src/lib/contact.ts`, os mesmos do rodapé: são os únicos links da página que saem do site. A página não tem tabela de skills, telefone, e-mail pessoal nem PDF.
 
-As seções da formação e do contato têm `id`: a lista de estudos leva a `/about#education`, e "disponível a pedido", na página Pesquisa, leva a `/about#contact`. Quem monta esses endereços é `aboutSectionPathOf`, em `src/lib/pages.ts`.
+As seções têm `id`: "disponível a pedido", na página Pesquisa, leva a `/about#contact`. Quem monta esses endereços é `aboutSectionPathOf`, em `src/lib/pages.ts`.
 
 ### O avatar
 
-O avatar é pixel art de 48 por 48 pixels, guardado ampliado seis vezes em `src/assets/avatar.png` (288 por 288). O atual é provisório: o desenho final é da issue de conteúdo final. A página o importa (`import avatar from "../assets/avatar.png"`), e a construção copia o arquivo, sem mexer nele, para um endereço com o resumo do conteúdo no nome; a largura e a altura do HTML saem do próprio arquivo. O CSS o mostra em múltiplos inteiros de 48 (96 px no celular, 144 px a partir de 561 px), com `image-rendering: pixelated`.
+O avatar é pixel art de 48 por 48 pixels, guardado ampliado seis vezes em `src/assets/avatar.png` (288 por 288). A página o importa (`import avatar from "../assets/avatar.png"`), e a construção copia o arquivo, sem mexer nele, para um endereço com o resumo do conteúdo no nome; a largura e a altura do HTML saem do próprio arquivo. O CSS o mostra em múltiplos inteiros de 48 (96 px no celular, 144 px a partir de 561 px), com `image-rendering: pixelated`.
 
 Quem desenha o arquivo é `tools/avatar.py`, que precisa do [Pillow](https://python-pillow.org):
 
@@ -625,7 +582,6 @@ A ordem de toda lista sai dos arquivos de conteúdo:
 | Temas de um texto | A ordem em `topics`. |
 | Textos | A data `publishedOn`: o mais recente vem primeiro. |
 | Cargos | O mês `start`: o mais recente vem primeiro. |
-| Estudos | O mês `start`: o mais recente vem primeiro. A lista de estudos separa os em andamento dos concluídos e agrupa os concluídos pelo ano de `end`, do mais recente ao mais antigo. |
 
 ### O que barra a construção
 
@@ -633,8 +589,7 @@ A conferência do conteúdo roda em toda construção (`npm run build`, e portan
 
 - falta um campo obrigatório, ou um campo tem um valor fora do formato;
 - um texto tem um tema fora da lista, nenhum tema ou mais de três;
-- uma ligação aponta para um estudo, texto, projeto ou item de pesquisa que não existe;
-- uma página fixa, um projeto ou um estudo existe num idioma e falta no outro. Para os textos essa regra não vale: a tradução é opcional;
+- uma página fixa ou um projeto existe num idioma e falta no outro. Para os textos essa regra não vale: a tradução é opcional;
 - um texto não tem a versão no idioma original, ou uma tradução não diz se foi feita com IA;
 - dois textos têm o mesmo `slug` no mesmo idioma;
 - um projeto não tem a marca do projeto, `mark.svg`, na pasta;
@@ -647,10 +602,10 @@ As páginas não leem as coleções direto. Elas pedem o conteúdo a `src/lib/co
 ```ts
 import { content } from "../lib/content.ts";
 
-const { texts, projects, studies, roles, research } = await content();
+const { texts, projects, roles, research } = await content();
 ```
 
-É ali que as versões de cada idioma são reunidas, que as listas são ordenadas, que as ligações são conferidas e que os rascunhos saem da construção publicada. Uma página que lesse a coleção direto mostraria os rascunhos.
+É ali que as versões de cada idioma são reunidas, que as listas são ordenadas e que os rascunhos saem da construção publicada. Uma página que lesse a coleção direto mostraria os rascunhos.
 
 ## A issue de conferência
 
@@ -697,8 +652,7 @@ O script cria a label se ela não existir. Ela não é uma label de triagem: as 
 
 ### O que fazer ao receber a issue
 
-1. Passe pela lista de conferência, marcando cada item: o status dos estudos (o que parou sai da lista), o cargo atual, o estado dos projetos, a bio e se as duas versões das páginas fixas ainda dizem a mesma coisa. Cada item diz em que arquivo de `src/content/` olhar.
+1. Passe pela lista de conferência, marcando cada item: o cargo atual, o estado dos projetos, a bio e se as duas versões das páginas fixas ainda dizem a mesma coisa. Cada item diz em que arquivo de `src/content/` olhar.
 2. Corrija o que mudou, como em "Conteúdo", acima.
-3. Mude `checkedOn`, em `src/content/lists/studies.yaml`, para o ano e o mês em que terminou, como `2027-02`. É a data "conferida em" que a lista de estudos mostra.
-4. Rode `scripts/check` e publique as mudanças.
-5. Feche a issue. Enquanto ela estiver aberta, a tarefa não abre a próxima.
+3. Rode `scripts/check` e publique as mudanças.
+4. Feche a issue. Enquanto ela estiver aberta, a tarefa não abre a próxima.

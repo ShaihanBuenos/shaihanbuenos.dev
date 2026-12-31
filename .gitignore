@@ -10,6 +10,7 @@
 # dependencies and outputs of the Astro project
 node_modules/
 dist/
+dist-with-texts/
 .astro/
 .wrangler/
 .env*

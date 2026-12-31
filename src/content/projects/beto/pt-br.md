@@ -1,6 +1,6 @@
 ---
 whatItIs: "Um produto que estou construindo, ainda não lançado: um PWA desenhado para funcionar sem conexão."
-description: "A história do Betô, um produto ainda não lançado: escritas que nunca se repetem, login próprio sem senha e o método de programar com agentes de IA, medido."
+description: "A história do Betô, um produto ainda não lançado: escritas que nunca se repetem, uma construção que protege a arquitetura e o método de programar com agentes de IA, medido."
 ---
 
 ## Decisões de engenharia
@@ -13,7 +13,9 @@ description: "A história do Betô, um produto ainda não lançado: escritas que
 
 **O que foi descartado.** Fazer tudo numa instrução só, com uma CTE: sob concorrência, ela pode voltar vazia.
 
-![[Exemplo] Aqui entra um diagrama: o mesmo registro chega duas vezes ao servidor e é gravado uma vez só.](./image-to-come.svg "[Exemplo] Diagrama a fazer: dois envios do mesmo registro, uma gravação.")
+**O que aprendi.** Numa instrução só, a leitura usa o retrato do banco de quando ela começou e não vê a linha que acabou de entrar. Dois passos simples acertam o que um passo elegante erra.
+
+![O mesmo registro sai do aparelho duas vezes. No servidor, o primeiro envio grava uma linha, e o segundo encontra a chave única e só lê a linha que já existe.](./one-write.pt-br.svg "Dois envios do mesmo registro, uma gravação.")
 
 ### Nada é apagado: desfazer é marcar o registro como anulado
 
@@ -23,13 +25,7 @@ description: "A história do Betô, um produto ainda não lançado: escritas que
 
 **O que foi descartado.** Apagar a linha com um `DELETE`. A chave única iria junto, e um reenvio traria o registro de volta.
 
-### Login próprio, sem senha, no lugar de um serviço de autenticação
-
-**O problema.** O app precisa de login sem senha, e a primeira decisão foi usar um serviço gerenciado de autenticação.
-
-**A escolha.** Login próprio com a conta do Google, por OIDC com PKCE, e sessão guardada no servidor, no Postgres, na mesma origem do app, com proteção contra CSRF. Nenhum JWT chega ao navegador. O login é testado de ponta a ponta contra um substituto do Google, escrito para os testes. O login por link no e-mail está planejado, ainda não construído.
-
-**O que foi descartado.** O Amazon Cognito, escolhido numa decisão anterior. A decisão nova substitui a antiga e registra o porquê.
+**O que aprendi.** Um limite do contrato vale dos dois lados. Desfazer muitos registros de uma vez passava do máximo que o servidor aceita, e o envio falhava até o frontend dividir em lotes.
 
 ### A construção barra o que quebra a arquitetura
 
@@ -39,13 +35,17 @@ description: "A história do Betô, um produto ainda não lançado: escritas que
 
 **O que foi descartado.** No backend, o ArchUnit: o Spring Modulith já estava no projeto, e manter os dois seria ter duas ferramentas para a mesma regra. No frontend, uma construção separada para cada módulo: não há um segundo time que precise publicar a sua parte sozinho.
 
+**O que aprendi.** Teste verde não prova que a regra está protegida. Falhas injetadas de propósito mostraram testes que passavam com parte da regra quebrada. Agora cada parte tem um teste que falha quando só ela quebra.
+
 ## Como foi construído
 
 O código foi escrito por agentes de IA, com o Claude Code, sob a especificação e a revisão que eu defini.
 
 O método tem quatro regras. A especificação vem primeiro. Os testes saem da especificação. Quem verifica não é quem implementou. E cada mudança passa por dois revisores de IA independentes, que não veem os achados um do outro.
 
-O backend é Java com Spring Boot e PostgreSQL; o frontend, React com TypeScript. Os testes do backend rodam contra um Postgres de verdade, com Testcontainers, e falhas injetadas de propósito mostram que eles pegam regressões.
+O backend é Java, onde eu tenho mais experiência, com Spring Boot. O banco é PostgreSQL puro, e não um serviço como o Supabase: tudo roda local por enquanto, e o destino é a AWS. O frontend é React com TypeScript, sem Next.js, porque toda tela fica atrás do login e nada precisa aparecer em buscadores.
+
+Os testes do backend rodam contra um Postgres de verdade, com Testcontainers, e falhas injetadas de propósito mostram que eles pegam regressões.
 
 Eu medi o método. A primeira medição mostrou que, de 19 PRs, 7 eram trabalho de processo e só 3 entregavam produto. Uma comparação entre dois jeitos de revisar achou dois defeitos que o fluxo antigo tinha deixado passar. O resultado ruim também fica aqui: pela minha própria medida, com o fluxo novo as linhas de processo subiram de 1,20 para 1,81 por linha de código e de teste. Depois disso, tirei duas ferramentas do processo.
 
