@@ -20,7 +20,7 @@ home:
   # does not come from another file, the caption.
   blocks:
     research: Systems that use LLMs
-    methodCaption: Method
+    methodCaption: Project method
     method: Agents guided by specs
     experienceCaption: Experience
     experience: Backend services

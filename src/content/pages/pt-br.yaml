@@ -20,7 +20,7 @@ home:
   # does not come from another file, the caption.
   blocks:
     research: Sistemas que usam LLMs
-    methodCaption: Método
+    methodCaption: Método dos projetos
     method: Agentes guiados por especificação
     experienceCaption: Experiência
     experience: Serviços de backend
