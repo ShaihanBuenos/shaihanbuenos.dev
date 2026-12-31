@@ -1,6 +1,6 @@
 ---
-whatItIs: "Um app local para o meu estudo de guitarra: um player de tablaturas que troca o timbre do amplificador a cada trecho, com um conselheiro de timbre feito com LLM. É um WIP: o app ainda não tem código."
-description: "A história do Ensaio, um app WIP para o meu estudo de guitarra: a pesquisa em fontes primárias, o plano de teste com hardware e o desenho da parte de IA."
+whatItIs: "Um app local para o meu estudo de guitarra: um player de tablaturas que troca o timbre do amplificador a cada trecho, com um conselheiro de timbre feito com LLM."
+description: "A história do Ensaio, um app para o meu estudo de guitarra: a pesquisa em fontes primárias, o plano de teste com hardware e o desenho da parte de IA."
 ---
 
 ## Decisões de engenharia
