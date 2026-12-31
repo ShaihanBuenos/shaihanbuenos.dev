@@ -184,18 +184,23 @@
 /* The action links: the way back to the list, and the link of a research
    item. */
 .reading-end p,
-.research-item .action {
+:is(.research-item, .no-texts) .action {
   font-weight: 500;
 }
 
 .reading-end a,
-.research-item .action a {
+:is(.research-item, .no-texts) .action a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
 
 /* ---------- the list of texts ---------- */
+
+/* Before the first text: what the list says, and the way to the projects. */
+.no-texts {
+  margin-top: 1.8rem;
+}
 
 /* Phone first: the title, the summary and then the captions, with the date
    among them. On a wider screen the date moves to a narrow column of its own. */

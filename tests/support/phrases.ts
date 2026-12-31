@@ -44,6 +44,7 @@ writing:
     ai: test ai
     career: test career
     academic: test academic
+  empty: Test no texts yet.
   all: Test all texts
   updatedOn: test revised on
   translationNote:

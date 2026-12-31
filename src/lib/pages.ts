@@ -7,13 +7,6 @@ export const FIXED_PAGES = ["home", ...MENU_PAGES] as const;
 
 export type FixedPage = (typeof FIXED_PAGES)[number];
 
-// Whether a fixed page is on the site. Writing only is once there is a text
-// to read: with the first one published it comes by itself, and with it the
-// feeds. Every list of pages goes through here.
-export function isOnSite(page: FixedPage, { texts }: { texts: readonly unknown[] }): boolean {
-  return page !== "writing" || texts.length > 0;
-}
-
 // The path of each fixed page in each language, written in that language.
 const PATHS: Record<FixedPage, Record<Language, string>> = {
   home: { en: homeOf("en"), "pt-br": homeOf("pt-br") },

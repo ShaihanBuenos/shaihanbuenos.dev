@@ -29,7 +29,7 @@ const phrases = pages[language];
 const paper = research.find((item) => item.type === "paper");
 
 // The three most recent texts, each in the version this page shows. Without a
-// published text, Home does not speak of them.
+// published text, Home only has the way to the list.
 const recentTexts = texts
   .slice(0, 3)
   .map((text) => ({ ...text, shown: versionIn(text, language) }));
@@ -106,11 +106,9 @@ const lastYear = experience?.end?.slice(0, 4);
         </a>
       ))}
     </div>
-    {recentTexts.length > 0 && (
-      <a class="block exit writing" href={pathOf("writing", language)}>
-        <strong>{phrases.writing.name}</strong>
-      </a>
-    )}
+    <a class="block exit writing" href={pathOf("writing", language)}>
+      <strong>{phrases.writing.name}</strong>
+    </a>
     <span class="plan-end" aria-hidden="true"></span>
   </div>
 

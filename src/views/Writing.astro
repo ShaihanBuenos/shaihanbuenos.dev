@@ -3,6 +3,7 @@ import TextItem from "../components/TextItem.astro";
 import Reading from "../layouts/Reading.astro";
 import { content } from "../lib/content.ts";
 import { languageOf } from "../lib/languages.ts";
+import { pathOf } from "../lib/pages.ts";
 
 const language = languageOf(Astro.currentLocale);
 const { pages, texts } = await content();
@@ -10,9 +11,18 @@ const phrases = pages[language];
 ---
 
 <Reading title={phrases.writing.name} description={phrases.writing.description}>
-  <ul class="text-list">
-    {texts.map((text) => (
-      <TextItem text={text} />
-    ))}
-  </ul>
+  {texts.length > 0 ? (
+    <ul class="text-list">
+      {texts.map((text) => (
+        <TextItem text={text} />
+      ))}
+    </ul>
+  ) : (
+    <div class="no-texts">
+      <p>{phrases.writing.empty}</p>
+      <p class="action">
+        <a href={pathOf("projects", language)}>{phrases.home.more.projects}</a>
+      </p>
+    </div>
+  )}
 </Reading>

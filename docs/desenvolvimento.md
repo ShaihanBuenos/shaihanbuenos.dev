@@ -150,7 +150,7 @@ Na prévia de verdade, o mesmo `curl` vale com o endereço dela.
 |---|---|
 | `wrangler.jsonc` | A configuração do deploy na Cloudflare (ver "Deploy", acima). |
 | `astro.config.ts` | A configuração do Astro: endereço do site, idiomas, formato da saída e o arquivo `_headers`. |
-| `src/pages/` | Um arquivo por endereço. As páginas em inglês ficam na raiz. A lista de textos (`[writing].astro`) e os feeds têm o nome entre colchetes porque só são gerados quando há um texto publicado. `projects/[project].astro` gera uma página por pasta de projeto, e `writing/[text].astro`, uma página por texto que tem versão em inglês. Também ficam aqui os arquivos que não são páginas: os feeds (`[feed].xml.ts`), o mapa do site (`sitemap.xml.ts`), o `robots.txt.ts` e as imagens de compartilhamento (`share/[...image].png.ts`). |
+| `src/pages/` | Um arquivo por endereço. As páginas em inglês ficam na raiz. `projects/[project].astro` gera uma página por pasta de projeto, e `writing/[text].astro`, uma página por texto que tem versão em inglês. Também ficam aqui os arquivos que não são páginas: os feeds (`rss.xml.ts`), o mapa do site (`sitemap.xml.ts`), o `robots.txt.ts` e as imagens de compartilhamento (`share/[...image].png.ts`). |
 | `src/pages/pt-br/` | As páginas em português. `textos/[text].astro` gera uma página por texto que tem versão em português. |
 | `src/layouts/Base.astro` | O layout comum a todas as páginas: a moldura, o menu, o botão de idioma, o rodapé e a troca de página. Ele monta o `<head>` de toda página: o título da aba, a descrição, o endereço canônico, o hreflang, o feed do idioma e a imagem de compartilhamento (ver "Descoberta", abaixo). O slot `head` recebe o que uma página acrescenta ao `<head>`: o movimento, nas páginas que têm, e os dados estruturados. |
 | `src/layouts/Reading.astro` | A coluna de leitura simples: o título e, abaixo dele, o que a página puser. É a da lista de textos, da página de um texto, da página Pesquisa, da página Sobre e do "não encontrado". |
@@ -220,7 +220,7 @@ No dia do lançamento, troque para `true`. Os dois testes de não indexar, em `t
 
 ### Os feeds
 
-Há um feed por idioma: `/rss.xml` e `/pt-br/rss.xml`, no formato RSS 2.0. Eles existem quando a seção Textos existe (ver "Criar um texto", abaixo). Quem monta os dois é `src/lib/feed.ts`, com os textos de `content()`:
+Há um feed por idioma: `/rss.xml` e `/pt-br/rss.xml`, no formato RSS 2.0. Quem monta os dois é `src/lib/feed.ts`, com os textos de `content()`:
 
 - Cada feed traz todos os textos uma única vez, artigos e notas de estudo juntos, do mais recente ao mais antigo. O texto entra na versão do idioma do feed quando ela existe, e no original quando não existe. Rascunho não entra.
 - Cada item tem o título, o endereço da versão mostrada, a data de publicação, o tipo de texto (`<category>`, com o nome do tipo no idioma do feed), o resumo de uma linha (`<description>`) e o texto inteiro (`<content:encoded>`), com os endereços escritos por extenso e as imagens da pasta do texto. Uma tradução leva a nota de tradução no começo do texto.
@@ -298,7 +298,7 @@ O bloco de JSON-LD é uma lista de um item só (`[{...}]`). Os testes do movimen
 ### O que muda no dia do lançamento
 
 1. Troque `INDEXABLE` para `true` em `src/lib/config.ts` e tire os dois testes de não indexar de `tests/site.test.ts`. O teste "on launch day", em `tests/discovery.test.ts`, já confere uma cópia do site com a chave ligada.
-2. Se já houver um texto publicado, valide os dois feeds pelo endereço, no validador do W3C, com o domínio apontando para o site.
+2. Com o domínio apontando para o site, valide os dois feeds pelo endereço, no validador do W3C.
 3. Cole o endereço de uma página de cada tipo num depurador de cartões (o do LinkedIn, por exemplo) e confira a imagem de compartilhamento. Até o lançamento, o `og:image` aponta para `https://shaihanbuenos.dev`, que ainda não responde: na prévia, a imagem só abre pelo endereço da própria prévia.
 4. Envie `https://shaihanbuenos.dev/sitemap.xml` ao Google Search Console e ao Bing Webmaster Tools.
 
@@ -383,7 +383,7 @@ O resto é rascunho do conteúdo de verdade, à espera da redação final. O rep
 
 ### Criar um texto
 
-**A seção Textos só existe com um texto publicado.** Sem nenhum, ela não está no menu, no Início nem no mapa do site, e os feeds não são gerados. O primeiro texto traz tudo de volta sozinho. Um rascunho não conta. Quem decide é `isOnSite`, em `src/lib/pages.ts`. Ao publicar o primeiro, ponha "textos" de volta em `home.description`, nos dois arquivos de `src/content/pages/`.
+Enquanto não há nenhum texto publicado, a lista mostra a frase `writing.empty` e leva aos projetos, e o Início não tem a seção de textos. O primeiro texto muda os dois sozinho. Um rascunho não conta.
 
 1. Crie a pasta `src/content/texts/<nome-do-texto>/`. O nome da pasta não aparece no site.
 2. Crie `text.yaml`, com o que vale para todas as versões:
