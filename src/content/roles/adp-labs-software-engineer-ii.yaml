@@ -10,9 +10,9 @@ achievements:
     pt-br: Desenvolvi e entreguei web components de micro-frontend da plataforma internacional de folha de pagamento, escritos em TypeScript com Stencil.
   - en: I moved to the backend, where I built REST microservices in Java and Spring Boot, with MySQL, running in Docker containers orchestrated by Kubernetes on AWS.
     pt-br: Passei para o backend, onde desenvolvi microsserviços REST com Java e Spring Boot, com MySQL, em contêineres Docker orquestrados por Kubernetes na AWS.
-  - en: I kept quality in check with TDD (JUnit) and BDD (Cucumber) suites, and used Spring Cloud Contract to validate the contracts between microservices and micro-frontends.
+  - en: I ensured quality with TDD (JUnit) and BDD (Cucumber) suites, and used Spring Cloud Contract to validate the contracts between microservices and micro-frontends.
     pt-br: Garanti a qualidade com suítes de TDD (JUnit) e BDD (Cucumber), e usei Spring Cloud Contract para validar os contratos entre microsserviços e micro-frontends.
-  - en: I improved the response time of the APIs with local caching with Caffeine and distributed caching with Redis, so they could handle large volumes of payroll data.
+  - en: I improved API response times with local caching in Caffeine and distributed caching in Redis, to handle large volumes of payroll data.
     pt-br: Melhorei o tempo de resposta das APIs com cache local com Caffeine e distribuído com Redis, para lidar com grandes volumes de dados de folha de pagamento.
   - en: Alongside the backend work, I created skills, tools and MCP (Model Context Protocol) servers that the team uses for development with AI.
     pt-br: Além do trabalho de backend, criei skills, tools e servidores MCP (Model Context Protocol) que o time usa no desenvolvimento com IA.

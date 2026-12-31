@@ -27,7 +27,7 @@ home:
   # The end of the experience while the current role has none.
   today: today
   # The paper callout: one plain sentence, without numbers.
-  paper: An architecture that puts an LLM to follow the blood pressure readings of simulated patients, with the answer in a fixed shape, checked by code.
+  paper: An architecture in which an LLM follows the blood pressure readings of simulated patients and answers in a fixed format that code checks.
   # The link that closes each section.
   more:
     research: About the research
@@ -120,7 +120,7 @@ research:
 about:
   name: About
   description: "Who Shaihan Buenos is: the bio, the experience as a software engineer, the education and the contact."
-  bio: "I'm a software engineer at ADP Labs, in Porto Alegre, where I work on backend services. I'm the first author of a paper published by IEEE on using LLMs in hypertension care, and I build my own projects. I use AI guided by specs: I write the specs, plan and review. Right now I'm studying React and TypeScript, along with spec-driven development with AI agents, and I write here about what I learn."
+  bio: "I'm a software engineer at ADP Labs, in Porto Alegre, where I work on backend services. I'm the first author of a paper published by IEEE on using LLMs in hypertension care, and I build my own projects. I use AI in a spec-driven way: I write the specs, plan the work and review it. Right now I'm studying React and TypeScript, along with spec-driven development with AI agents, and I write here about what I learn."
   # The alternative text of the avatar.
   avatarAlt: Pixel art avatar of Shaihan Buenos
   # The end of a period while the role is the current one.
