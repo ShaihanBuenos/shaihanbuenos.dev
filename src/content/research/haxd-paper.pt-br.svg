@@ -1,42 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 736" width="400" height="736" role="img" fill="#14161b" style="font-family: var(--text)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 732" width="400" height="732" role="img" fill="#14161b" style="font-family: var(--text)">
   <title>A arquitetura do paper</title>
-  <desc>A leitura de pressão de um paciente simulado chega por webhook. O n8n orquestra três passos: busca os dados do paciente simulado na API em FastAPI, consulta a diretriz do fenótipo no serviço em Flask, que decide por regras, e monta o prompt. O LLM responde na conversa daquele paciente simulado. Uma guarda confere o JSON e tenta de novo quando ele é inválido. A resposta traz a classificação, o fenótipo, os medicamentos e o alerta crítico.</desc>
-  <rect width="400" height="736" fill="#fbfaf8" />
-  <rect x="24" y="24" width="352" height="80" fill="#e6e5e3" stroke="#14161b" stroke-width="1.5" />
-  <text x="40" y="48" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">WEBHOOK</text>
-  <text x="40" y="71" font-size="15" font-weight="600">Leitura de pressão</text>
-  <text x="40" y="91" font-size="13.5">de um paciente simulado</text>
-  <path d="M200 104V139M195 132L200 139L205 132" fill="none" stroke="#14161b" stroke-width="1.5" />
-  <rect x="24" y="140" width="352" height="236" fill="#f4dccf" stroke="#14161b" stroke-width="1.5" />
-  <text x="40" y="164" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">N8N · ORQUESTRA</text>
-  <rect x="40" y="178" width="320" height="56" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
-  <text x="56" y="212" font-size="13" style="font-family: var(--mono); letter-spacing: 0.02em">1</text>
-  <text x="80" y="203" font-size="14.5" font-weight="600">Dados do paciente simulado</text>
-  <text x="80" y="221" font-size="13">API em FastAPI</text>
-  <rect x="40" y="242" width="320" height="56" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
-  <text x="56" y="276" font-size="13" style="font-family: var(--mono); letter-spacing: 0.02em">2</text>
-  <text x="80" y="267" font-size="14.5" font-weight="600">Diretriz do fenótipo</text>
-  <text x="80" y="285" font-size="13">serviço em Flask, por regras</text>
-  <rect x="40" y="306" width="320" height="56" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
-  <text x="56" y="340" font-size="13" style="font-family: var(--mono); letter-spacing: 0.02em">3</text>
-  <text x="80" y="331" font-size="14.5" font-weight="600">Prompt</text>
-  <text x="80" y="349" font-size="13">dados, diretriz e leitura</text>
-  <path d="M200 376V411M195 404L200 411L205 404" fill="none" stroke="#14161b" stroke-width="1.5" />
-  <rect x="24" y="412" width="264" height="80" fill="#c3cbec" stroke="#14161b" stroke-width="1.5" />
-  <text x="40" y="436" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">LLM · ASSISTANTS API</text>
-  <text x="40" y="459" font-size="15" font-weight="600">Uma conversa</text>
-  <text x="40" y="479" font-size="13.5">por paciente simulado</text>
-  <path d="M156 492V527M151 520L156 527L161 520" fill="none" stroke="#14161b" stroke-width="1.5" />
-  <rect x="24" y="528" width="264" height="60" fill="#e6e5e3" stroke="#14161b" stroke-width="1.5" />
-  <text x="40" y="551" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">GUARDA</text>
-  <text x="40" y="574" font-size="15" font-weight="600">Confere o JSON</text>
-  <path d="M288 558H312V452H289M296 447L289 452L296 457" fill="none" stroke="#14161b" stroke-width="1.5" />
-  <text x="322" y="490" font-size="13">inválido:</text>
-  <text x="322" y="507" font-size="13">tenta</text>
-  <text x="322" y="524" font-size="13">de novo</text>
-  <path d="M156 588V623M151 616L156 623L161 616" fill="none" stroke="#14161b" stroke-width="1.5" />
-  <rect x="24" y="624" width="352" height="88" fill="#efc8b6" stroke="#14161b" stroke-width="1.5" />
-  <text x="40" y="648" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">RESPOSTA EM JSON</text>
-  <text x="40" y="671" font-size="15" font-weight="600">classificação · fenótipo</text>
-  <text x="40" y="693" font-size="15" font-weight="600">medicamentos · alerta crítico</text>
+  <desc>A leitura de pressão de um paciente simulado chega por webhook e entra no n8n, que orquestra o caminho. Ele busca os dados do paciente simulado na API em FastAPI e a diretriz do fenótipo no serviço em Flask, que decide por regras. As duas coisas e a leitura formam o prompt. O LLM responde na conversa daquele paciente simulado. Uma guarda confere o JSON e, se ele é inválido, pede de novo. A resposta tem quatro campos: classificação, fenótipo, medicamentos e alerta crítico.</desc>
+  <rect x="0" y="0" width="400" height="732" fill="#fbfaf8" />
+  <path d="M20 0V732M40 0V732M60 0V732M80 0V732M100 0V732M120 0V732M140 0V732M160 0V732M180 0V732M200 0V732M220 0V732M240 0V732M260 0V732M280 0V732M300 0V732M320 0V732M340 0V732M360 0V732M380 0V732M0 20H400M0 40H400M0 60H400M0 80H400M0 100H400M0 120H400M0 140H400M0 160H400M0 180H400M0 200H400M0 220H400M0 240H400M0 260H400M0 280H400M0 300H400M0 320H400M0 340H400M0 360H400M0 380H400M0 400H400M0 420H400M0 440H400M0 460H400M0 480H400M0 500H400M0 520H400M0 540H400M0 560H400M0 580H400M0 600H400M0 620H400M0 640H400M0 660H400M0 680H400M0 700H400M0 720H400" stroke="rgba(20,22,27,.06)" fill="none" />
+  <rect x="20" y="20" width="360" height="80" fill="rgba(20,22,27,.1)" stroke="#14161b" stroke-width="1.5" />
+  <text x="36" y="44" font-size="11" style="font-family: var(--mono); letter-spacing: -0.01em">WEBHOOK</text>
+  <text x="36" y="67" font-size="16" font-weight="600">Leitura de pressão</text>
+  <text x="36" y="86" font-size="13.5">de um paciente simulado</text>
+  <path d="M246 60H270L277 44L287 78L296 32L305 66L311 60H364" fill="none" stroke="#d65c24" stroke-width="3" />
+  <path d="M60 100V356" fill="none" stroke="#14161b" stroke-width="7" />
+  <rect x="36" y="128" width="48" height="26" fill="#14161b" />
+  <text x="60" y="146" font-size="12" font-weight="500" style="font-family: var(--mono); letter-spacing: -0.01em" fill="#fbfaf8" text-anchor="middle">n8n</text>
+  <path d="M60 192H100M60 264H100" fill="none" stroke="#14161b" stroke-width="2.5" />
+  <circle cx="60" cy="192" r="5" fill="#14161b" />
+  <circle cx="60" cy="264" r="5" fill="#14161b" />
+  <rect x="100" y="160" width="260" height="64" fill="rgba(214,92,36,.2)" stroke="#14161b" stroke-width="1.5" />
+  <text x="116" y="187" font-size="15" font-weight="600">Dados do paciente</text>
+  <text x="116" y="207" font-size="13.5">simulado · FastAPI</text>
+  <rect x="100" y="232" width="260" height="64" fill="rgba(214,92,36,.2)" stroke="#14161b" stroke-width="1.5" />
+  <text x="116" y="259" font-size="15" font-weight="600">Diretriz do fenótipo</text>
+  <text x="116" y="279" font-size="13.5">por regras · Flask</text>
+  <path d="M360 192H376V330H342M360 264H376" fill="none" stroke="#14161b" stroke-width="2.5" />
+  <circle cx="376" cy="264" r="5" fill="#14161b" />
+  <path d="M351 324L342 330L351 336" fill="none" stroke="#14161b" stroke-width="2.5" />
+  <rect x="20" y="308" width="320" height="48" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
+  <text x="36" y="338" font-size="15" font-weight="600">Prompt</text>
+  <text x="98" y="338" font-size="13.5">dados + diretriz + leitura</text>
+  <path d="M160 356V384" fill="none" stroke="#14161b" stroke-width="2.5" />
+  <path d="M154 379L160 388L166 379" fill="none" stroke="#14161b" stroke-width="2.5" />
+  <rect x="20" y="392" width="270" height="104" fill="rgba(24,62,201,.26)" stroke="#14161b" stroke-width="1.5" />
+  <text x="34" y="452" font-size="54" font-weight="300">LLM</text>
+  <text x="36" y="480" font-size="13.5">uma conversa por paciente simulado</text>
+  <path d="M160 496V524" fill="none" stroke="#14161b" stroke-width="2.5" />
+  <path d="M154 519L160 528L166 519" fill="none" stroke="#14161b" stroke-width="2.5" />
+  <rect x="20" y="532" width="270" height="32" fill="#14161b" />
+  <text x="36" y="552" font-size="11" font-weight="500" style="font-family: var(--mono); letter-spacing: -0.01em" fill="#fbfaf8">A GUARDA CONFERE O JSON</text>
+  <path d="M290 548H318V444H298" fill="none" stroke="#183ec9" stroke-width="2.5" stroke-dasharray="6 6" />
+  <path d="M306 438L297 444L306 450" fill="none" stroke="#183ec9" stroke-width="2.5" />
+  <text x="330" y="484" font-size="13">inválido:</text>
+  <text x="330" y="501" font-size="13">pede de</text>
+  <text x="330" y="518" font-size="13">novo</text>
+  <path d="M160 564V588" fill="none" stroke="#14161b" stroke-width="2.5" />
+  <path d="M154 583L160 592L166 583" fill="none" stroke="#14161b" stroke-width="2.5" />
+  <rect x="20" y="596" width="360" height="116" fill="rgba(214,92,36,.34)" stroke="#14161b" stroke-width="1.5" />
+  <text x="36" y="617" font-size="13" font-weight="500" style="font-family: var(--mono); letter-spacing: -0.01em">{</text>
+  <text x="52" y="637" font-size="12" font-weight="500" style="font-family: var(--mono); letter-spacing: -0.01em">"classificacao":</text>
+  <text x="364" y="637" font-size="13" text-anchor="end">por leitura</text>
+  <text x="52" y="654" font-size="12" font-weight="500" style="font-family: var(--mono); letter-spacing: -0.01em">"fenotipo":</text>
+  <text x="364" y="654" font-size="13" text-anchor="end">do paciente simulado</text>
+  <text x="52" y="671" font-size="12" font-weight="500" style="font-family: var(--mono); letter-spacing: -0.01em">"medicamentos":</text>
+  <text x="364" y="671" font-size="13" text-anchor="end">em uso</text>
+  <text x="52" y="688" font-size="12" font-weight="500" style="font-family: var(--mono); letter-spacing: -0.01em">"critical":</text>
+  <text x="364" y="688" font-size="13" text-anchor="end">alerta</text>
+  <text x="36" y="704" font-size="13" font-weight="500" style="font-family: var(--mono); letter-spacing: -0.01em">}</text>
 </svg>
