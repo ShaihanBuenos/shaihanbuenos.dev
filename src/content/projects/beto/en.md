@@ -1,5 +1,5 @@
 ---
-whatItIs: "A product I am building, not launched yet: a PWA for daily records, designed to work offline."
+whatItIs: "A product I am building, not launched yet: a PWA designed to work offline."
 description: "The story of Betô, a product that is not launched yet: writes that never repeat, passwordless login of its own and the method of writing code with AI agents, measured."
 ---
 

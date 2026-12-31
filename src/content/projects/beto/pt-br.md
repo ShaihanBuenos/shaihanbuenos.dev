@@ -1,5 +1,5 @@
 ---
-whatItIs: "Um produto que estou construindo, ainda não lançado: um PWA de registros diários, desenhado para funcionar sem conexão."
+whatItIs: "Um produto que estou construindo, ainda não lançado: um PWA desenhado para funcionar sem conexão."
 description: "A história do Betô, um produto ainda não lançado: escritas que nunca se repetem, login próprio sem senha e o método de programar com agentes de IA, medido."
 ---
 
