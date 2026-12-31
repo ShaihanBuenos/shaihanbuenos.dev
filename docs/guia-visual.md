@@ -137,7 +137,7 @@ As reservas são `"Helvetica Neue", Helvetica, Arial, sans-serif` nas duas prime
 | Título de seção | `.prose h2`, `.about-section h2`, `.research-item h2` | display 400 | `1.7rem` | 1.2 |
 | Título menor | `.company h3`, `.research-item.thesis h2` | display 400 | `1.35rem` | 1.2 |
 | Título de texto na lista | `.text-list h2` | texto 600 | `1.25rem` | 1.3 |
-| Subtítulo | `.prose h3`, `.roles h4` | texto 600 | `1.15rem` | 1.35 |
+| Subtítulo | `.prose h3`, `.roles h4`; `dt.caption` no celular | texto 600 | `1.15rem` | 1.35 |
 | Texto de leitura | `.prose`, `.about-bio` | texto 400 | `1.125rem` | 1.68 |
 | Destaque | `.prose blockquote` | display 300 | `1.3rem` | 1.35 |
 | Código em linha | `.prose code` | mono 400 | `0.84em` | herdada |
@@ -356,6 +356,8 @@ Sai do Markdown do projeto, montada por `src/lib/project-story.ts`. Escreva o co
   <dl><dt class="caption">O problema</dt><dd>…</dd></dl>
 </article>
 ```
+
+No celular, o termo (`dt.caption`) vira um subtítulo em fonte de texto, peso 600 e 1.15rem, com um fio fino antes de cada um, menos do primeiro. A partir de 561px, volta a ser legenda, numa coluna de 8.5rem. A regra fica em `base.css` e vale também para o item de pesquisa.
 
 As decisões ficam sobre a folha, e "Como foi construído", sobre safira.
 

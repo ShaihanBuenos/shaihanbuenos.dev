@@ -105,6 +105,26 @@ h3 {
   font-variant-numeric: tabular-nums;
 }
 
+/* The terms of a list of fields ("The problem", "What I built"). On a wide
+   screen a term is a caption in a column of its own. On a phone it sits over
+   its answer, so it reads as a small heading, with a thin line before it. */
+@media not (min-width: 561px) {
+  dt.caption {
+    font-family: var(--text);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.35;
+  }
+
+  dt.caption:not(:first-child) {
+    margin-top: 1.1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+}
+
 /* The "skip to content" link: it only shows when it receives focus. */
 .skip {
   position: absolute;

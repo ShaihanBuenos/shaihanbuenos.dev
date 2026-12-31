@@ -87,12 +87,11 @@
 .decision dl {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 0.15rem;
+  gap: 0.25rem;
 }
 
 .decision dd {
   max-width: 60ch;
-  margin-bottom: 0.7rem;
 }
 
 /* ---------- the captures and the diagram ---------- */
@@ -123,10 +122,6 @@
 
   .decision dt {
     padding-top: 0.32rem;
-  }
-
-  .decision dd {
-    margin-bottom: 0;
   }
 }
 
