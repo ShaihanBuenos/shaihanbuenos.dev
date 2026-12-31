@@ -84,7 +84,7 @@ Quem publica é a própria Cloudflare (Workers Builds), ligada a este repo no pa
 | Um push no `master` | `npm run build` e `npx wrangler deploy` | No endereço da prévia, abaixo. |
 | Um push em outro branch | `npm run build` e `npx wrangler preview` | Num endereço próprio do branch. |
 
-Endereço da prévia: _a preencher depois da ligação_
+Endereço da prévia: <https://shaihanbuenos-dev.shaihanbreg.workers.dev>
 
 Os dois comandos de cada linha, o branch de produção e as prévias dos outros branches são ajustes do painel, e não deste repo: ver "O que fica no painel", abaixo.
 
