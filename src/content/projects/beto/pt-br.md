@@ -15,13 +15,13 @@ description: "A história do Betô, um produto ainda não lançado: escritas que
 
 ![[Exemplo] Aqui entra um diagrama: o mesmo registro chega duas vezes ao servidor e é gravado uma vez só.](./image-to-come.svg "[Exemplo] Diagrama a fazer: dois envios do mesmo registro, uma gravação.")
 
-### Nada é apagado: desfazer é gravar uma anulação
+### Nada é apagado: desfazer é marcar o registro como anulado
 
 **O problema.** Desfazer um registro é mais uma operação que vai poder ser feita sem conexão e reenviada. Ela precisa passar pelo mesmo caminho dos registros.
 
-**A escolha.** O servidor nunca apaga um registro. Desfazer grava uma anulação, e o desenho da fila de envio, que ainda não foi construída, ganhou a operação de anular. O lote responde com um status para cada item.
+**A escolha.** Desfazer nunca apaga o registro no servidor: marca o registro como anulado. O desenho da fila de envio, que ainda não foi construída, ganhou a operação de anular. O lote responde com um status para cada item.
 
-**O que foi descartado.** Apagar a linha com um `DELETE`.
+**O que foi descartado.** Apagar a linha com um `DELETE`. A chave única iria junto, e um reenvio traria o registro de volta.
 
 ### Login próprio, sem senha, no lugar de um serviço de autenticação
 
@@ -37,7 +37,7 @@ description: "A história do Betô, um produto ainda não lançado: escritas que
 
 **A escolha.** Os limites são conferidos pela construção, dos dois lados: no backend, com Spring Modulith; no frontend, com uma regra de ESLint que tem os próprios testes. O contrato OpenAPI só aceita mudanças que acrescentam, e uma verificação barra a divergência entre o contrato e o código.
 
-**O que foi descartado.** Deixar os limites só na documentação e na revisão.
+**O que foi descartado.** No backend, o ArchUnit: o Spring Modulith já estava no projeto, e manter os dois seria ter duas ferramentas para a mesma regra. No frontend, uma construção separada para cada módulo: não há um segundo time que precise publicar a sua parte sozinho.
 
 ## Como foi construído
 
@@ -47,6 +47,6 @@ O método tem quatro regras. A especificação vem primeiro. Os testes saem da e
 
 O backend é Java com Spring Boot e PostgreSQL; o frontend, React com TypeScript. Os testes do backend rodam contra um Postgres de verdade, com Testcontainers, e falhas injetadas de propósito mostram que eles pegam regressões.
 
-Eu medi o método. A primeira medição mostrou que, de 19 PRs, 7 eram trabalho de processo e só 3 entregavam produto. Uma comparação entre dois jeitos de revisar achou dois defeitos que o fluxo antigo tinha deixado passar. Depois disso, comecei a tirar duas ferramentas do processo. O resultado ruim também fica aqui: pela minha própria medida, as linhas de processo por linha de código não caíram, 1,81 contra 1,20.
+Eu medi o método. A primeira medição mostrou que, de 19 PRs, 7 eram trabalho de processo e só 3 entregavam produto. Uma comparação entre dois jeitos de revisar achou dois defeitos que o fluxo antigo tinha deixado passar. O resultado ruim também fica aqui: pela minha própria medida, com o fluxo novo as linhas de processo subiram de 1,20 para 1,81 por linha de código e de teste. Depois disso, tirei duas ferramentas do processo.
 
-Hoje o Betô roda só na minha máquina: o login, um cadastro e o primeiro tipo de registro, com desfazer. A fila sem conexão e a instalação como PWA estão planejadas.
+Hoje o Betô tem o login, um cadastro e o primeiro tipo de registro, com desfazer. A fila sem conexão e a instalação como PWA estão planejadas.

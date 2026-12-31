@@ -15,13 +15,13 @@ description: "The story of Betô, a product that is not launched yet: writes tha
 
 ![[Example] A diagram goes here: the same record reaches the server twice and is stored once.](./image-to-come.svg "[Example] Diagram to come: two sends of the same record, one write.")
 
-### Nothing is deleted: undoing writes a void
+### Nothing is deleted: undoing marks the record as voided
 
 **The problem.** Undoing a record is one more operation that will be done offline and resent. It has to travel the same path as the records.
 
-**The choice.** The server never deletes a record. Undoing writes a void, and the design of the send queue, which is not built yet, gained a void operation. The batch answers with a status for each item.
+**The choice.** Undoing never deletes the record on the server: it marks the record as voided. The design of the send queue, which is not built yet, gained a void operation. The batch answers with a status for each item.
 
-**What was ruled out.** Removing the row with a `DELETE`.
+**What was ruled out.** Removing the row with a `DELETE`. The unique key would go with it, and a resend would bring the record back.
 
 ### Passwordless login of its own, in place of an authentication service
 
@@ -37,7 +37,7 @@ description: "The story of Betô, a product that is not launched yet: writes tha
 
 **The choice.** The boundaries are checked by the build, on both sides: on the backend, with Spring Modulith; on the frontend, with an ESLint rule that has tests of its own. The OpenAPI contract only accepts additive changes, and a check stops the contract and the code from drifting apart.
 
-**What was ruled out.** Leaving the boundaries to the documentation and to review.
+**What was ruled out.** On the backend, ArchUnit: Spring Modulith was already in the project, and keeping both would mean two tools for the same rule. On the frontend, a separate build for each module: there is no second team that needs to release its part on its own.
 
 ## How it was built
 
@@ -47,6 +47,6 @@ The method has four rules. The specification comes first. The tests are derived 
 
 The backend is Java with Spring Boot and PostgreSQL; the frontend, React with TypeScript. The backend tests run against a real Postgres, with Testcontainers, and faults injected on purpose show that they catch regressions.
 
-I measured the method. The first measurement showed that, out of 19 PRs, 7 were process work and only 3 shipped product. A comparison between two ways of reviewing found two defects the old flow had let through. After that, I started removing two tools from the process. The bad result stays here too: by my own measure, the lines of process per line of code did not fall, 1.81 against 1.20.
+I measured the method. The first measurement showed that, out of 19 PRs, 7 were process work and only 3 shipped product. A comparison between two ways of reviewing found two defects the old flow had let through. The bad result stays here too: by my own measure, with the new flow the lines of process went up from 1.20 to 1.81 per line of code and test. After that, I removed two tools from the process.
 
-Today Betô runs only on my own machine: the login, one sign-up and the first kind of record, with undo. The offline queue and the installation as a PWA are planned.
+Today Betô has the login, one sign-up and the first kind of record, with undo. The offline queue and the installation as a PWA are planned.
