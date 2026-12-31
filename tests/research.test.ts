@@ -170,7 +170,7 @@ test("the paper shows no e-mail", async () => {
 // request", which leads to the contact, on the About page of the same
 // language.
 test("the thesis shows what it is, the summary, what was built, the result and “available on request”, leading to the contact", async () => {
-  const links = { en: "Available on request", pt: "Disponível a pedido" };
+  const links = { en: "Available on request: contact me", pt: "Disponível a pedido, pelo contato" };
   const summaries = [];
   for (const language of ["en", "pt"] as const) {
     const [, thesis = ""] = itemsOf(await examplePage(language));

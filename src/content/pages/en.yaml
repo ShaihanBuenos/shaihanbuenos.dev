@@ -113,7 +113,7 @@ research:
   # The link to the paper, by its DOI.
   readPaper: Read on IEEE Xplore
   # What the thesis says in place of a file. It is the link to the contact.
-  onRequest: Available on request
+  onRequest: "Available on request: contact me"
   # The caption of the paper's diagram. The diagram itself is still to be drawn.
   diagramCaption: "[Example] The architecture diagram, redrawn in the style of the site, goes here."
 
