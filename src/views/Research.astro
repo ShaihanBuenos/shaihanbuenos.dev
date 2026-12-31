@@ -56,9 +56,9 @@ function fieldsOf(item: ResearchItem): { label: string; text: string }[] {
           <a href={aboutSectionPathOf("contact", language)}>{phrases.research.onRequest}</a>
         )}
       </p>
-      {item.type === "paper" && (
+      {item.diagram && (
         <figure>
-          <div class="diagram-place" aria-hidden="true" />
+          <Fragment set:html={item.diagram[language]} />
           <figcaption>{phrases.research.diagramCaption}</figcaption>
         </figure>
       )}

@@ -11,7 +11,7 @@ import {
   languageOf,
   otherLanguage,
 } from "../lib/languages.ts";
-import { addressOf, pathOf, studyPathOf, textEquivalentOf, textPathOf } from "../lib/pages.ts";
+import { addressOf, pathOf, textEquivalentOf, textPathOf } from "../lib/pages.ts";
 import { textShareImage } from "../lib/share-image.ts";
 import { articleData } from "../lib/structured-data.ts";
 
@@ -21,7 +21,7 @@ interface Props {
 
 const { text } = Astro.props;
 const language = languageOf(Astro.currentLocale);
-const { pages, studies } = await content();
+const { pages } = await content();
 const phrases = pages[language];
 
 // The page of a version only exists in the language of that version.
@@ -43,9 +43,6 @@ const translation = otherVersion ? textPathOf(otherVersion.slug, other) : null;
 
 const shareImage = textShareImage(text, language, phrases);
 if (!shareImage) throw new Error(`texts/${text.id}: there is no share image in ${language}`);
-
-// The study the text came from.
-const study = studies.find(({ id }) => id === text.study);
 ---
 
 <Reading
@@ -107,14 +104,6 @@ const study = studies.find(({ id }) => id === text.study);
   </div>
 
   <div class="reading-end">
-    {study && (
-      <dl>
-        <dt class="caption">{phrases.writing.study}</dt>
-        <dd>
-          <a href={studyPathOf(study.id, language)}>{study.name[language]}</a>
-        </dd>
-      </dl>
-    )}
     <p>
       <a href={pathOf("writing", language)}>{phrases.writing.all}</a>
     </p>

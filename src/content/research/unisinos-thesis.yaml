@@ -1,0 +1,16 @@
+type: thesis
+order: 2
+title: Inteligência Artificial Aplicada ao Desenvolvimento e Treinamento de Chatbots para Monitoramento de Saúde
+translatedTitle: Artificial Intelligence Applied to the Development and Training of Chatbots for Health Monitoring
+whatItIs:
+  en: Final project of the Bachelor's degree in Information Systems, UNISINOS, 2025, advised by Prof. Sandro José Rigo.
+  pt-br: Trabalho de conclusão do Bacharelado em Sistemas de Informação, UNISINOS, 2025, orientado pelo Prof. Sandro José Rigo.
+summary:
+  en: The thesis designs and tests the conversation layer of a chatbot for hypertension care, with simulated patients, as part of a larger research effort of the group at UNISINOS. It was the starting point of the paper.
+  pt-br: O TCC desenha e testa a camada de conversa de um chatbot para o acompanhamento da hipertensão, com pacientes simulados, como parte de uma pesquisa maior do grupo na UNISINOS. Foi o ponto de partida do paper.
+built:
+  en: "I built the interaction layer: an API in FastAPI, with Pydantic and SQLAlchemy over PostgreSQL, the integration with OpenAI, with one assistant per medical unit and one conversation per simulated patient, the guard of the JSON output, a Flask microservice that classifies the phenotype by rules and returns the guideline, and the orchestration flow in n8n. The API, the database and n8n ran in Docker."
+  pt-br: "Construí a camada de interação: uma API em FastAPI, com Pydantic e SQLAlchemy sobre PostgreSQL, a integração com a OpenAI, com um assistente por unidade médica e uma conversa por paciente simulado, a guarda do JSON de saída, um microsserviço em Flask que classifica o fenótipo por regras e devolve a diretriz, e o fluxo de orquestração no n8n. A API, o banco e o n8n rodavam em Docker."
+result:
+  en: "The comparison had three phases of 20 questions, asked by 4 simulated personas. With the JSON contract in the prompt, the answers to the simulated personas brought 82.5% and then 83.4% of the fields the system asks for, and the average latency fell from 15 s to 6.4 s and 6.2 s. The same simulated personas appear in the examples of the prompt, and the cases are happy paths: the result shows that the architecture works, not how accurate the model is. The test covers hypertension only, and clinical validation is still missing."
+  pt-br: "A comparação teve três fases de 20 perguntas, feitas por 4 personas simuladas. Com o contrato JSON no prompt, as respostas às personas simuladas trouxeram 82,5% e depois 83,4% dos campos que o sistema pede, e a latência média caiu de 15 s para 6,4 s e 6,2 s. As mesmas personas simuladas aparecem nos exemplos do prompt, e os casos são caminhos felizes: o resultado mostra que a arquitetura funciona, e não o quanto o modelo acerta. O teste cobre só hipertensão, e falta a validação clínica."

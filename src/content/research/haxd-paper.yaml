@@ -1,0 +1,20 @@
+type: paper
+order: 1
+title: "Integrating Large Language Models into Hypertension Care: Architecture and Prompt Tuning Evaluation"
+venue: HAXD 2026, IEEE
+authors:
+  - name: Shaihan Buenos
+    highlight: true
+  - name: Janaina Avancini Pinheiro
+  - name: Daniel Formolo
+  - name: Sandro José Rigo
+doi: 10.1109/HAXD70072.2026.11621018
+summary:
+  en: The paper describes the architecture of a system that uses an LLM to follow the blood pressure readings of simulated patients with hypertension. Each reading that arrives is combined with the data of the simulated patient and with the text of the Brazilian hypertension guidelines, and the model answers in JSON with a fixed structure. I presented the paper at HAXD 2026, in Valencia.
+  pt-br: O paper descreve a arquitetura de um sistema que usa um LLM para acompanhar as leituras de pressão arterial de pacientes simulados com hipertensão. Cada leitura que chega é combinada com os dados do paciente simulado e com o texto da diretriz brasileira de hipertensão, e a resposta do modelo sai num JSON de formato fixo. Apresentei o paper na HAXD 2026, em Valência.
+built:
+  en: I built the backend in FastAPI, the integration with OpenAI's Assistants API, with one persistent conversation per simulated patient, and the Flask microservice that classifies the phenotype and returns the guideline text. I also wrote the JSON output contract and the guard that extracts the JSON from the answer and tries again when it comes back invalid.
+  pt-br: Construí o backend em FastAPI, a integração com a Assistants API da OpenAI, com uma conversa persistente por paciente simulado, e o microsserviço em Flask que classifica o fenótipo e devolve o texto da diretriz. Também escrevi o contrato de saída em JSON e a guarda que extrai o JSON da resposta e tenta de novo quando ele vem inválido.
+result:
+  en: "The flow worked end to end on 135 readings from 9 simulated patients: every reading came back as valid JSON, and the critical alert fired only on the readings that reached its threshold. The simulated cases are happy paths, with no noise and no missing data, and a single version of the prompt was evaluated, without a baseline. So the result shows that the architecture works, not how accurate the model would be on real data. Clinical validation is still missing."
+  pt-br: "O fluxo funcionou de ponta a ponta em 135 leituras de 9 pacientes simulados: cada leitura voltou como um JSON válido, e o alerta crítico só disparou nas leituras que chegaram ao limite dele. Os casos simulados são caminhos felizes, sem ruído e sem dados faltando, e uma só versão do prompt foi avaliada, sem linha de base. Por isso o resultado mostra que a arquitetura funciona, e não o quanto o modelo acertaria com dados reais. Falta a validação clínica."

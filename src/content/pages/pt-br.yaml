@@ -1,5 +1,5 @@
 # The phrases of the fixed pages, in Portuguese. The file en.yaml has the same
-# keys, in English. Phrases marked with [Exemplo] are still to be written.
+# keys, in English.
 
 # Phrases of the layout shared by every page.
 common:
@@ -13,37 +13,35 @@ common:
 
 home:
   name: Início
-  description: "[Exemplo] Descrição da página Início."
+  description: "O site de Shaihan Buenos, engenheiro de software com foco em backend e IA: projetos, textos, pesquisa e experiência."
   label: Engenheiro de software com foco em backend e IA
-  intro: Construo serviços de backend e sistemas que usam LLMs, e programo com agentes de IA guiados por especificação.
+  intro: Construo serviços de backend e sistemas que usam LLMs.
   # The blocks of the floor plan: the title of each one and, where the caption
   # does not come from another file, the caption.
   blocks:
     research: Sistemas que usam LLMs
-    methodCaption: Método
+    methodCaption: Método dos projetos
     method: Agentes guiados por especificação
     experienceCaption: Experiência
     experience: Serviços de backend
   # The end of the experience while the current role has none.
   today: hoje
   # The paper callout: one plain sentence, without numbers.
-  paper: "[Exemplo] Uma frase simples sobre o paper, sem números."
+  paper: Uma arquitetura que põe um LLM para acompanhar as leituras de pressão arterial de pacientes simulados, com a resposta num formato fixo, conferido por código.
   # The link that closes each section.
   more:
     research: Sobre a pesquisa
     projects: Todos os projetos
     writing: Todos os textos
-    studies: Todos os estudos
     about: Mais sobre mim
 
 projects:
   name: Projetos
-  description: "[Exemplo] Descrição da página Projetos."
+  description: "Os projetos que construo por conta própria, com agentes de IA guiados por especificação: o estado de cada um e as decisões de engenharia."
   # The name of each project state.
   states:
-    works-locally: funciona localmente
     in-development: em desenvolvimento
-    in-planning: em planejamento
+    in-planning: WIP
   # Comes before the "updated on" date of a project story.
   updatedOn: atualizada em
   # The title of the section of a project story that leads to the others.
@@ -51,7 +49,7 @@ projects:
 
 writing:
   name: Textos
-  description: "[Exemplo] Descrição da página Textos."
+  description: "Artigos e notas de estudo sobre backend, arquitetura e IA, cada texto no idioma em que foi escrito."
   # The name of each text type.
   types:
     article: artigo
@@ -64,12 +62,12 @@ writing:
     ai: IA
     career: carreira
     academic: acadêmico
+  # What the list says while no text is published.
+  empty: Ainda não publiquei nenhum texto. Por enquanto, as histórias contam as decisões por trás de cada projeto.
   # The link that closes the page of a text and leads back to the list.
   all: Todos os textos
   # Comes before the date of the content revision of a text.
   updatedOn: atualizado em
-  # Comes before the study a text came from.
-  study: estudo de origem
   # The translation note. A translation shown in Portuguese was written in
   # English: `from` names the original language, `original` is the link to
   # the original and `withAI` is the notice of a translation made with AI.
@@ -78,32 +76,9 @@ writing:
     original: Ler o original
     withAI: Esta tradução foi feita com IA.
 
-studies:
-  name: Estudos
-  description: "[Exemplo] Descrição da página Estudos."
-  # Comes before the month of the last check of the study list.
-  checkedOn: conferida em
-  # The title of the group of the studies in progress.
-  inProgress: Em andamento
-  # Comes before the year in the title of a group of completed studies.
-  completedIn: Concluídos em
-  # The name of each study status.
-  statuses:
-    in-progress: em andamento
-    completed: concluído
-  # Comes before the start month of a study in progress.
-  since: desde
-  # What comes before each kind of link of a study.
-  links:
-    texts: Textos
-    project: Projeto
-    certificate: Certificado
-    education: Formação
-    research: Pesquisa
-
 research:
   name: Pesquisa
-  description: "[Exemplo] Descrição da página Pesquisa."
+  description: "Meu trabalho acadêmico: um paper publicado pelo IEEE sobre o uso de LLMs no acompanhamento da hipertensão, e o TCC que foi o ponto de partida dele."
   # What comes before each field of a research item.
   fields:
     whatItIs: O que é
@@ -113,18 +88,20 @@ research:
   # The link to the paper, by its DOI.
   readPaper: Ler no IEEE Xplore
   # What the thesis says in place of a file. It is the link to the contact.
-  onRequest: Disponível a pedido
-  # The caption of the paper's diagram. The diagram itself is still to be drawn.
-  diagramCaption: "[Exemplo] O diagrama da arquitetura, redesenhado no estilo do site, entra aqui."
+  onRequest: Disponível a pedido, pelo contato
+  # The caption of the paper's diagram.
+  diagramCaption: A arquitetura, da leitura de um paciente simulado à resposta em JSON. Desenho feito para o site, a partir do paper.
 
 about:
   name: Sobre
-  description: "[Exemplo] Descrição da página Sobre."
-  bio: "[Exemplo] Este parágrafo ocupa o lugar da bio, que ainda vai ser escrita."
+  description: "Quem é Shaihan Buenos: a bio, a experiência como engenheiro de software, a formação e o contato."
+  bio: "Sou engenheiro de software na ADP Labs, em Porto Alegre, onde analiso funcionalidades e desenvolvo serviços de backend. Também já trabalhei com frontend, principalmente em TypeScript com Stencil. Sou primeiro autor de um paper publicado pelo IEEE sobre o uso de LLMs no acompanhamento da hipertensão, e construo projetos próprios. Uso IA guiada por especificação: eu escrevo as specs, planejo e reviso."
   # The alternative text of the avatar.
   avatarAlt: Avatar de Shaihan Buenos em pixel art
   # The end of a period while the role is the current one.
   present: hoje
+  # The title of the section of the education, and the education in one line.
+  educationTitle: Formação
   education: Bacharelado em Sistemas de Informação, UNISINOS, concluído em 2025
   # The title of the section of the contact.
   contact: Contato

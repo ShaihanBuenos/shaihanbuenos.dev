@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>The letter b that is also an ô, with a check inside</title>
+  <path d="M30 12V78A30 30 0 1 0 60 48" stroke="currentColor" stroke-width="11"/>
+  <path d="M54 27 70 13 86 27" stroke="var(--sapphire)" stroke-width="9.500"/>
+  <path d="M49 79 57 87 72 70" stroke="var(--sapphire)" stroke-width="8"/>
+</svg>

@@ -1,7 +1,8 @@
 // What the tests read in the CSS of a built page.
 import { readFile } from "node:fs/promises";
+import { DIST_WITH_TEXTS } from "./dist.ts";
 
-const dist = new URL("../../dist/", import.meta.url).pathname;
+const dist = `${DIST_WITH_TEXTS}/`;
 
 // A rule of a style sheet: a style rule (`.plan a:hover`), an at-rule with
 // rules inside (`@media ...`, `@keyframes ...`) or a step of a keyframes rule

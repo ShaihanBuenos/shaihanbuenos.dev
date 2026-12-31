@@ -1,6 +1,8 @@
 // Tests of the content in files (section 6 of the spec). Each test builds a
 // copy of the site with one content file changed and looks at the result.
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { describe, test } from "node:test";
 import { setTimeout } from "node:timers/promises";
 import { dev } from "astro";
@@ -20,20 +22,10 @@ function assertStopped({ failed, output }: Build, ...clues: RegExp[]): void {
   for (const clue of clues) assert.match(output, clue);
 }
 
-const PROJECT = `name: Example Project
+const PROJECT = `name: Test Project
 order: 1
-state: works-locally
+state: in-development
 updatedOn: 2026-05-20
-`;
-
-const STUDY = `name:
-  en: An example study
-  pt-br: Um estudo de exemplo
-goal:
-  en: An example goal.
-  pt-br: Um objetivo de exemplo.
-status: in-progress
-start: 2026-02
 `;
 
 describe("content in files", { concurrency: true }, () => {
@@ -98,12 +90,6 @@ describe("content in files", { concurrency: true }, () => {
       texts.filter(({ draft }) => draft),
       [],
     );
-  });
-
-  test("a study shows the texts that came from it, without repeating the link", async () => {
-    const { studies } = await contentOf(await example);
-    const study = studies.find(({ id }) => id === "example-in-progress");
-    assert.deepEqual(study?.links.texts, ["example-study-note"]);
   });
 
   test("a draft is left out of the published build", async () => {
@@ -198,19 +184,16 @@ describe("content in files", { concurrency: true }, () => {
   });
 
   test("every collection has example content", async () => {
-    const { projects, studies, roles, research, studyList } = await contentOf(await example);
+    const { projects, roles, research } = await contentOf(await example);
     assert.ok(projects.length >= 2);
-    assert.ok(studies.some(({ status }) => status === "in-progress"));
-    assert.ok(studies.some(({ status }) => status === "completed"));
-    assert.ok(roles.length >= 2);
+    assert.equal(roles.length, 3);
     assert.deepEqual(research.map(({ type }) => type).sort(), ["paper", "thesis"]);
-    assert.match(studyList.checkedOn, /^\d{4}-\d{2}$/);
   });
 
   test("a project has its story in both languages, and what is not a phrase holds for both", async () => {
     const { projects } = await contentOf(await example);
-    const project = projects.find(({ id }) => id === "example-project");
-    assert.equal(project?.state, "works-locally");
+    const project = projects.find(({ id }) => id === "beto");
+    assert.equal(project?.state, "in-development");
     assert.match(project.mark, /^<svg\b/);
     assert.notEqual(project.stories.en.whatItIs, project.stories["pt-br"].whatItIs);
   });
@@ -219,15 +202,17 @@ describe("content in files", { concurrency: true }, () => {
     const { projects } = await contentOf(await example);
     assert.deepEqual(
       projects.map(({ id }) => id),
-      ["example-project", "another-example-project"],
+      ["out-of-the-rabbit-hole", "beto", "ensaio"],
     );
 
     const swapped = await build({
-      write: { "projects/example-project/project.yaml": PROJECT.replace("order: 1", "order: 3") },
+      write: {
+        "projects/out-of-the-rabbit-hole/project.yaml": PROJECT.replace("order: 1", "order: 4"),
+      },
     });
     assert.deepEqual(
       (await contentOf(swapped)).projects.map(({ id }) => id),
-      ["another-example-project", "example-project"],
+      ["beto", "ensaio", "out-of-the-rabbit-hole"],
     );
   });
 
@@ -237,135 +222,93 @@ describe("content in files", { concurrency: true }, () => {
     assert.deepEqual(starts, starts.toSorted().reverse());
   });
 
-  // Validation: a required field is missing, in the other collections.
-  test("a project without the project state stops the build", async () => {
+  // Validation: the project state is optional, but only the ones of the list
+  // are accepted.
+  test("a project with a state outside the list stops the build", async () => {
     const built = await build({
       write: {
-        "projects/example-project/project.yaml": PROJECT.replace("state: works-locally\n", ""),
+        "projects/out-of-the-rabbit-hole/project.yaml": PROJECT.replace(
+          "state: in-development\n",
+          "state: works-locally\n",
+        ),
       },
     });
-    assertStopped(built, /projects\/example-project\/project\.yaml/, /state/);
+    assertStopped(built, /projects\/out-of-the-rabbit-hole\/project\.yaml/, /state/);
   });
 
   test("a project without the project mark stops the build", async () => {
-    const built = await build({ remove: ["projects/example-project/mark.svg"] });
-    assertStopped(built, /projects\/example-project/, /mark\.svg/);
-  });
-
-  test("a completed study without the end month stops the build", async () => {
-    const built = await build({
-      write: { "studies/example-in-progress.yaml": STUDY.replace("in-progress", "completed") },
-    });
-    assertStopped(built, /studies\/example-in-progress\.yaml/, /end/);
+    const built = await build({ remove: ["projects/out-of-the-rabbit-hole/mark.svg"] });
+    assertStopped(built, /projects\/out-of-the-rabbit-hole/, /mark\.svg/);
   });
 
   test("a role without achievements stops the build", async () => {
     const built = await build({
       write: {
-        "roles/example-current-role.yaml":
-          "company: Example Company\ntitle: Software Engineer\nstart: 2024-03\ncontext:\n  en: Context.\n  pt-br: Contexto.\n",
+        "roles/adp-labs-software-engineer-ii.yaml":
+          "company: Test Company\ntitle: Software Engineer\nstart: 2024-03\ncontext:\n  en: Context.\n  pt-br: Contexto.\n",
       },
     });
-    assertStopped(built, /roles\/example-current-role\.yaml/, /achievements/);
+    assertStopped(built, /roles\/adp-labs-software-engineer-ii\.yaml/, /achievements/);
   });
 
   test("a research item without the result stops the build", async () => {
     const built = await build({
       write: {
-        "research/example-thesis.yaml":
+        "research/unisinos-thesis.yaml":
           "type: thesis\norder: 2\ntitle: Title\ntranslatedTitle: Title\nwhatItIs: { en: a, pt-br: a }\nsummary: { en: a, pt-br: a }\nbuilt: { en: a, pt-br: a }\n",
       },
     });
-    assertStopped(built, /research\/example-thesis\.yaml/, /result/);
+    assertStopped(built, /research\/unisinos-thesis\.yaml/, /result/);
   });
 
-  // Validation: a link to a study, text or project that does not exist.
-  test("a text linked to a study that does not exist stops the build", async () => {
-    const built = await build({
-      write: {
-        "texts/example-study-note/text.yaml":
-          "publishedOn: 2026-03-10\ntype: study-note\ntopics: [ai]\noriginalLanguage: en\nstudy: no-such-study\n",
-      },
-    });
-    assertStopped(built, /texts\/example-study-note\/text\.yaml/, /no-such-study/);
-  });
-
-  test("a study linked to a text that does not exist stops the build", async () => {
-    const built = await build({
-      write: { "studies/example-in-progress.yaml": `${STUDY}links:\n  texts: [no-such-text]\n` },
-    });
-    assertStopped(built, /studies\/example-in-progress\.yaml/, /no-such-text/);
-  });
-
-  test("a study linked to a project that does not exist stops the build", async () => {
-    const built = await build({
-      write: { "studies/example-in-progress.yaml": `${STUDY}links:\n  project: no-such-project\n` },
-    });
-    assertStopped(built, /studies\/example-in-progress\.yaml/, /no-such-project/);
-  });
-
-  test("a study linked to a research item that does not exist stops the build", async () => {
-    const built = await build({
-      write: { "studies/example-in-progress.yaml": `${STUDY}links:\n  research: [no-such-item]\n` },
-    });
-    assertStopped(built, /studies\/example-in-progress\.yaml/, /no-such-item/);
-  });
-
-  // Validation: a project or a study that exists in one language and is
-  // missing in the other.
+  // Validation: a project that exists in one language and is missing in the
+  // other.
   test("a project missing in one language stops the build", async () => {
-    const built = await build({ remove: ["projects/example-project/en.md"] });
-    assertStopped(built, /projects\/example-project/, /en\.md/);
+    const built = await build({ remove: ["projects/out-of-the-rabbit-hole/en.md"] });
+    assertStopped(built, /projects\/out-of-the-rabbit-hole/, /en\.md/);
   });
 
   test("a project story in a folder without project.yaml stops the build", async () => {
-    const built = await build({ remove: ["projects/example-project/project.yaml"] });
-    assertStopped(built, /projects\/example-project/, /project\.yaml/);
-  });
-
-  test("a study missing in one language stops the build", async () => {
-    const built = await build({
-      write: {
-        "studies/example-in-progress.yaml": STUDY.replace("  en: An example goal.\n", ""),
-      },
-    });
-    assertStopped(built, /studies\/example-in-progress\.yaml/, /goal/, /en/);
-  });
-
-  test("the link of a study to a draft is left out of the published build", async () => {
-    const built = await build({
-      write: {
-        "studies/example-in-progress.yaml": `${STUDY}links:\n  texts: [example-draft, example-study-note]\n`,
-      },
-    });
-    const { studies } = await contentOf(built);
-    const study = studies.find(({ id }) => id === "example-in-progress");
-    assert.deepEqual(study?.links.texts, ["example-study-note"]);
+    const built = await build({ remove: ["projects/out-of-the-rabbit-hole/project.yaml"] });
+    assertStopped(built, /projects\/out-of-the-rabbit-hole/, /project\.yaml/);
   });
 });
+
+// Starts the dev server on a copy and waits for it to read the content: the
+// file where Astro keeps what it read has the example draft. On a busy machine
+// Astro at times starts without the content config ("Content config not
+// loaded") and never reads the content after that, so the server starts again.
+async function devServerWithContent(folder: string) {
+  const store = join(folder, ".astro/data-store.json");
+  for (let starts = 0; starts < 5; starts++) {
+    const server = await dev({ root: folder, logLevel: "silent", server: { port: 4392 } });
+    for (let checks = 0; checks < 40; checks++) {
+      const read = await readFile(store, "utf8").catch(() => "");
+      if (read.includes("example-draft")) return server;
+      await setTimeout(100);
+    }
+    await server.stop();
+  }
+  throw new Error("the dev server started five times and never read the content");
+}
 
 // Kept outside the block above: the dev server runs in this process, and
 // does not compete for the machine with the builds running in parallel.
 test("a draft is shown in the dev server", async () => {
   const copy = await copySite();
-  const server = await dev({ root: copy.folder, logLevel: "silent", server: { port: 4392 } });
   try {
-    // The server accepts requests before it finishes reading the content: the
-    // test repeats the request until the reading is done.
-    let response: Response;
-    let body: string;
-    let attempts = 0;
-    do {
-      if (attempts > 0) await setTimeout(250);
-      response = await fetch(`http://localhost:${server.address.port}/probe.json`);
-      body = await response.text();
-    } while (response.status !== 200 && ++attempts < 40);
-    assert.equal(response.status, 200, body);
-    const { texts } = JSON.parse(body) as Content;
-    const draft = texts.find(({ id }) => id === "example-draft");
-    assert.equal(draft?.draft, true);
+    const server = await devServerWithContent(copy.folder);
+    try {
+      const response = await fetch(`http://localhost:${server.address.port}/probe.json`);
+      const body = await response.text();
+      assert.equal(response.status, 200, body);
+      const { texts } = JSON.parse(body) as Content;
+      const draft = texts.find(({ id }) => id === "example-draft");
+      assert.equal(draft?.draft, true);
+    } finally {
+      await server.stop();
+    }
   } finally {
-    await server.stop();
     await copy.discard();
   }
 });

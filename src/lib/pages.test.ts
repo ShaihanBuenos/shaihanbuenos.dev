@@ -9,7 +9,6 @@ import {
   researchItemPathOf,
   samePageIn,
   sectionAt,
-  studyPathOf,
   textEquivalentOf,
   textPathOf,
 } from "./pages.ts";
@@ -61,11 +60,6 @@ test('outside the fixed pages and the project stories, as on "not found", there 
 test("a project story lives under the Projects page of its language", () => {
   assert.equal(projectPathOf("example-project", "en"), "/projects/example-project");
   assert.equal(projectPathOf("example-project", "pt-br"), "/pt-br/projetos/example-project");
-});
-
-test("a study lives on the Studies page of its language, under the name of its file", () => {
-  assert.equal(studyPathOf("example-study", "en"), "/studies#example-study");
-  assert.equal(studyPathOf("example-study", "pt-br"), "/pt-br/estudos#example-study");
 });
 
 test("a research item lives on the Research page of its language, under the name of its file", () => {

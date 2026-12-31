@@ -42,25 +42,22 @@
   align-items: center;
 }
 
-/* The text type and the study status: a small square before the caption.
-   In copper for an article and for a study in progress, and in sapphire for
-   a study note and for a completed study. */
-.text-type,
-.study-status {
+/* The text type: a small square before the caption. In copper for an article
+   and in sapphire for a study note. */
+.text-type {
   display: inline-flex;
   gap: 0.55em;
   align-items: center;
 }
 
-:is(.text-type, .study-status)::before {
+.text-type::before {
   content: "";
   width: 0.8em;
   aspect-ratio: 1;
   background: var(--copper);
 }
 
-.text-type.study-note::before,
-.study-status.completed::before {
+.text-type.study-note::before {
   background: var(--sapphire);
 }
 
@@ -173,8 +170,7 @@
   border-top: 1px solid var(--line);
 }
 
-/* What closes the page of a text: the study it came from and the way back
-   to the list. */
+/* What closes the page of a text: the way back to the list. */
 .reading-end {
   display: flex;
   flex-direction: column;
@@ -188,18 +184,23 @@
 /* The action links: the way back to the list, and the link of a research
    item. */
 .reading-end p,
-.research-item .action {
+:is(.research-item, .no-texts) .action {
   font-weight: 500;
 }
 
 .reading-end a,
-.research-item .action a {
+:is(.research-item, .no-texts) .action a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
 }
 
 /* ---------- the list of texts ---------- */
+
+/* Before the first text: what the list says, and the way to the projects. */
+.no-texts {
+  margin-top: 1.8rem;
+}
 
 /* Phone first: the title, the summary and then the captions, with the date
    among them. On a wider screen the date moves to a narrow column of its own. */
@@ -220,7 +221,7 @@
   border-top: 0;
 }
 
-.text-list :is(h2, h4) {
+.text-list h2 {
   font-family: var(--text);
   font-size: 1.25rem;
   font-weight: 600;
@@ -228,20 +229,20 @@
   letter-spacing: 0;
 }
 
-.text-list :is(h2, h4) a {
+.text-list h2 a {
   color: var(--ink);
   text-decoration: none;
 }
 
 /* The whole item is the touch target of its title. */
-.text-list :is(h2, h4) a::after {
+.text-list h2 a::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
 @media (hover: hover) {
-  .text-list :is(h2, h4) a:hover {
+  .text-list h2 a:hover {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-decoration-color: var(--copper);
@@ -256,16 +257,13 @@
   margin-top: 0.3rem;
 }
 
-/* ---------- the study list ---------- */
+/* ---------- the sections of About ---------- */
 
-/* The groups: the studies in progress and each year of completed ones. The
-   sections of About are titled the same way. */
-.study-group,
 .about-section {
   margin-top: 2.6rem;
 }
 
-:is(.study-group, .about-section) h2 {
+.about-section h2 {
   padding-bottom: 0.9rem;
   font-size: 1.7rem;
   font-weight: 400;
@@ -273,73 +271,22 @@
   letter-spacing: -0.02em;
 }
 
-/* A study is an entry of a timeline, and so is a company of the experience.
-   Phone first: the name, the goal, the captions and then the links. On a
-   wider screen the captions move to the right of the name. */
-.study,
+/* A company of the experience is an entry of a timeline. Phone first: the
+   name, the period and then the roles. On a wider screen the period moves to
+   the right of the name. */
 .company {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.3rem 1.2rem;
   padding: 1.3rem 0;
   border-top: 1px solid var(--ink);
-  /* Where the page stops when a text leads to its study. */
-  scroll-margin-top: 1rem;
 }
 
-:is(.study, .company) h3 {
+.company h3 {
   font-size: 1.35rem;
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.02em;
-}
-
-.study .goal {
-  color: var(--mut);
-}
-
-.study > .captions {
-  margin-top: 0.3rem;
-}
-
-/* The links of a study: on a phone, what comes before each kind over the
-   links of that kind. */
-.study-links {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  margin-top: 0.5rem;
-  font-size: 1rem;
-}
-
-.study-links dt {
-  padding-top: 0.7rem;
-}
-
-.study-links dd {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-/* The padding gives each link the height of a touch target, also when its
-   words take more than one line. */
-.study-links dd > a {
-  padding-block: 0.6rem;
-}
-
-/* The texts of a study: the items of the list of texts, a step smaller,
-   with the date always among the captions. */
-.study-links .text-list {
-  width: 100%;
-  margin-top: 0;
-}
-
-.study-links .text-list li {
-  padding: 0.7rem 0;
-}
-
-.study-links .text-list h4 {
-  font-size: 1.06rem;
 }
 
 /* ---------- the research items ---------- */
@@ -392,11 +339,13 @@
   margin-top: 0.8rem;
 }
 
-/* The place of a diagram that is still to be drawn: the frame of the
-   diagrams, dashed because it is empty. */
-.diagram-place {
-  aspect-ratio: 16 / 9;
-  border: 1.5px dashed var(--ink);
+/* The diagram, in the frame of the diagrams. It is drawn for a phone, and does
+   not grow past its own size. */
+.research-item figure svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1.5px solid var(--ink);
 }
 
 .research-item figcaption {
@@ -503,20 +452,17 @@
     width: 6.5rem;
   }
 
-  .study,
   .company,
   .roles > li {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: baseline;
   }
 
-  .study > .captions,
   :is(.company, .roles > li) > .caption {
     grid-area: 1 / 2;
     margin-top: 0;
   }
 
-  .study > :is(.goal, .study-links),
   .company > .roles,
   .roles > li > :is(.context, .achievements) {
     grid-column: 1 / -1;
@@ -530,16 +476,6 @@
 
   .about-bio img {
     width: 144px;
-  }
-
-  .study-links {
-    grid-template-columns: 8.5rem minmax(0, 1fr);
-    column-gap: 1.2rem;
-  }
-
-  /* The term sits on the first line of its links. */
-  .study-links dt {
-    padding-top: 0.85rem;
   }
 }
 

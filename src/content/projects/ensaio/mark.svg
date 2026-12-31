@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="currentColor">
+  <title>A guitar pick with the repeat sign of a score</title>
+  <path d="M60 112C38 88 16 63 16 42 16 21 37 11 60 11S104 21 104 42C104 63 82 88 60 112Z" fill="none" stroke="currentColor" stroke-width="10" stroke-linejoin="round" />
+  <circle cx="43" cy="37" r="5.5" fill="var(--copper)" />
+  <circle cx="43" cy="55" r="5.5" fill="var(--copper)" />
+  <path d="M55 25h5v42h-5zM66 25h11v42H66z" />
+</svg>

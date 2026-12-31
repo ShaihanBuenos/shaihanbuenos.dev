@@ -5,11 +5,10 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { describe, test } from "node:test";
+import { DIST_WITH_TEXTS } from "./support/dist.ts";
 import { build } from "./support/copy.ts";
 import { element, elements, hrefsOf, textOf } from "./support/html.ts";
 import { PAGES } from "./support/phrases.ts";
-
-const root = new URL("..", import.meta.url).pathname;
 
 // The files of the Writing page in a build.
 const LIST = { en: "writing.html", pt: "pt-br/textos.html" };
@@ -22,7 +21,7 @@ const TEXT = {
 
 // The <main> of a page with the example content, as `npm test` has just built it.
 async function examplePage(file: string): Promise<string> {
-  return element(await readFile(`${root}dist/${file}`, "utf8"), "main");
+  return element(await readFile(`${DIST_WITH_TEXTS}/${file}`, "utf8"), "main");
 }
 
 // The language mark of a list item: the `lang` and the letters, when the
@@ -144,7 +143,7 @@ async function textPagesIn(dist: string): Promise<{ en: string[]; pt: string[] }
 // the prefix of its language and with words of its language. The example
 // article has the two versions; the example study note, only the English one.
 test("a translated text has one address per language, and no text is copied under the other prefix", async () => {
-  assert.deepEqual(await textPagesIn(`${root}dist`), {
+  assert.deepEqual(await textPagesIn(DIST_WITH_TEXTS), {
     en: ["example-article-with-translation.html", "example-study-note-without-translation.html"],
     pt: ["exemplo-de-artigo-com-traducao.html"],
   });
@@ -184,27 +183,6 @@ test("a text that had no content revision shows only the publication date", asyn
   const top = topOf(await examplePage(TEXT.en("example-study-note-without-translation")));
   assert.equal(top.captions, "study note Mar 10, 2026 AI");
   assert.deepEqual(top.days, ["2026-03-10"]);
-});
-
-// The link leads to the study on the study list of the language: each study
-// of the list carries the name of its file as its id.
-test("a text that came from a study names it, with a link to the study on the study list", async () => {
-  const page = await examplePage(TEXT.en("example-study-note-without-translation"));
-  const study = element(page.slice(page.indexOf('<div class="prose">')), "dl");
-  assert.equal(textOf(element(study, "dt")), "source study");
-  assert.equal(textOf(element(study, "dd")), "[Example] A study in progress");
-  assert.deepEqual(hrefsOf(study), ["/studies#example-in-progress"]);
-  const studies = await examplePage("studies.html");
-  assert.equal(
-    textOf(element(element(studies, "article", "example-in-progress"), "h3")),
-    "[Example] A study in progress",
-  );
-});
-
-test("a text that came from no study names none", async () => {
-  const page = await examplePage(TEXT.pt("exemplo-de-artigo-com-traducao"));
-  assert.equal(elements(page, "dl").length, 0);
-  assert.doesNotMatch(textOf(page), /estudo de origem/);
 });
 
 // The body comes from the Markdown file of the version. The plugin of the
@@ -258,7 +236,7 @@ test("a draft is on no list and gets no page in a build", async () => {
     assert.equal(titles.length, 2, language);
     assert.ok(!titles.includes("[Example] An example draft"), language);
   }
-  const pages = await textPagesIn(`${root}dist`);
+  const pages = await textPagesIn(DIST_WITH_TEXTS);
   assert.ok(!pages.en.includes("example-draft.html"));
   assert.ok(!pages.pt.includes("example-draft.html"));
 });
@@ -285,14 +263,14 @@ for (const [name, file] of [
 }
 
 describe("the texts come from the content", { concurrency: true }, () => {
-  // A copy of the site with test phrases in English and three more texts:
-  // the newest one, written in Portuguese and translated to English without
-  // AI, one in Portuguese only, and the oldest one, in English only.
+  // A copy of the site with test phrases in English and three more texts: the
+  // newest one, written in Portuguese and translated to English without AI,
+  // one in Portuguese only, and the oldest one, in English only.
   const changed = build({
     write: {
       "pages/en.yaml": PAGES,
       "texts/newest-text/text.yaml":
-        "publishedOn: 2026-05-01\nupdatedOn: 2026-06-02\ntype: article\ntopics: [career]\noriginalLanguage: pt-br\nstudy: example-completed\n",
+        "publishedOn: 2026-05-01\nupdatedOn: 2026-06-02\ntype: article\ntopics: [career]\noriginalLanguage: pt-br\n",
       "texts/newest-text/pt-br.md":
         "---\ntitle: Texto mais novo\nsummary: Resumo de teste.\nslug: texto-mais-novo\n---\n\nCorpo de teste.\n",
       "texts/newest-text/en.md":
@@ -361,9 +339,6 @@ describe("the texts come from the content", { concurrency: true }, () => {
       topOf(page).captions,
       "test article May 1, 2026 test revised on Jun 2, 2026 test career",
     );
-    const study = element(page, "dl");
-    assert.equal(textOf(element(study, "dt")), "test source study");
-    assert.equal(textOf(element(study, "dd")), "[Example] A completed study");
   });
 
   test("a translation made without AI carries the note without the notice", async () => {

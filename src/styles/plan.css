@@ -230,10 +230,9 @@
     text-align: right;
   }
 
+  /* The caption sits on the title, away from the title of the research. */
   .plan .method .caption {
-    align-self: flex-start;
-    margin-left: 46%;
-    text-align: left;
+    margin-top: auto;
   }
 
   .plan .experience {
@@ -274,6 +273,11 @@
     font-size: clamp(1rem, 1.55cqw, 1.3rem);
   }
 
+  /* The name stays at the bottom, with or without a project state above it. */
+  .plan .project strong {
+    margin-top: auto;
+  }
+
   .plan .project .caption {
     font-size: 0.72rem;
     line-height: 1.5;
@@ -290,11 +294,7 @@
   }
 
   .plan .exit.writing {
-    grid-area: 14 / 13 / 16 / 16;
-  }
-
-  .plan .exit.studies {
-    grid-area: 14 / 17 / 16 / 20;
+    grid-area: 14 / 14 / 16 / 20;
   }
 
   .plan-end {

@@ -4,31 +4,29 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, test } from "node:test";
+import { DIST_WITH_TEXTS } from "./support/dist.ts";
 import { build } from "./support/copy.ts";
 import { element, elements, hrefsOf, textOf } from "./support/html.ts";
 import { PAGES } from "./support/phrases.ts";
-
-const root = new URL("..", import.meta.url).pathname;
+import { CLINICAL_CLAIM, PLACEHOLDER, patientsNotSimulated, sentencesOf } from "./support/rules.ts";
 
 // The file of the Home page of each language in a build.
 const HOME = { en: "index.html", pt: "pt-br.html" };
 
 // The Home page with the example content, as `npm test` has just built it.
 function exampleHome(language: keyof typeof HOME): Promise<string> {
-  return readFile(`${root}dist/${HOME[language]}`, "utf8");
+  return readFile(`${DIST_WITH_TEXTS}/${HOME[language]}`, "utf8");
 }
 
 // PRODUCT.md: the label and the intro of each language.
 const OPENING = {
   en: {
     label: "Software Engineer focused on backend and AI",
-    intro:
-      "I build backend services and systems that use LLMs, and I write code with AI agents guided by specs.",
+    intro: "I build backend services and systems that use LLMs.",
   },
   pt: {
     label: "Engenheiro de software com foco em backend e IA",
-    intro:
-      "Construo serviços de backend e sistemas que usam LLMs, e programo com agentes de IA guiados por especificação.",
+    intro: "Construo serviços de backend e sistemas que usam LLMs.",
   },
 };
 
@@ -61,6 +59,28 @@ result:
   pt-br: Resultado de teste de 93,4%, com a ressalva.
 `;
 
+// Section 7.1 of the spec: the paper callout shows the title, "HAXD 2026,
+// IEEE" and one plain sentence, without numbers. Section 11: the patients
+// are always "simulated", and no text says the system diagnoses or treats.
+for (const language of ["en", "pt"] as const) {
+  test(`Home (${language}) calls the paper with its title, where it came out and one plain sentence, without numbers`, async () => {
+    const callout = elements(
+      element(element(await exampleHome(language), "main"), "section", "research"),
+      "p",
+    ).map(textOf);
+    assert.deepEqual(callout.slice(0, 2), [
+      "Integrating Large Language Models into Hypertension Care: Architecture and Prompt Tuning Evaluation",
+      "HAXD 2026, IEEE",
+    ]);
+    const sentence = callout[2] ?? "";
+    assert.equal(sentencesOf(sentence).length, 1);
+    assert.doesNotMatch(sentence, PLACEHOLDER);
+    assert.doesNotMatch(sentence, /\d/);
+    assert.doesNotMatch(sentence, CLINICAL_CLAIM);
+    assert.deepEqual(patientsNotSimulated(sentence), []);
+  });
+}
+
 describe("the content of Home", { concurrency: true }, () => {
   // A copy of the site with test phrases in English, another paper, the
   // order of the projects swapped, and two more texts: the newest one, in
@@ -68,9 +88,9 @@ describe("the content of Home", { concurrency: true }, () => {
   const changed = build({
     write: {
       "pages/en.yaml": PAGES,
-      "research/example-paper.yaml": PAPER,
-      "projects/example-project/project.yaml":
-        "name: Example Project\norder: 3\nstate: works-locally\nupdatedOn: 2026-05-20\n",
+      "research/haxd-paper.yaml": PAPER,
+      "projects/out-of-the-rabbit-hole/project.yaml":
+        "name: Out of the Rabbit Hole\norder: 4\nupdatedOn: 2026-05-20\n",
       "texts/newest-text/text.yaml":
         "publishedOn: 2026-05-01\ntype: article\ntopics: [backend]\noriginalLanguage: pt-br\n",
       "texts/newest-text/pt-br.md":
@@ -105,9 +125,9 @@ describe("the content of Home", { concurrency: true }, () => {
   // The link that closes the callout leads to the paper on the Research page.
   test("the paper callout leads to the paper on the Research page", async () => {
     const callout = element(await changedHome("en"), "section", "research");
-    assert.deepEqual(hrefsOf(callout), ["/research#example-paper"]);
+    assert.deepEqual(hrefsOf(callout), ["/research#haxd-paper"]);
     const inPortuguese = element(await changedHome("pt"), "section", "research");
-    assert.deepEqual(hrefsOf(inPortuguese), ["/pt-br/pesquisa#example-paper"]);
+    assert.deepEqual(hrefsOf(inPortuguese), ["/pt-br/pesquisa#haxd-paper"]);
   });
 
   // The names on the project cards, in the order of the page.
@@ -124,32 +144,39 @@ describe("the content of Home", { concurrency: true }, () => {
 
   test("the projects come in the order of the content", async () => {
     const home = element(await exampleHome("en"), "main");
-    assert.deepEqual(projectCards(home), ["Example Project", "Another Example Project"]);
+    assert.deepEqual(projectCards(home), ["Out of the Rabbit Hole", "Betô", "Ensaio"]);
     assert.deepEqual(projectBlocks(home), [
-      "/projects/example-project",
-      "/projects/another-example-project",
+      "/projects/out-of-the-rabbit-hole",
+      "/projects/beto",
+      "/projects/ensaio",
     ]);
   });
 
   test("changing the order of the projects in the content changes the order on the page", async () => {
     const home = await changedHome("en");
-    assert.deepEqual(projectCards(home), ["Another Example Project", "Example Project"]);
+    assert.deepEqual(projectCards(home), ["Betô", "Ensaio", "Out of the Rabbit Hole"]);
     assert.deepEqual(projectBlocks(home), [
-      "/projects/another-example-project",
-      "/projects/example-project",
+      "/projects/beto",
+      "/projects/ensaio",
+      "/projects/out-of-the-rabbit-hole",
     ]);
   });
 
-  test("a project card shows the state, what the project is and leads to its story", async () => {
-    const [card] = elements(element(await exampleHome("pt"), "section", "projects"), "li");
-    assert.ok(card, "the section has no project card");
-    assert.deepEqual(hrefsOf(card), ["/pt-br/projetos/example-project"]);
-    assert.match(card, /<svg\b/);
-    assert.match(textOf(card), /funciona localmente/);
-    assert.match(
-      textOf(card),
-      /\[Exemplo\] Um projeto inventado, que ocupa o lugar de uma história do projeto de verdade\./,
+  // What the card says the project is, is what the Projects page says.
+  test("a project card shows what the project is, its state when it has one, and leads to its story", async () => {
+    const [card, next = ""] = elements(
+      element(await exampleHome("pt"), "section", "projects"),
+      "li",
     );
+    assert.ok(card, "the section has no project card");
+    assert.deepEqual(hrefsOf(card), ["/pt-br/projetos/out-of-the-rabbit-hole"]);
+    assert.match(card, /<svg\b/);
+    assert.doesNotMatch(card, /class="caption"/);
+    assert.match(textOf(next), /em desenvolvimento/);
+    const list = element(await readFile(`${DIST_WITH_TEXTS}/pt-br/projetos.html`, "utf8"), "main");
+    const whatItIs = textOf(element(element(list, "li"), "p"));
+    assert.ok(whatItIs.length > 0);
+    assert.ok(textOf(card).includes(whatItIs), `the card does not say: ${whatItIs}`);
   });
 
   // The texts of the Home page: the title and the address of each one.
@@ -204,16 +231,6 @@ describe("the content of Home", { concurrency: true }, () => {
     assert.match(textOf(note), /nota de estudo/);
     assert.match(note, /<time datetime="2026-03-10">/);
     assert.equal(hrefsOf(section).at(-1), "/pt-br/textos");
-  });
-
-  test("only the studies in progress are shown, and the section leads to the list", async () => {
-    const section = element(element(await exampleHome("pt"), "main"), "section", "studies");
-    assert.deepEqual(
-      elements(section, "li").map((item) => textOf(element(item, "strong"))),
-      ["[Exemplo] Um estudo em andamento"],
-    );
-    assert.match(section, /<time datetime="2026-02">/);
-    assert.deepEqual(hrefsOf(section), ["/pt-br/estudos"]);
   });
 
   test("the bio comes from the phrases file, with a link to About", async () => {
