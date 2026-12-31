@@ -841,18 +841,12 @@ const PERSON = {
 // Section 9 of the spec: structured data of a person on Home, with what the
 // content says: the label, the intro and the contact.
 for (const [language, file, address, intro, lang] of [
-  [
-    "en",
-    "index.html",
-    SITE,
-    "I build backend services and systems that use LLMs, and I write code with AI agents guided by specs.",
-    "en",
-  ],
+  ["en", "index.html", SITE, "I build backend services and systems that use LLMs.", "en"],
   [
     "pt",
     "pt-br.html",
     `${SITE}/pt-br`,
-    "Construo serviços de backend e sistemas que usam LLMs, e programo com agentes de IA guiados por especificação.",
+    "Construo serviços de backend e sistemas que usam LLMs.",
     "pt-BR",
   ],
 ] as const) {

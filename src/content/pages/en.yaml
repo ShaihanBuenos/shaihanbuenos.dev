@@ -15,7 +15,7 @@ home:
   name: Home
   description: "The site of Shaihan Buenos, a software engineer focused on backend and AI: projects, writing, studies, research and experience."
   label: Software Engineer focused on backend and AI
-  intro: I build backend services and systems that use LLMs, and I write code with AI agents guided by specs.
+  intro: I build backend services and systems that use LLMs.
   # The blocks of the floor plan: the title of each one and, where the caption
   # does not come from another file, the caption.
   blocks:

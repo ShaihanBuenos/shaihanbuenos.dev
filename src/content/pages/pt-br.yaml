@@ -15,7 +15,7 @@ home:
   name: Início
   description: "O site de Shaihan Buenos, engenheiro de software com foco em backend e IA: projetos, textos, estudos, pesquisa e experiência."
   label: Engenheiro de software com foco em backend e IA
-  intro: Construo serviços de backend e sistemas que usam LLMs, e programo com agentes de IA guiados por especificação.
+  intro: Construo serviços de backend e sistemas que usam LLMs.
   # The blocks of the floor plan: the title of each one and, where the caption
   # does not come from another file, the caption.
   blocks:

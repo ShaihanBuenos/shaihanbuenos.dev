@@ -23,13 +23,11 @@ function exampleHome(language: keyof typeof HOME): Promise<string> {
 const OPENING = {
   en: {
     label: "Software Engineer focused on backend and AI",
-    intro:
-      "I build backend services and systems that use LLMs, and I write code with AI agents guided by specs.",
+    intro: "I build backend services and systems that use LLMs.",
   },
   pt: {
     label: "Engenheiro de software com foco em backend e IA",
-    intro:
-      "Construo serviços de backend e sistemas que usam LLMs, e programo com agentes de IA guiados por especificação.",
+    intro: "Construo serviços de backend e sistemas que usam LLMs.",
   },
 };
 
