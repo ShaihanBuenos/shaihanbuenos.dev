@@ -14,10 +14,13 @@ import { content } from "../lib/content.ts";
 export const GET: APIRoute = async () => Response.json(await content());
 `;
 
-// The paths are relative to src/content.
+// The paths are relative to src/content. `texts` tells which texts the copy
+// starts with: the example ones, of tests/fixtures/texts, or none. The texts
+// of the repo never enter a copy, so publishing one does not change a test.
 export interface Change {
   write?: Record<string, string>;
   remove?: string[];
+  texts?: "examples" | "none";
 }
 
 export interface Copy {
@@ -26,7 +29,11 @@ export interface Copy {
   discard: () => Promise<void>;
 }
 
-export async function copySite({ write = {}, remove = [] }: Change = {}): Promise<Copy> {
+export async function copySite({
+  write = {},
+  remove = [],
+  texts = "examples",
+}: Change = {}): Promise<Copy> {
   const folder = await mkdtemp(join(tmpdir(), "site-"));
   for (const name of ["src", "public", "astro.config.ts", "tsconfig.json", "package.json"]) {
     await cp(join(root, name), join(folder, name), { recursive: true });
@@ -42,6 +49,11 @@ export async function copySite({ write = {}, remove = [] }: Change = {}): Promis
   await writeFile(join(folder, "src/pages/probe.json.ts"), PROBE);
 
   const contentFolder = join(folder, "src/content");
+  await rm(join(contentFolder, "texts"), { recursive: true, force: true });
+  await mkdir(join(contentFolder, "texts"));
+  if (texts === "examples") {
+    await cp(join(root, "tests/fixtures/texts"), join(contentFolder, "texts"), { recursive: true });
+  }
   for (const path of remove) await rm(join(contentFolder, path), { recursive: true });
   for (const [path, text] of Object.entries(write)) {
     await mkdir(dirname(join(contentFolder, path)), { recursive: true });
@@ -57,30 +69,38 @@ export interface Build {
   output: string;
   // A file from the copy's dist/ folder.
   read: (file: string) => Promise<string>;
+  // The pages, the feeds and the other text files the build wrote.
+  files: string[];
 }
 
-// Runs `astro build` on the copy, as publishing does. `env` holds extra
-// environment variables for the build.
+// Runs `astro build` in the folder of a copy, as publishing does.
+export function runBuild(
+  folder: string,
+  env: Record<string, string> = {},
+): Promise<{ code: number | null; output: string }> {
+  return new Promise((resolve, reject) => {
+    const child = spawn(join(root, "node_modules/.bin/astro"), ["build"], {
+      cwd: folder,
+      // Without the caller's NODE_ENV: a dev server in the same test
+      // process leaves "development" there.
+      env: { ...process.env, NODE_ENV: undefined, NO_COLOR: "1", ...env },
+    });
+    let text = "";
+    child.stdout.on("data", (chunk: Buffer) => (text += chunk.toString()));
+    child.stderr.on("data", (chunk: Buffer) => (text += chunk.toString()));
+    child.on("error", reject);
+    child.on("close", (exitCode) => {
+      resolve({ code: exitCode, output: text });
+    });
+  });
+}
+
+// Builds a copy of the site and reads what the build wrote. `env` holds
+// extra environment variables for the build.
 export async function build(change?: Change, env: Record<string, string> = {}): Promise<Build> {
   const copy = await copySite(change);
   try {
-    const { code, output } = await new Promise<{ code: number | null; output: string }>(
-      (resolve, reject) => {
-        const child = spawn(join(root, "node_modules/.bin/astro"), ["build"], {
-          cwd: copy.folder,
-          // Without the caller's NODE_ENV: a dev server in the same test
-          // process leaves "development" there.
-          env: { ...process.env, NODE_ENV: undefined, NO_COLOR: "1", ...env },
-        });
-        let text = "";
-        child.stdout.on("data", (chunk: Buffer) => (text += chunk.toString()));
-        child.stderr.on("data", (chunk: Buffer) => (text += chunk.toString()));
-        child.on("error", reject);
-        child.on("close", (exitCode) => {
-          resolve({ code: exitCode, output: text });
-        });
-      },
-    );
+    const { code, output } = await runBuild(copy.folder, env);
 
     const files = new Map<string, string>();
     if (code === 0) {
@@ -93,6 +113,7 @@ export async function build(change?: Change, env: Record<string, string> = {}): 
     return {
       failed: code !== 0,
       output,
+      files: [...files.keys()].sort(),
       read: (file) => {
         const text = files.get(file);
         return text === undefined

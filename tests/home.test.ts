@@ -4,19 +4,18 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { describe, test } from "node:test";
+import { DIST_WITH_TEXTS } from "./support/dist.ts";
 import { build } from "./support/copy.ts";
 import { element, elements, hrefsOf, textOf } from "./support/html.ts";
 import { PAGES } from "./support/phrases.ts";
 import { CLINICAL_CLAIM, PLACEHOLDER, patientsNotSimulated, sentencesOf } from "./support/rules.ts";
-
-const root = new URL("..", import.meta.url).pathname;
 
 // The file of the Home page of each language in a build.
 const HOME = { en: "index.html", pt: "pt-br.html" };
 
 // The Home page with the example content, as `npm test` has just built it.
 function exampleHome(language: keyof typeof HOME): Promise<string> {
-  return readFile(`${root}dist/${HOME[language]}`, "utf8");
+  return readFile(`${DIST_WITH_TEXTS}/${HOME[language]}`, "utf8");
 }
 
 // PRODUCT.md: the label and the intro of each language.
@@ -174,7 +173,7 @@ describe("the content of Home", { concurrency: true }, () => {
     assert.match(card, /<svg\b/);
     assert.doesNotMatch(card, /class="caption"/);
     assert.match(textOf(next), /em desenvolvimento/);
-    const list = element(await readFile(`${root}dist/pt-br/projetos.html`, "utf8"), "main");
+    const list = element(await readFile(`${DIST_WITH_TEXTS}/pt-br/projetos.html`, "utf8"), "main");
     const whatItIs = textOf(element(element(list, "li"), "p"));
     assert.ok(whatItIs.length > 0);
     assert.ok(textOf(card).includes(whatItIs), `the card does not say: ${whatItIs}`);

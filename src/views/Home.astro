@@ -28,7 +28,8 @@ const phrases = pages[language];
 
 const paper = research.find((item) => item.type === "paper");
 
-// The three most recent texts, each in the version this page shows.
+// The three most recent texts, each in the version this page shows. Without a
+// published text, Home does not speak of them.
 const recentTexts = texts
   .slice(0, 3)
   .map((text) => ({ ...text, shown: versionIn(text, language) }));
@@ -105,9 +106,11 @@ const lastYear = experience?.end?.slice(0, 4);
         </a>
       ))}
     </div>
-    <a class="block exit writing" href={pathOf("writing", language)}>
-      <strong>{phrases.writing.name}</strong>
-    </a>
+    {recentTexts.length > 0 && (
+      <a class="block exit writing" href={pathOf("writing", language)}>
+        <strong>{phrases.writing.name}</strong>
+      </a>
+    )}
     <span class="plan-end" aria-hidden="true"></span>
   </div>
 
@@ -137,33 +140,37 @@ const lastYear = experience?.end?.slice(0, 4);
     </div>
   </section>
 
-  <section class="section sapphire" id="writing">
-    <h2>{phrases.writing.name}</h2>
-    <div class="body">
-      <ul class="list">
-        {recentTexts.map(({ type, publishedOn, shown }) => (
-          <li>
-            <a href={textPathOf(shown.version.slug, shown.language)}>
-              <strong lang={foreignLangOf(shown.language, language)}>{shown.version.title}</strong>
-              <span class="caption">
-                {phrases.writing.types[type]} ·{" "}
-                <time datetime={isoDayOf(publishedOn)}>{dayIn(publishedOn, language)}</time>
-                {shown.language !== language && (
-                  <>
-                    {" · "}
-                    <LanguageMark language={shown.language} />
-                  </>
-                )}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p class="more">
-        <a href={pathOf("writing", language)}>{phrases.home.more.writing}</a>
-      </p>
-    </div>
-  </section>
+  {recentTexts.length > 0 && (
+    <section class="section sapphire" id="writing">
+      <h2>{phrases.writing.name}</h2>
+      <div class="body">
+        <ul class="list">
+          {recentTexts.map(({ type, publishedOn, shown }) => (
+            <li>
+              <a href={textPathOf(shown.version.slug, shown.language)}>
+                <strong lang={foreignLangOf(shown.language, language)}>
+                  {shown.version.title}
+                </strong>
+                <span class="caption">
+                  {phrases.writing.types[type]} ·{" "}
+                  <time datetime={isoDayOf(publishedOn)}>{dayIn(publishedOn, language)}</time>
+                  {shown.language !== language && (
+                    <>
+                      {" · "}
+                      <LanguageMark language={shown.language} />
+                    </>
+                  )}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="more">
+          <a href={pathOf("writing", language)}>{phrases.home.more.writing}</a>
+        </p>
+      </div>
+    </section>
+  )}
 
   <section class="section grey" id="about">
     <h2>{phrases.about.name}</h2>

@@ -1,9 +1,11 @@
-// Tests of the built site: they serve the result of `astro build` (the dist/
-// folder) and request each address over HTTP, as a visitor would.
+// Tests of the built site: they serve the site with the example texts and
+// request each address over HTTP, as a visitor would. The last ones read the
+// files of the site as it goes to the visitors.
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { preview } from "astro";
+import { DIST, DIST_WITH_TEXTS } from "./support/dist.ts";
 import { forbiddenWordsIn } from "./support/rules.ts";
 
 const root = new URL("..", import.meta.url).pathname;
@@ -14,6 +16,7 @@ let stop: () => Promise<void>;
 before(async () => {
   const server = await preview({
     root,
+    outDir: DIST_WITH_TEXTS,
     logLevel: "silent",
     server: { port: 4391 },
   });
@@ -292,12 +295,11 @@ test('"not found" in Portuguese lives at /pt-br/404', async () => {
 // test reads every page and every feed as they are written, with the
 // alternative texts and the descriptions, and not only what a visitor sees.
 test("no page and no feed has a word the story of Betô leaves out", async () => {
-  const dist = `${root}dist`;
-  const files = (await readdir(dist, { recursive: true })).filter((f) => /\.(html|xml)$/.test(f));
-  assert.ok(files.length >= 16, `expected the pages and the two feeds, found ${files.length}`);
+  const files = (await readdir(DIST, { recursive: true })).filter((f) => /\.(html|xml)$/.test(f));
+  assert.ok(files.length >= 16, `expected the pages and the site map, found ${files.length}`);
 
   for (const file of files) {
-    const written = (await readFile(`${dist}/${file}`, "utf8")).replace(
+    const written = (await readFile(`${DIST}/${file}`, "utf8")).replace(
       /<(script|style)\b(?![^>]*ld\+json)[\s\S]*?<\/\1>/g,
       " ",
     );
@@ -308,13 +310,12 @@ test("no page and no feed has a word the story of Betô leaves out", async () =>
 // Until launch, nothing that is built may be indexed. The test looks at every
 // HTML file in dist/, so it also holds for the pages still to come.
 test("no built page can be indexed", async () => {
-  const dist = `${root}dist`;
-  const files = (await readdir(dist, { recursive: true })).filter((f) => f.endsWith(".html"));
-  assert.ok(files.length >= 14, `expected the pages of section 4, found ${files.length}`);
+  const files = (await readdir(DIST, { recursive: true })).filter((f) => f.endsWith(".html"));
+  assert.ok(files.length >= 16, `expected the pages of section 4, found ${files.length}`);
 
   const indexable = [];
   for (const file of files) {
-    const html = await readFile(`${dist}/${file}`, "utf8");
+    const html = await readFile(`${DIST}/${file}`, "utf8");
     const robots = html.match(/<meta[^>]*\bname="robots"[^>]*\bcontent="([^"]*)"/)?.[1] ?? "";
     if (!robots.split(/\s*,\s*/).includes("noindex")) indexable.push(file);
   }
@@ -339,6 +340,6 @@ for (const { path, language } of [
 // Feeds and other files that are not HTML carry no <meta>. For them the host
 // (Cloudflare) reads the _headers file and sends the header on everything.
 test("what is not a page is also marked not to be indexed", async () => {
-  const headers = await readFile(`${root}dist/_headers`, "utf8");
+  const headers = await readFile(`${DIST}/_headers`, "utf8");
   assert.match(headers, /^\/\*\n[ \t]+X-Robots-Tag: noindex$/m);
 });

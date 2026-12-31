@@ -5,11 +5,10 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { describe, test } from "node:test";
+import { DIST_WITH_TEXTS } from "./support/dist.ts";
 import { build } from "./support/copy.ts";
 import { element, elements, hrefsOf, textOf } from "./support/html.ts";
 import { PAGES } from "./support/phrases.ts";
-
-const root = new URL("..", import.meta.url).pathname;
 
 // The files of the Writing page in a build.
 const LIST = { en: "writing.html", pt: "pt-br/textos.html" };
@@ -22,7 +21,7 @@ const TEXT = {
 
 // The <main> of a page with the example content, as `npm test` has just built it.
 async function examplePage(file: string): Promise<string> {
-  return element(await readFile(`${root}dist/${file}`, "utf8"), "main");
+  return element(await readFile(`${DIST_WITH_TEXTS}/${file}`, "utf8"), "main");
 }
 
 // The language mark of a list item: the `lang` and the letters, when the
@@ -144,7 +143,7 @@ async function textPagesIn(dist: string): Promise<{ en: string[]; pt: string[] }
 // the prefix of its language and with words of its language. The example
 // article has the two versions; the example study note, only the English one.
 test("a translated text has one address per language, and no text is copied under the other prefix", async () => {
-  assert.deepEqual(await textPagesIn(`${root}dist`), {
+  assert.deepEqual(await textPagesIn(DIST_WITH_TEXTS), {
     en: ["example-article-with-translation.html", "example-study-note-without-translation.html"],
     pt: ["exemplo-de-artigo-com-traducao.html"],
   });
@@ -237,7 +236,7 @@ test("a draft is on no list and gets no page in a build", async () => {
     assert.equal(titles.length, 2, language);
     assert.ok(!titles.includes("[Example] An example draft"), language);
   }
-  const pages = await textPagesIn(`${root}dist`);
+  const pages = await textPagesIn(DIST_WITH_TEXTS);
   assert.ok(!pages.en.includes("example-draft.html"));
   assert.ok(!pages.pt.includes("example-draft.html"));
 });

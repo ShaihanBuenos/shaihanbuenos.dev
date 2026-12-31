@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths } from "astro";
+import { content } from "../lib/content.ts";
+import { isOnSite } from "../lib/pages.ts";
+import Writing from "../views/Writing.astro";
+
+// The list of texts, at /writing. The name of the page is a parameter, so
+// the page is only built when it is on the site.
+export const getStaticPaths = (async () =>
+  isOnSite("writing", await content())
+    ? [{ params: { writing: "writing" } }]
+    : []) satisfies GetStaticPaths;
+---
+
+<Writing />

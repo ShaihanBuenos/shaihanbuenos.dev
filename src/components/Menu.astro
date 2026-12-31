@@ -1,8 +1,8 @@
 ---
 import LanguageButton from "./LanguageButton.astro";
-import { phrasesOf } from "../lib/content.ts";
+import { content } from "../lib/content.ts";
 import { languageOf } from "../lib/languages.ts";
-import { pathOf, pageAt, sectionAt, MENU_PAGES } from "../lib/pages.ts";
+import { MENU_PAGES, isOnSite, pageAt, pathOf, sectionAt } from "../lib/pages.ts";
 
 interface Props {
   // Where the language button leads, when the path of the page does not tell it.
@@ -11,7 +11,8 @@ interface Props {
 
 const { equivalent } = Astro.props;
 const language = languageOf(Astro.currentLocale);
-const phrases = await phrasesOf(language);
+const site = await content();
+const phrases = site.pages[language];
 const currentPage = pageAt(Astro.url.pathname);
 // On a page that is not on the menu, as a project story, the page above it.
 const currentSection = sectionAt(Astro.url.pathname);
@@ -33,7 +34,7 @@ function ariaCurrentOf(page: (typeof MENU_PAGES)[number]): "page" | "true" | und
     <span class="initials">SB</span>
   </a>
   <ul>
-    {MENU_PAGES.map((page) => (
+    {MENU_PAGES.filter((page) => isOnSite(page, site)).map((page) => (
       <li>
         <a href={pathOf(page, language)} aria-current={ariaCurrentOf(page)}>
           {phrases[page].name}

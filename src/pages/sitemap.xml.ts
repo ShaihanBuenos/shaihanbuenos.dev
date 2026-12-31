@@ -2,7 +2,14 @@ import type { APIRoute } from "astro";
 import { content, lastChangeOf } from "../lib/content.ts";
 import { isoDayOf } from "../lib/dates.ts";
 import { LANGUAGES } from "../lib/languages.ts";
-import { FIXED_PAGES, addressOf, pathOf, projectPathOf, textPathOf } from "../lib/pages.ts";
+import {
+  FIXED_PAGES,
+  addressOf,
+  isOnSite,
+  pathOf,
+  projectPathOf,
+  textPathOf,
+} from "../lib/pages.ts";
 
 // The site map (section 9 of the spec): every page of both languages, at
 // its canonical address. "Not found" is not on it, and a draft never
@@ -10,10 +17,13 @@ import { FIXED_PAGES, addressOf, pathOf, projectPathOf, textPathOf } from "../li
 // project story say when they last changed; a fixed page is updated in
 // place, without a date.
 export const GET: APIRoute = async ({ site }) => {
-  const { texts, projects } = await content();
+  const all = await content();
+  const { texts, projects } = all;
 
   const pages: { path: string; lastChange?: Date }[] = LANGUAGES.flatMap((language) => [
-    ...FIXED_PAGES.map((page) => ({ path: pathOf(page, language) })),
+    ...FIXED_PAGES.filter((page) => isOnSite(page, all)).map((page) => ({
+      path: pathOf(page, language),
+    })),
     ...projects.map((project) => ({
       path: projectPathOf(project.id, language),
       lastChange: project.updatedOn,

@@ -5,12 +5,13 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { runInNewContext } from "node:vm";
+import { DIST_WITH_TEXTS } from "./support/dist.ts";
 import { type Rule, cssOf, valueOf } from "./support/css.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
 function page(file: string): Promise<string> {
-  return readFile(`${root}dist/${file}`, "utf8");
+  return readFile(`${DIST_WITH_TEXTS}/${file}`, "utf8");
 }
 
 const HOME = { en: "index.html", pt: "pt-br.html" };

@@ -5,6 +5,7 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { describe, test } from "node:test";
+import { DIST_WITH_TEXTS } from "./support/dist.ts";
 import { build } from "./support/copy.ts";
 import { element, elements, textOf } from "./support/html.ts";
 import {
@@ -16,12 +17,10 @@ import {
   sentencesOf,
 } from "./support/rules.ts";
 
-const root = new URL("..", import.meta.url).pathname;
-
 const SITE = "https://shaihanbuenos.dev";
 
 function built(file: string): Promise<string> {
-  return readFile(`${root}dist/${file}`, "utf8");
+  return readFile(`${DIST_WITH_TEXTS}/${file}`, "utf8");
 }
 
 // ---------- the feeds ----------
@@ -332,7 +331,7 @@ function headOf(html: string): Head {
 
 // Every page the build wrote, as a file of dist/.
 async function everyPage(): Promise<string[]> {
-  const files = await readdir(`${root}dist`, { recursive: true });
+  const files = await readdir(DIST_WITH_TEXTS, { recursive: true });
   return files.filter((file) => file.endsWith(".html")).sort();
 }
 
@@ -654,7 +653,7 @@ describe("the <head> of a text follows its versions", { concurrency: true }, () 
 
 // The width and the height of a PNG file, read from its header.
 async function pngSizeOf(file: string): Promise<{ width: number; height: number }> {
-  const bytes = await readFile(`${root}dist/${file}`);
+  const bytes = await readFile(`${DIST_WITH_TEXTS}/${file}`);
   assert.equal(bytes.subarray(1, 4).toString("latin1"), "PNG", `${file} is not a PNG`);
   return { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
 }
@@ -663,7 +662,7 @@ async function pngSizeOf(file: string): Promise<{ width: number; height: number 
 // version in, one per project and per language, and a default one per
 // language for the fixed pages.
 test("the build writes one share image per text version, per project story and per language", async () => {
-  const files = await readdir(`${root}dist/share`, { recursive: true });
+  const files = await readdir(`${DIST_WITH_TEXTS}/share`, { recursive: true });
   assert.deepEqual(files.filter((file) => file.endsWith(".png")).sort(), [
     "default.png",
     "projects/beto.png",
@@ -806,7 +805,7 @@ test("robots.txt allows every robot, AI ones included, and points to the site ma
 });
 
 test("there is no llms.txt", async () => {
-  const files = await readdir(`${root}dist`, { recursive: true });
+  const files = await readdir(DIST_WITH_TEXTS, { recursive: true });
   assert.deepEqual(
     files.filter((file) => /llms/i.test(file)),
     [],

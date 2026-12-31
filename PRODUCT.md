@@ -53,6 +53,7 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 - A página inicial é um resumo: abertura, chamada do paper, projetos, textos recentes e bio.
 - Sobre reúne a bio, a experiência, a formação e o contato.
 - Menu: Projetos · Textos · Pesquisa · Sobre, mais o botão de idioma ("EN" e "PT"), no canto superior direito.
+- Textos só aparece quando há um texto publicado. Até lá, o site não fala dela: nem no menu, nem no Início, nem num feed.
 
 **Regra de edição:** editar o site tem de ser fácil. Trocar um texto, um estado ou uma conquista é mudar um arquivo de conteúdo, não código de página. A ordem de qualquer lista é conteúdo. Acrescentar ou tirar um projeto ou um texto é criar ou apagar um arquivo.
 
@@ -91,7 +92,7 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 
 **O que não existe e não pode ser inventado:**
 
-- Nenhum texto publicado ainda; o lançamento pede pelo menos um artigo e uma nota de estudo.
+- Nenhum texto publicado ainda. O site é lançado sem a seção Textos.
 - Nenhuma captura de tela dos projetos; só o Out of the Rabbit Hole terá, de uma demonstração com dados fictícios.
 - Nenhuma foto de Shaihan foi fornecida.
 - Sem depoimentos, sem números de uso, sem logotipos de empresas.

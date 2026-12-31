@@ -1,19 +1,23 @@
 ---
 import ContactLinks from "./ContactLinks.astro";
-import { phrasesOf } from "../lib/content.ts";
+import { content } from "../lib/content.ts";
 import { feedPathOf } from "../lib/feed.ts";
 import { languageOf } from "../lib/languages.ts";
+import { isOnSite } from "../lib/pages.ts";
 
 const language = languageOf(Astro.currentLocale);
-const phrases = await phrasesOf(language);
+const site = await content();
+const phrases = site.pages[language];
 ---
 
 <footer class="footer">
   <span>Shaihan Buenos · Porto Alegre</span>
   <ul>
     <ContactLinks />
-    <li>
-      <a href={feedPathOf(language)}>{phrases.common.feed}</a>
-    </li>
+    {isOnSite("writing", site) && (
+      <li>
+        <a href={feedPathOf(language)}>{phrases.common.feed}</a>
+      </li>
+    )}
   </ul>
 </footer>

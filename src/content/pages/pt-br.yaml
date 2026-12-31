@@ -13,7 +13,7 @@ common:
 
 home:
   name: Início
-  description: "O site de Shaihan Buenos, engenheiro de software com foco em backend e IA: projetos, textos, pesquisa e experiência."
+  description: "O site de Shaihan Buenos, engenheiro de software com foco em backend e IA: projetos, pesquisa e experiência."
   label: Engenheiro de software com foco em backend e IA
   intro: Construo serviços de backend e sistemas que usam LLMs.
   # The blocks of the floor plan: the title of each one and, where the caption
