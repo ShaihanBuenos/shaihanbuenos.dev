@@ -1,6 +1,6 @@
 // The content rules of section 11 of the spec that a machine can check in
 // what a visitor reads on a built page.
-import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 
 // The mark of the example content: a phrase that is still to be written.
 export const PLACEHOLDER = /\[(Example|Exemplo)\]/;
@@ -11,104 +11,30 @@ export const AGEING = /full[\s-]?stack|years of experience|anos de experiência/
 // What no text about the research says: that the system diagnoses or treats.
 export const CLINICAL_CLAIM = /\bdiagn[oó]s|\btreat\w*|\btrat(a|ar|am|ou|amento|amentos)\b/i;
 
-// The words that may not appear. The repo is public, and the list itself
-// would say them, so each word is kept as the start of its SHA-256, in
-// lowercase and without accents. This keeps the words out of a search and
-// of a casual reading, and no more: a dictionary recovers a short word from
-// its hash. Only single words can be listed. The list in plain text lives
-// outside git, with the local notes of the owner. To add a word:
-//   node -e 'console.log(require("crypto").createHash("sha256").update(process.argv[1]).digest("hex").slice(0,16))' word
-const FORBIDDEN = {
-  // On every page: names from the jobs and from the education that stay out.
-  everywhere: [
-    "8cfac65dd49a3192",
-    "6efd03c45b422b10",
-    "6e00cd562cc2d88e",
-    "8080fee1a894f940",
-    "c605f2b4daa48df1",
-    "c4bc9f13fc13297c",
-    "2dc010636b9dce91",
-    "3c274c1dd454eea1",
-    "b11f203e8e6ce90d",
-    "4737a15e2c762fa0",
-    "ee139bd0fd941847",
-    "e0ed2678d4a00b83",
-  ],
-  // On the story of Betô: the words of the product, which is not described.
-  beto: [
-    "bbba57318f719113",
-    "3be1d422a46085e1",
-    "5f9276129b845b99",
-    "781a214bbdbeff92",
-    "506f84b59e800386",
-    "95e833ef891c0276",
-    "fae5479753d378a7",
-    "52a469e4d8e95cc9",
-    "f709c3c476ec3e68",
-    "cd6357efdd966de8",
-    "23bcd2d83d4c0f27",
-    "77af778b51abd4a3",
-    "d936608baaacc6b7",
-    "14d002066c4c378e",
-    "e8ecc2be07024e43",
-    "d4e8973e04e657a4",
-    "7051fd3b01733aed",
-    "ab91a82d14cfc612",
-    "2d0cd22c1a2ec2ad",
-    "ee9c1331c074457b",
-    "038740ef981ab56f",
-    "55867341416422aa",
-    "dde6e8974b46a1ed",
-    "124f08e2ce881b97",
-    "3fbf0de21a976c03",
-    "1304a72b829ecaaa",
-    "7a6c4fac6c5cd720",
-    "5f1da0912e175651",
-    "0f4168490e38b844",
-    "b4eeaba064fa12cf",
-    "aec6c3d03f013562",
-    "4f682b71153ffa91",
-    "b04cb09fabfe6b51",
-    "a9c5e061b86713d9",
-    "ec8202b6f9fb16f9",
-    "f44e64e75f3948e9",
-  ],
-  // On the story of Out of the Rabbit Hole: what the story leaves out.
-  "rabbit-hole": [
-    "d543d4d01e3cb2b0",
-    "f1cb9ac330164b33",
-    "652d75f9bafb25e5",
-    "dc79aa1e1052f781",
-    "7dc1f976675a8015",
-    "b66533e3e0c928d0",
-    "c58094d7d232d7d3",
-    "577aeee7d0d03b5a",
-    "e65bb10d3e58b38a",
-    "1c6c95d531d28b1f",
-    "472bbf14923e2e7c",
-    "be9aa7494d82bfe5",
-  ],
-  // On the story of Ensaio: what the story leaves out.
-  ensaio: [
-    "2b78da3dc866654e",
-    "24e6654bfd1ab85b",
-    "5d5fc02f21b428d6",
-    "a6c70cf4d6fbc067",
-    "f7a5936c485e5b92",
-    "1ee11af4ed5d63ca",
-    "fce466b97aea7edc",
-    "77909277a1ffc4b0",
-    "e03d2c41ef2fff7e",
-    "17c1532ca6cff8f6",
-    "1057a9604e04b274",
-    "a4a670183ad8c997",
-    "a908043ed469f361",
-    "ec5d7aacefdc9cf1",
-    "0b595c8494cdf15a",
-    "683b531f41ec88a2",
-    "fe81f9390ffe3dc8",
-  ],
-};
+// The words that may not appear. The repo is public and the list would say
+// them, so it lives only on the machine of the owner, outside git. The tests
+// that need it fail with a clear message where it is missing.
+// FORBIDDEN_WORDS_FILE points to it from another folder, such as a worktree.
+const FORBIDDEN_WORDS_FILE =
+  process.env.FORBIDDEN_WORDS_FILE ??
+  new URL("../../.scratch/portfolio/dossiers/termos-proibidos.md", import.meta.url).pathname;
+
+// The groups of the list: the words of every page and the ones each project
+// story leaves out.
+type WordGroup = "everywhere" | "beto" | "rabbit-hole" | "ensaio";
+
+// The words of a group: the line that comes after its "## <group>" title.
+function forbiddenGroup(group: WordGroup): string[] {
+  if (!existsSync(FORBIDDEN_WORDS_FILE)) {
+    throw new Error(
+      `the list of forbidden words is not on this machine: ${FORBIDDEN_WORDS_FILE}. Without it, no test can say that a page is safe to publish`,
+    );
+  }
+  const list = readFileSync(FORBIDDEN_WORDS_FILE, "utf8");
+  const words = wordsOf(list.match(new RegExp(`^## ${group}\\b.*\\n(.+)$`, "m"))?.[1] ?? "");
+  if (words.length === 0) throw new Error(`the list of forbidden words has no group "${group}"`);
+  return words;
+}
 
 // The words of a text, in lowercase and without accents.
 function wordsOf(text: string): string[] {
@@ -123,15 +49,12 @@ function wordsOf(text: string): string[] {
 
 // The forbidden words a text has: the ones of every page and the ones of the
 // given list.
-export function forbiddenWordsIn(
-  text: string,
-  list?: Exclude<keyof typeof FORBIDDEN, "everywhere">,
-) {
-  const forbidden = new Set([...FORBIDDEN.everywhere, ...(list ? FORBIDDEN[list] : [])]);
-  const found = wordsOf(text).filter((word) =>
-    forbidden.has(createHash("sha256").update(word).digest("hex").slice(0, 16)),
-  );
-  return [...new Set(found)];
+export function forbiddenWordsIn(text: string, group?: Exclude<WordGroup, "everywhere">) {
+  const forbidden = new Set([
+    ...forbiddenGroup("everywhere"),
+    ...(group ? forbiddenGroup(group) : []),
+  ]);
+  return [...new Set(wordsOf(text).filter((word) => forbidden.has(word)))];
 }
 
 // The sentences of a text. A period inside a number or a name (82.5, .NET)
