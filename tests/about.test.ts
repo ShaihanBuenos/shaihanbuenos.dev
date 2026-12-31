@@ -252,7 +252,7 @@ async function rolesOf(language: keyof typeof ABOUT) {
   return timelineOf(await examplePage(language)).flatMap(({ roles }) => roles);
 }
 
-// Section 12 of the spec: nine achievements, each of 120 to 220 characters.
+// Section 12 of the spec: the achievements, each of 120 to 220 characters.
 // The internship has a single one. The wording is the owner's: the test
 // reads only the shape of each role.
 test("each role has one line of context and its achievements, of 120 to 220 characters, in both languages", async () => {
@@ -260,7 +260,7 @@ test("each role has one line of context and its achievements, of 120 to 220 char
     const roles = await rolesOf(language);
     assert.deepEqual(
       roles.map(({ achievements }) => achievements.length),
-      [4, 4, 1],
+      [5, 4, 1],
       language,
     );
     for (const { title, context, achievements } of roles) {
@@ -337,7 +337,14 @@ test("About has no logo, no table, no phone, no personal e-mail and no link to a
     const page = await examplePage(language);
     assert.equal(page.match(/<(img|svg|picture|object)\b/g)?.length, 1, language);
     assert.doesNotMatch(element(page, "section", "experience"), /<(img|svg|picture|object)\b/);
-    assert.doesNotMatch(page, /<table\b|skills/i, language);
+    assert.doesNotMatch(page, /<table\b/i, language);
+    // The table of skills has no other form either: the word is only inside
+    // an achievement, where it names something Shaihan made.
+    const besidesAchievements = elements(element(page, "section", "experience"), "li").reduce(
+      (rest, achievement) => rest.replace(achievement, " "),
+      page,
+    );
+    assert.doesNotMatch(besidesAchievements, /skills/i, language);
     assert.doesNotMatch(page, /pdf/i, language);
     assert.doesNotMatch(page, /tel:|\+?\d[\d\s().-]{7,}\d/, language);
     assert.deepEqual(

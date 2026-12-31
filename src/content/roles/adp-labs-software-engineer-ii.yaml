@@ -14,3 +14,5 @@ achievements:
     pt-br: Garanti a qualidade com suítes de TDD (JUnit) e BDD (Cucumber), e usei Spring Cloud Contract para validar os contratos entre microsserviços e micro-frontends.
   - en: I improved the response time of the APIs with local caching with Caffeine and distributed caching with Redis, so they could handle large volumes of payroll data.
     pt-br: Melhorei o tempo de resposta das APIs com cache local com Caffeine e distribuído com Redis, para lidar com grandes volumes de dados de folha de pagamento.
+  - en: Alongside the backend work, I created skills, tools and MCP (Model Context Protocol) servers that the team uses for development with AI.
+    pt-br: Além do trabalho de backend, criei skills, tools e servidores MCP (Model Context Protocol) que o time usa no desenvolvimento com IA.
