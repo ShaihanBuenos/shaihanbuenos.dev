@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { preview } from "astro";
+import { forbiddenWordsIn } from "./support/rules.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -285,6 +286,24 @@ test('"not found" in Portuguese lives at /pt-br/404', async () => {
   const html = await response.text();
   assert.equal(langOf(html), "pt-BR");
   assert.equal(titleOf(html), "Página não encontrada");
+});
+
+// Section 11 of the spec: Betô shows by its name and its engineering, and what
+// the product is stays out of the whole site, not only of its own story. The
+// test reads every page and every feed as they are written, with the
+// alternative texts and the descriptions, and not only what a visitor sees.
+test("no page and no feed has a word the story of Betô leaves out", async () => {
+  const dist = `${root}dist`;
+  const files = (await readdir(dist, { recursive: true })).filter((f) => /\.(html|xml)$/.test(f));
+  assert.ok(files.length >= 16, `expected the pages and the two feeds, found ${files.length}`);
+
+  for (const file of files) {
+    const written = (await readFile(`${dist}/${file}`, "utf8")).replace(
+      /<(script|style)\b(?![^>]*ld\+json)[\s\S]*?<\/\1>/g,
+      " ",
+    );
+    assert.deepEqual(forbiddenWordsIn(written, "beto"), [], file);
+  }
 });
 
 // Until launch, nothing that is built may be indexed. The test looks at every
