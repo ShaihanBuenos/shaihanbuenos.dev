@@ -1,6 +1,6 @@
 ---
-whatItIs: "Um app local para o meu estudo de guitarra: um player de tablaturas que troca o timbre do amplificador a cada trecho, com um conselheiro de timbre feito com LLM. Está em planejamento, sem código do app ainda."
-description: "A história do Ensaio, um app em planejamento para o meu estudo de guitarra: a pesquisa em fontes primárias, o plano de teste com hardware e o desenho da parte de IA."
+whatItIs: "Um app local para o meu estudo de guitarra: um player de tablaturas que troca o timbre do amplificador a cada trecho, com um conselheiro de timbre feito com LLM. É um WIP: o app ainda não tem código."
+description: "A história do Ensaio, um app WIP para o meu estudo de guitarra: a pesquisa em fontes primárias, o plano de teste com hardware e o desenho da parte de IA."
 ---
 
 ## Decisões de engenharia
@@ -27,7 +27,7 @@ description: "A história do Ensaio, um app em planejamento para o meu estudo de
 
 **A escolha.** Ler o código-fonte do Chromium. Ele mostrou que o Chrome no Mac não usa um buffer menor do que 128 amostras, e que a barra do "motor" era, na verdade, o buffer do próprio Chrome. As duas correções entraram na especificação. A pesquisa marca cada fato como documentado, relato de usuário ou a testar.
 
-**O que foi descartado.** Confiar nos números do desenho sem ir à fonte.
+**O que foi descartado.** A opção de um buffer de 64 amostras no navegador, que o desenho previa e que não existe no Chrome do Mac.
 
 ## Como foi construído
 

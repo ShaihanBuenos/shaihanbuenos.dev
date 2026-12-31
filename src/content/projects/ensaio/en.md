@@ -1,6 +1,6 @@
 ---
-whatItIs: "A local app for my own guitar practice: a tab player that changes the amp tone for each section of a song, with a tone advisor built with an LLM. It is in planning, with no app code yet."
-description: "The story of Ensaio, an app in planning for my own guitar practice: the research in primary sources, the hardware test plan and the design of the AI part."
+whatItIs: "A local app for my own guitar practice: a tab player that changes the amp tone for each section of a song, with a tone advisor built with an LLM. It is a WIP: the app has no code yet."
+description: "The story of Ensaio, a WIP app for my own guitar practice: the research in primary sources, the hardware test plan and the design of the AI part."
 ---
 
 ## Engineering decisions
@@ -27,7 +27,7 @@ description: "The story of Ensaio, an app in planning for my own guitar practice
 
 **The choice.** Reading the source code of Chromium. It showed that Chrome on the Mac does not use a buffer smaller than 128 samples, and that the "engine" bar was, in fact, Chrome's own buffer. Both fixes went into the specification. The research tags each fact as documented, user report or still to be tested.
 
-**What was ruled out.** Trusting the numbers in the design without going to the source.
+**What was ruled out.** The option of a 64-sample buffer in the browser, which the design had and which does not exist in Chrome on the Mac.
 
 ## How it was built
 
