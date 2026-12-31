@@ -80,7 +80,7 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 - **Rótulo:** "Engenheiro de software com foco em backend e IA"; em inglês, "Software Engineer focused on backend and AI". "Full stack" não aparece.
 - **Frase de apresentação:** "Construo serviços de backend e sistemas que usam LLMs."; em inglês, "I build backend services and systems that use LLMs."
 - **Voz:** primeira pessoa, frases diretas, sem anos de experiência e sem promessa de ritmo de publicação.
-- **Marcas dos projetos:** cada projeto tem uma marca desenhada, tipo logo, no mesmo estilo. As três direções aceitas: duas orelhas saindo de uma toca (Out of the Rabbit Hole), o "ô" com duas linhas que viram um ponto (Betô) e uma palheta com o sinal de repetição (Ensaio). O desenho final fica para a construção.
+- **Marcas dos projetos:** cada projeto tem uma marca desenhada, tipo logo, no mesmo estilo. São três: um recibo com orelhas de coelho (Out of the Rabbit Hole), um "b" que também é um "ô", com o registro marcado dentro (Betô), e uma palheta com o sinal de repetição (Ensaio). Cada uma mostra o que o projeto é.
 - **Referências que Shaihan indicou:** [joaoac.com](https://www.joaoac.com/pt-BR) e [yudiganeko.com](https://www.yudiganeko.com/). São referências de conteúdo e de estrutura; nenhuma direção visual foi fixada.
 
 ## Evidence on Hand
@@ -88,12 +88,12 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 - **Paper:** "Integrating Large Language Models into Hypertension Care: Architecture and Prompt Tuning Evaluation", HAXD 2026, IEEE, DOI [10.1109/HAXD70072.2026.11621018](https://doi.org/10.1109/HAXD70072.2026.11621018).
 - **Experiência:** duas empresas e três cargos, com as conquistas já escolhidas e um único número, um percentual de qualidade.
 - **Projetos:** três histórias do projeto, com as partes fixas definidas.
-- **Esboços:** as três marcas e uma primeira versão navegável do site, guardados fora do git.
+- **Marcas e diagramas:** as três marcas dos projetos, o diagrama do Betô e o da arquitetura do paper, desenhados para o site.
 
 **O que não existe e não pode ser inventado:**
 
 - Nenhum texto publicado ainda. O site é lançado assim, e Shaihan publica com o tempo.
-- Nenhuma captura de tela dos projetos; só o Out of the Rabbit Hole terá, de uma demonstração com dados fictícios.
+- Capturas de tela, só as do Out of the Rabbit Hole, de uma demonstração com dados fictícios. Os outros projetos não têm.
 - Nenhuma foto de Shaihan foi fornecida.
 - Sem depoimentos, sem números de uso, sem logotipos de empresas.
 

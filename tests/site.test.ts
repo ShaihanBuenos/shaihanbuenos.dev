@@ -6,7 +6,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { preview } from "astro";
 import { DIST, DIST_WITH_TEXTS } from "./support/dist.ts";
-import { forbiddenWordsIn } from "./support/rules.ts";
+import { PLACEHOLDER, forbiddenWordsIn } from "./support/rules.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -295,7 +295,9 @@ test('"not found" in Portuguese lives at /pt-br/404', async () => {
 // test reads every page and every feed as they are written, with the
 // alternative texts and the descriptions, and not only what a visitor sees.
 test("no page and no feed has a word the story of Betô leaves out", async () => {
-  const files = (await readdir(DIST, { recursive: true })).filter((f) => /\.(html|xml)$/.test(f));
+  const files = (await readdir(DIST, { recursive: true })).filter((f) =>
+    /\.(html|xml|svg)$/.test(f),
+  );
   assert.ok(files.length >= 16, `expected the pages and the site map, found ${files.length}`);
 
   for (const file of files) {
@@ -305,6 +307,19 @@ test("no page and no feed has a word the story of Betô leaves out", async () =>
     );
     assert.deepEqual(forbiddenWordsIn(written, "beto"), [], file);
   }
+});
+
+// The made-up content of the construction carries a mark, "[Example]", and
+// none of it goes to the visitors.
+test("nothing on the site is still an example", async () => {
+  const files = (await readdir(DIST, { recursive: true })).filter((f) =>
+    /\.(html|xml|svg)$/.test(f),
+  );
+  const examples = [];
+  for (const file of files) {
+    if (PLACEHOLDER.test(await readFile(`${DIST}/${file}`, "utf8"))) examples.push(file);
+  }
+  assert.deepEqual(examples, []);
 });
 
 // Until launch, nothing that is built may be indexed. The test looks at every

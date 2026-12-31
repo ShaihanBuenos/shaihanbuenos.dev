@@ -1,6 +1,8 @@
 // Tests of the content in files (section 6 of the spec). Each test builds a
 // copy of the site with one content file changed and looks at the result.
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { describe, test } from "node:test";
 import { setTimeout } from "node:timers/promises";
 import { dev } from "astro";
@@ -272,28 +274,41 @@ describe("content in files", { concurrency: true }, () => {
   });
 });
 
+// Starts the dev server on a copy and waits for it to read the content: the
+// file where Astro keeps what it read has the example draft. On a busy machine
+// Astro at times starts without the content config ("Content config not
+// loaded") and never reads the content after that, so the server starts again.
+async function devServerWithContent(folder: string) {
+  const store = join(folder, ".astro/data-store.json");
+  for (let starts = 0; starts < 5; starts++) {
+    const server = await dev({ root: folder, logLevel: "silent", server: { port: 4392 } });
+    for (let checks = 0; checks < 40; checks++) {
+      const read = await readFile(store, "utf8").catch(() => "");
+      if (read.includes("example-draft")) return server;
+      await setTimeout(100);
+    }
+    await server.stop();
+  }
+  throw new Error("the dev server started five times and never read the content");
+}
+
 // Kept outside the block above: the dev server runs in this process, and
 // does not compete for the machine with the builds running in parallel.
 test("a draft is shown in the dev server", async () => {
   const copy = await copySite();
-  const server = await dev({ root: copy.folder, logLevel: "silent", server: { port: 4392 } });
   try {
-    // The server accepts requests before it finishes reading the content: the
-    // test repeats the request until the reading is done.
-    let response: Response;
-    let body: string;
-    let attempts = 0;
-    do {
-      if (attempts > 0) await setTimeout(250);
-      response = await fetch(`http://localhost:${server.address.port}/probe.json`);
-      body = await response.text();
-    } while (response.status !== 200 && ++attempts < 40);
-    assert.equal(response.status, 200, body);
-    const { texts } = JSON.parse(body) as Content;
-    const draft = texts.find(({ id }) => id === "example-draft");
-    assert.equal(draft?.draft, true);
+    const server = await devServerWithContent(copy.folder);
+    try {
+      const response = await fetch(`http://localhost:${server.address.port}/probe.json`);
+      const body = await response.text();
+      assert.equal(response.status, 200, body);
+      const { texts } = JSON.parse(body) as Content;
+      const draft = texts.find(({ id }) => id === "example-draft");
+      assert.equal(draft?.draft, true);
+    } finally {
+      await server.stop();
+    }
   } finally {
-    await server.stop();
     await copy.discard();
   }
 });

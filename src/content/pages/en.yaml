@@ -1,5 +1,5 @@
 # The phrases of the fixed pages, in English. The file pt-br.yaml has the same
-# keys, in Portuguese. Phrases marked with [Example] are still to be written.
+# keys, in Portuguese.
 
 # Phrases of the layout shared by every page.
 common:
@@ -89,8 +89,8 @@ research:
   readPaper: Read on IEEE Xplore
   # What the thesis says in place of a file. It is the link to the contact.
   onRequest: "Available on request: contact me"
-  # The caption of the paper's diagram. The diagram itself is still to be drawn.
-  diagramCaption: "[Example] The architecture diagram, redrawn in the style of the site, goes here."
+  # The caption of the paper's diagram.
+  diagramCaption: The architecture, from the reading of a simulated patient to the answer in JSON. Drawn for the site, from the paper.
 
 about:
   name: About

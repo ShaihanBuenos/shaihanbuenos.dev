@@ -346,7 +346,7 @@ O retângulo opaco do nome: fundo de chão, fio de 1.5px, o nome em Display, o r
 - **Bio ao lado do avatar:** o avatar é pixel art de 48 por 48, sobre safira, mostrado só em múltiplos inteiros dessa medida e com pixels nítidos (`image-rendering: pixelated`), sem contorno nem raio. No celular ele tem 96px e fica sobre a bio; a partir de 561px tem 144px e fica à esquerda dela. A bio usa o tamanho do texto de leitura (1.125rem, 1.68).
 - **Empresa com vários cargos:** cada empresa é uma entrada de linha do tempo, com um fio de 1px em tinta em cima: o nome em fonte de display peso 400 a 1.35rem e o período total em legenda. Abaixo vêm os cargos dela, cada um sob um fio fino de 1px: o título na fonte de texto, peso 600 a 1.15rem, o período em legenda, a linha de contexto em tinta suave e as conquistas numa lista com marcador quadrado em cobre de texto. No celular o período vem abaixo do nome e do título; a partir de 561px fica à direita deles. Sem logotipo.
 - **Lista de contato:** os mesmos contatos do rodapé, com as mesmas regras, numa fileira que quebra de linha.
-- **Lugar do diagrama:** enquanto um diagrama não foi desenhado, o lugar dele é a moldura dos diagramas vazia, na proporção 16:9, com o fio de 1.5px tracejado, e a legenda da figura abaixo, em tinta suave a .9rem. Quando o diagrama entra, o fio volta a ser contínuo.
+- **Diagrama de página:** desenhado primeiro para o celular, em 400 de largura, e não cresce além disso no computador.
 
 ### Imagem de compartilhamento
 A imagem do cartão quando um endereço do site é colado numa rede social ou numa conversa. É uma página pequena do site, de 1200 por 630, gerada na construção: as medidas são as do CSS numa página de 600 por 315, em dobro.
