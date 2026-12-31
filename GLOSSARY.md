@@ -51,7 +51,7 @@ _Evitar_: tagline, slogan, resumo; bio (é o parágrafo)
 _No código_: intro
 
 **Bio**:
-O parágrafo curto, em primeira pessoa, que conta onde Shaihan trabalha hoje, com o que já trabalhou, o que publicou e constrói, e como usa IA. Completa a frase de apresentação, não a substitui.
+O parágrafo curto, em primeira pessoa, que resume o que Shaihan faz: onde trabalha hoje, com o que trabalha e já trabalhou, o que constrói por conta própria e como usa IA. O paper fica em Pesquisa, não nela. Completa a frase de apresentação, não a substitui.
 _Evitar_: sobre mim, perfil, resumo
 _No código_: bio
 

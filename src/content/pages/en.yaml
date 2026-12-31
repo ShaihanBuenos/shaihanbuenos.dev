@@ -95,7 +95,7 @@ research:
 about:
   name: About
   description: "Who Shaihan Buenos is: the bio, the experience as a software engineer, the education and the contact."
-  bio: "I'm a software engineer at ADP Labs, in Porto Alegre, where I analyze features and build backend services. I have also worked on the frontend, mostly in TypeScript with Stencil. I'm the first author of a paper published by IEEE on using LLMs in hypertension care, and I build my own projects. I use AI in a spec-driven way: I write the specs, plan the work and review it."
+  bio: "I'm a software engineer at ADP Labs, in Porto Alegre, where I analyze features and implement them, from the code to the tests. My focus is the backend: microservices in Java and Spring Boot, with attention to performance and to the contracts between services. I have also worked on the frontend, mostly in TypeScript with Stencil. In my own projects, I decide what to build and the architecture, and I use spec-driven AI agents as a tool."
   # The alternative text of the avatar.
   avatarAlt: Pixel art avatar of Shaihan Buenos
   # The end of a period while the role is the current one.
