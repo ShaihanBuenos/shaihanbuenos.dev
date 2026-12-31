@@ -1,6 +1,6 @@
 ---
-whatItIs: "A local app for my own guitar practice: a tab player that changes the amp tone for each section of a song, with a tone advisor built with an LLM. It is a WIP: the app has no code yet."
-description: "The story of Ensaio, a WIP app for my own guitar practice: the research in primary sources, the hardware test plan and the design of the AI part."
+whatItIs: "A local app for my own guitar practice: a tab player that changes the amp tone for each section of a song, with a tone advisor built with an LLM."
+description: "The story of Ensaio, an app for my own guitar practice: the research in primary sources, the hardware test plan and the design of the AI part."
 ---
 
 ## Engineering decisions
