@@ -186,26 +186,6 @@ test("a text that had no content revision shows only the publication date", asyn
   assert.deepEqual(top.days, ["2026-03-10"]);
 });
 
-// The link leads to the study on the study list of the language: each study
-// of the list carries the name of its file as its id.
-test("a text that came from a study names it, with a link to the study on the study list", async () => {
-  const page = await examplePage(TEXT.en("example-study-note-without-translation"));
-  const study = element(page.slice(page.indexOf('<div class="prose">')), "dl");
-  assert.equal(textOf(element(study, "dt")), "source study");
-  assert.deepEqual(hrefsOf(study), ["/studies#out-of-the-rabbit-hole"]);
-  // The name of the study, as the study list shows it.
-  const studies = await examplePage("studies.html");
-  const name = textOf(element(element(studies, "article", "out-of-the-rabbit-hole"), "h3"));
-  assert.ok(name.length > 0);
-  assert.equal(textOf(element(study, "dd")), name);
-});
-
-test("a text that came from no study names none", async () => {
-  const page = await examplePage(TEXT.pt("exemplo-de-artigo-com-traducao"));
-  assert.equal(elements(page, "dl").length, 0);
-  assert.doesNotMatch(textOf(page), /estudo de origem/);
-});
-
 // The body comes from the Markdown file of the version. The plugin of the
 // project stories leaves it alone: no sections, and a link may leave the site.
 test("the body of a text is its Markdown, as written", async () => {
@@ -284,17 +264,14 @@ for (const [name, file] of [
 }
 
 describe("the texts come from the content", { concurrency: true }, () => {
-  // A copy of the site with test phrases in English, a test study and three
-  // more texts: the newest one, written in Portuguese, translated to English
-  // without AI and born from the test study, one in Portuguese only, and the
-  // oldest one, in English only.
+  // A copy of the site with test phrases in English and three more texts: the
+  // newest one, written in Portuguese and translated to English without AI,
+  // one in Portuguese only, and the oldest one, in English only.
   const changed = build({
     write: {
       "pages/en.yaml": PAGES,
-      "studies/test-study.yaml":
-        "name:\n  en: Test study\n  pt-br: Estudo de teste\ngoal:\n  en: Goal.\n  pt-br: Objetivo.\nstatus: completed\nstart: 2025-03\nend: 2025-11\n",
       "texts/newest-text/text.yaml":
-        "publishedOn: 2026-05-01\nupdatedOn: 2026-06-02\ntype: article\ntopics: [career]\noriginalLanguage: pt-br\nstudy: test-study\n",
+        "publishedOn: 2026-05-01\nupdatedOn: 2026-06-02\ntype: article\ntopics: [career]\noriginalLanguage: pt-br\n",
       "texts/newest-text/pt-br.md":
         "---\ntitle: Texto mais novo\nsummary: Resumo de teste.\nslug: texto-mais-novo\n---\n\nCorpo de teste.\n",
       "texts/newest-text/en.md":
@@ -363,9 +340,6 @@ describe("the texts come from the content", { concurrency: true }, () => {
       topOf(page).captions,
       "test article May 1, 2026 test revised on Jun 2, 2026 test career",
     );
-    const study = element(page, "dl");
-    assert.equal(textOf(element(study, "dt")), "test source study");
-    assert.equal(textOf(element(study, "dd")), "Test study");
   });
 
   test("a translation made without AI carries the note without the notice", async () => {

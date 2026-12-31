@@ -13,7 +13,7 @@ common:
 
 home:
   name: Home
-  description: "The site of Shaihan Buenos, a software engineer focused on backend and AI: projects, writing, studies, research and experience."
+  description: "The site of Shaihan Buenos, a software engineer focused on backend and AI: projects, writing, research and experience."
   label: Software Engineer focused on backend and AI
   intro: I build backend services and systems that use LLMs.
   # The blocks of the floor plan: the title of each one and, where the caption
@@ -33,7 +33,6 @@ home:
     research: About the research
     projects: All projects
     writing: All texts
-    studies: All studies
     about: More about me
 
 projects:
@@ -67,8 +66,6 @@ writing:
   all: All texts
   # Comes before the date of the content revision of a text.
   updatedOn: updated on
-  # Comes before the study a text came from.
-  study: source study
   # The translation note. A translation shown in English was written in
   # Portuguese: `from` names the original language, `original` is the link to
   # the original and `withAI` is the notice of a translation made with AI.
@@ -76,29 +73,6 @@ writing:
     from: Translated from Portuguese.
     original: Read the original
     withAI: This translation was made with AI.
-
-studies:
-  name: Studies
-  description: "The studies in progress and the ones I have completed, with the status of each one and the texts and projects linked to it."
-  # Comes before the month of the last check of the study list.
-  checkedOn: checked in
-  # The title of the group of the studies in progress.
-  inProgress: In progress
-  # Comes before the year in the title of a group of completed studies.
-  completedIn: Completed in
-  # The name of each study status.
-  statuses:
-    in-progress: in progress
-    completed: completed
-  # Comes before the start month of a study in progress.
-  since: since
-  # What comes before each kind of link of a study.
-  links:
-    texts: Texts
-    project: Project
-    certificate: Certificate
-    education: Education
-    research: Research
 
 research:
   name: Research
@@ -124,6 +98,8 @@ about:
   avatarAlt: Pixel art avatar of Shaihan Buenos
   # The end of a period while the role is the current one.
   present: Present
+  # The title of the section of the education, and the education in one line.
+  educationTitle: Education
   education: Bachelor's degree in Information Systems, UNISINOS, completed in 2025
   # The title of the section of the contact.
   contact: Contact

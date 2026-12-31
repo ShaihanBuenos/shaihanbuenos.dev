@@ -19,7 +19,7 @@ Decidida em [Stack, hospedagem, domínio e quem constrói](https://github.com/Sh
 ## Users
 
 - **Principal: quem avalia Shaihan profissionalmente.** Recrutadores, gestores e colegas que chegam para decidir se querem conversar com ele. Leem rápido, muitas vezes sem conta no GitHub, e querem ver o que ele faz, onde trabalhou e a prova do que o rótulo afirma.
-- **Segundo: quem lê o que ele escreve e estuda.** Outros engenheiros que chegam por um texto ou por um estudo.
+- **Segundo: quem lê o que ele escreve e estuda.** Outros engenheiros que chegam por um texto.
 
 Quando os dois entram em conflito, manda quem avalia (confirmado por Shaihan em 2026-11-15).
 
@@ -49,12 +49,12 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 
 **Páginas** (decididas em [Estrutura do site: páginas, seções e navegação](https://github.com/ShaihanBuenos/ShaihanBuenos/issues/10)):
 
-- Início, Projetos, Textos, Estudos, Pesquisa e Sobre, mais uma página por projeto e uma por texto.
-- A página inicial é um resumo: abertura, chamada do paper, projetos, textos recentes, estudos em andamento e bio.
+- Início, Projetos, Textos, Pesquisa e Sobre, mais uma página por projeto e uma por texto.
+- A página inicial é um resumo: abertura, chamada do paper, projetos, textos recentes e bio.
 - Sobre reúne a bio, a experiência, a formação e o contato.
-- Menu: Projetos · Textos · Estudos · Pesquisa · Sobre, mais o botão de idioma ("EN" e "PT"), no canto superior direito.
+- Menu: Projetos · Textos · Pesquisa · Sobre, mais o botão de idioma ("EN" e "PT"), no canto superior direito.
 
-**Regra de edição:** editar o site tem de ser fácil. Trocar um texto, um estado, uma conquista ou um status é mudar um arquivo de conteúdo, não código de página. A ordem de qualquer lista é conteúdo. Acrescentar ou tirar um projeto, um texto ou um estudo é criar ou apagar um arquivo.
+**Regra de edição:** editar o site tem de ser fácil. Trocar um texto, um estado ou uma conquista é mudar um arquivo de conteúdo, não código de página. A ordem de qualquer lista é conteúdo. Acrescentar ou tirar um projeto ou um texto é criar ou apagar um arquivo.
 
 **O que o site não tem:** comentários, busca no lançamento, currículo em PDF, tabela de skills, página "agora", seção pessoal no lançamento, link para código ou demo no ar de qualquer projeto, PDF do paper ou do TCC.
 
@@ -92,7 +92,6 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 **O que não existe e não pode ser inventado:**
 
 - Nenhum texto publicado ainda; o lançamento pede pelo menos um artigo e uma nota de estudo.
-- A lista de estudos ainda não foi escrita.
 - Nenhuma captura de tela dos projetos; só o Out of the Rabbit Hole terá, de uma demonstração com dados fictícios.
 - Nenhuma foto de Shaihan foi fornecida.
 - Sem depoimentos, sem números de uso, sem logotipos de empresas.

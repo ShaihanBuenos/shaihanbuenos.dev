@@ -1,7 +1,7 @@
 import { type Language, LANGUAGES, homeOf, otherLanguage } from "./languages.ts";
 
 // The pages of the menu, in the order they appear (section 4 of the spec).
-export const MENU_PAGES = ["projects", "writing", "studies", "research", "about"] as const;
+export const MENU_PAGES = ["projects", "writing", "research", "about"] as const;
 
 export const FIXED_PAGES = ["home", ...MENU_PAGES] as const;
 
@@ -12,7 +12,6 @@ const PATHS: Record<FixedPage, Record<Language, string>> = {
   home: { en: homeOf("en"), "pt-br": homeOf("pt-br") },
   projects: { en: "/projects", "pt-br": "/pt-br/projetos" },
   writing: { en: "/writing", "pt-br": "/pt-br/textos" },
-  studies: { en: "/studies", "pt-br": "/pt-br/estudos" },
   research: { en: "/research", "pt-br": "/pt-br/pesquisa" },
   about: { en: "/about", "pt-br": "/pt-br/sobre" },
 };
@@ -45,12 +44,6 @@ export function pageChangeNameOf(id: string): string {
 // The path of one version of a text, under the prefix of its own language.
 export function textPathOf(slug: string, language: Language): string {
   return `${pathOf("writing", language)}/${slug}`;
-}
-
-// The path of a study: it has no page of its own, so the path leads to the
-// study on the study list, which carries the name of the study's file as id.
-export function studyPathOf(id: string, language: Language): string {
-  return `${pathOf("studies", language)}#${id}`;
 }
 
 // The path of a research item: it has no page of its own, so the path leads

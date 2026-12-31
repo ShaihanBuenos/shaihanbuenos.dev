@@ -38,7 +38,6 @@ const PAGES = [
   { page: "Home", en: "/", pt: "/pt-br" },
   { page: "Projects", en: "/projects", pt: "/pt-br/projetos" },
   { page: "Writing", en: "/writing", pt: "/pt-br/textos" },
-  { page: "Studies", en: "/studies", pt: "/pt-br/estudos" },
   { page: "Research", en: "/research", pt: "/pt-br/pesquisa" },
   { page: "About", en: "/about", pt: "/pt-br/sobre" },
 ];
@@ -111,14 +110,12 @@ const MENU = {
   en: [
     { href: "/projects", text: "Projects" },
     { href: "/writing", text: "Writing" },
-    { href: "/studies", text: "Studies" },
     { href: "/research", text: "Research" },
     { href: "/about", text: "About" },
   ],
   pt: [
     { href: "/pt-br/projetos", text: "Projetos" },
     { href: "/pt-br/textos", text: "Textos" },
-    { href: "/pt-br/estudos", text: "Estudos" },
     { href: "/pt-br/pesquisa", text: "Pesquisa" },
     { href: "/pt-br/sobre", text: "Sobre" },
   ],
@@ -160,7 +157,9 @@ for (const { name, path, language } of ALL_PAGES) {
     const menu = linksOf(element(await (await request(path)).text(), "nav"));
     assert.equal(menu[0]?.attributes.href, HOME[language]);
     assert.deepEqual(
-      menu.slice(1, 6).map(({ attributes, text }) => ({ href: attributes.href, text })),
+      menu
+        .slice(1, 1 + MENU[language].length)
+        .map(({ attributes, text }) => ({ href: attributes.href, text })),
       MENU[language],
     );
   });

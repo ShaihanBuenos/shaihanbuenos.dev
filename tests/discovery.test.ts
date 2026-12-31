@@ -378,10 +378,6 @@ const FIXED_PAGES = [
     pt: { file: "pt-br/textos.html", title: "Textos · Shaihan Buenos" },
   },
   {
-    en: { file: "studies.html", title: "Studies · Shaihan Buenos" },
-    pt: { file: "pt-br/estudos.html", title: "Estudos · Shaihan Buenos" },
-  },
-  {
     en: { file: "research.html", title: "Research · Shaihan Buenos" },
     pt: { file: "pt-br/pesquisa.html", title: "Pesquisa · Shaihan Buenos" },
   },
@@ -564,7 +560,7 @@ test("each page announces the feed of its language, and only that one", async ()
 test("a page with an equivalent names both languages, and x-default is the English one", async () => {
   for (const [en, pt] of [
     ["index.html", "pt-br.html"],
-    ["studies.html", "pt-br/estudos.html"],
+    ["research.html", "pt-br/pesquisa.html"],
     ["projects/ensaio.html", "pt-br/projetos/ensaio.html"],
     [
       "writing/example-article-with-translation.html",
@@ -603,8 +599,8 @@ test("hreflang is reciprocal: if a page points to another, the other points back
       pairs += 1;
     }
   }
-  // The six fixed pages, the three project stories and the translated article, both ways.
-  assert.equal(pairs, 20);
+  // The five fixed pages, the three project stories and the translated article, both ways.
+  assert.equal(pairs, 18);
 });
 
 test("a text without a translation has no hreflang", async () => {

@@ -245,7 +245,7 @@ test("Research has no link to a PDF, no image from outside the site, and only th
   }
 });
 
-// Each item carries the name of its file as id, so the study list and the
+// Each item carries the name of its file as id, so the
 // Home page can lead to it.
 test("each research item can be reached by the name of its file", async () => {
   for (const language of ["en", "pt"] as const) {
@@ -390,11 +390,8 @@ describe("the research items come from the content", { concurrency: true }, () =
     assert.equal(textOf(element(await changedPage("en"), "h1")), "Research");
   });
 
-  // A copy without the thesis. No study of the repo links to it.
-  // The study that leads to the thesis goes with it.
-  const withoutThesis = build({
-    remove: [`research/${THESIS_ID}.yaml`, "studies/llms-in-hypertension-care.yaml"],
-  });
+  // A copy without the thesis.
+  const withoutThesis = build({ remove: [`research/${THESIS_ID}.yaml`] });
 
   test("deleting the thesis file takes its item away, and the page stands with the paper alone", async () => {
     const built = await withoutThesis;

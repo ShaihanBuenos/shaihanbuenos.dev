@@ -1,7 +1,7 @@
 // The content of the site, read from the files in src/content and already
 // checked. Pages read the content through here, not straight from the
 // collections: this is where the versions of each language are joined, the
-// links are checked, the lists are ordered and the drafts leave the build.
+// lists are ordered and the drafts leave the build.
 import { type CollectionEntry, getCollection } from "astro:content";
 import { type Language, LANGUAGES } from "./languages.ts";
 import type { Phrases } from "./schemas.ts";
@@ -50,9 +50,6 @@ export type Project = CollectionEntry<"projects">["data"] & {
   stories: Record<Language, ProjectStory>;
 };
 
-// `links.texts` holds the texts that came from the study and the ones the
-// study's file links, from the most recent to the oldest.
-export type Study = CollectionEntry<"studies">["data"] & { id: string };
 export type Role = CollectionEntry<"roles">["data"] & { id: string };
 export type ResearchItem = CollectionEntry<"research">["data"] & { id: string };
 
@@ -64,9 +61,6 @@ export interface Content {
   texts: Text[];
   // The projects, in the order of the `order` field.
   projects: Project[];
-  // The studies, from the most recent start to the oldest.
-  studies: Study[];
-  studyList: CollectionEntry<"lists">["data"];
   // The roles, from the most recent start to the oldest.
   roles: Role[];
   // The research items, in the order of the `order` field.
@@ -182,40 +176,13 @@ async function load(): Promise<Content> {
     errors.push(`projects/${folder}: project.yaml is missing`);
   }
 
-  const studies = (await getCollection("studies")).map(withId);
   const research = (await getCollection("research")).map(withId);
-  const studyList = (await getCollection("lists")).at(0)?.data;
-  if (!studyList) errors.push("lists/studies.yaml: the file is missing");
 
-  // The links: each one points to a file that has to exist.
-  const studyIds = new Set(studies.map(({ id }) => id));
-  const researchIds = new Set(research.map(({ id }) => id));
-  for (const { id, study } of texts) {
-    if (study !== undefined && !studyIds.has(study)) {
-      errors.push(`texts/${id}/text.yaml: the study "${study}" does not exist`);
-    }
-  }
-  for (const { id, links } of studies) {
-    const file = `studies/${id}.yaml`;
-    for (const text of links.texts) {
-      if (!textIds.includes(text)) errors.push(`${file}: the text "${text}" does not exist`);
-    }
-    if (links.project !== undefined && !projectIds.includes(links.project)) {
-      errors.push(`${file}: the project "${links.project}" does not exist`);
-    }
-    for (const item of links.research) {
-      if (!researchIds.has(item)) {
-        errors.push(`${file}: the research item "${item}" does not exist`);
-      }
-    }
-  }
-
-  if (errors.length > 0 || !studyList) {
+  if (errors.length > 0) {
     throw new Error(`The content has errors:\n${errors.map((error) => `- ${error}`).join("\n")}`);
   }
 
-  // A draft is shown only in the dev server, and the links that point to it
-  // go away with it.
+  // A draft is shown only in the dev server.
   const publishedTexts = texts
     .filter(({ draft }) => !draft || import.meta.env.SHOW_DRAFTS)
     .sort((a, b) => b.publishedOn.getTime() - a.publishedOn.getTime());
@@ -226,18 +193,6 @@ async function load(): Promise<Content> {
     ) as Content["pages"],
     texts: publishedTexts,
     projects: projects.sort((a, b) => a.order - b.order),
-    studies: studies
-      .map((study) => ({
-        ...study,
-        links: {
-          ...study.links,
-          texts: publishedTexts
-            .filter((text) => text.study === study.id || study.links.texts.includes(text.id))
-            .map(({ id }) => id),
-        },
-      }))
-      .sort((a, b) => b.start.localeCompare(a.start)),
-    studyList,
     roles: (await getCollection("roles"))
       .map(withId)
       .sort((a, b) => b.start.localeCompare(a.start)),

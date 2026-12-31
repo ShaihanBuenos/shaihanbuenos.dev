@@ -366,8 +366,7 @@ describe("the projects come from the content", { concurrency: true }, () => {
   // repo deleted, and test phrases in English.
   const changed = build({
     write: { "pages/en.yaml": PAGES, ...projectFolder("new-project", "New Project") },
-    // The study that leads to the project goes with it.
-    remove: ["projects/ensaio", "studies/ensaio.yaml"],
+    remove: ["projects/ensaio"],
   });
 
   async function changedPage(file: string): Promise<string> {

@@ -486,7 +486,7 @@ describe("the experience comes from the content", { concurrency: true }, () => {
     assert.deepEqual(partsOf(page), {
       title: "About",
       bio: ["Test bio."],
-      sections: ["Test experience caption", "Test education link", "Test contact"],
+      sections: ["Test experience caption", "Test education title", "Test contact"],
     });
     assert.equal(avatarOf(page).alt, "Test avatar");
     assert.deepEqual(

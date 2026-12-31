@@ -26,16 +26,6 @@ state: in-development
 updatedOn: 2026-05-20
 `;
 
-const STUDY = `name:
-  en: A test study
-  pt-br: Um estudo de teste
-goal:
-  en: A test goal.
-  pt-br: Um objetivo de teste.
-status: in-progress
-start: 2026-02
-`;
-
 describe("content in files", { concurrency: true }, () => {
   // The site as it is in the repo, with the example content, built once.
   const example = build();
@@ -98,12 +88,6 @@ describe("content in files", { concurrency: true }, () => {
       texts.filter(({ draft }) => draft),
       [],
     );
-  });
-
-  test("a study shows the texts that came from it, without repeating the link", async () => {
-    const { studies } = await contentOf(await example);
-    const study = studies.find(({ id }) => id === "out-of-the-rabbit-hole");
-    assert.deepEqual(study?.links.texts, ["example-study-note"]);
   });
 
   test("a draft is left out of the published build", async () => {
@@ -198,13 +182,10 @@ describe("content in files", { concurrency: true }, () => {
   });
 
   test("every collection has example content", async () => {
-    const { projects, studies, roles, research, studyList } = await contentOf(await example);
+    const { projects, roles, research } = await contentOf(await example);
     assert.ok(projects.length >= 2);
-    assert.ok(studies.some(({ status }) => status === "in-progress"));
-    assert.ok(studies.some(({ status }) => status === "completed"));
     assert.equal(roles.length, 3);
     assert.deepEqual(research.map(({ type }) => type).sort(), ["paper", "thesis"]);
-    assert.match(studyList.checkedOn, /^\d{4}-\d{2}$/);
   });
 
   test("a project has its story in both languages, and what is not a phrase holds for both", async () => {
@@ -258,15 +239,6 @@ describe("content in files", { concurrency: true }, () => {
     assertStopped(built, /projects\/out-of-the-rabbit-hole/, /mark\.svg/);
   });
 
-  test("a completed study without the end month stops the build", async () => {
-    const built = await build({
-      write: {
-        "studies/out-of-the-rabbit-hole.yaml": STUDY.replace("in-progress", "completed"),
-      },
-    });
-    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /end/);
-  });
-
   test("a role without achievements stops the build", async () => {
     const built = await build({
       write: {
@@ -287,46 +259,8 @@ describe("content in files", { concurrency: true }, () => {
     assertStopped(built, /research\/unisinos-thesis\.yaml/, /result/);
   });
 
-  // Validation: a link to a study, text or project that does not exist.
-  test("a text linked to a study that does not exist stops the build", async () => {
-    const built = await build({
-      write: {
-        "texts/example-study-note/text.yaml":
-          "publishedOn: 2026-03-10\ntype: study-note\ntopics: [ai]\noriginalLanguage: en\nstudy: no-such-study\n",
-      },
-    });
-    assertStopped(built, /texts\/example-study-note\/text\.yaml/, /no-such-study/);
-  });
-
-  test("a study linked to a text that does not exist stops the build", async () => {
-    const built = await build({
-      write: {
-        "studies/out-of-the-rabbit-hole.yaml": `${STUDY}links:\n  texts: [no-such-text]\n`,
-      },
-    });
-    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /no-such-text/);
-  });
-
-  test("a study linked to a project that does not exist stops the build", async () => {
-    const built = await build({
-      write: {
-        "studies/out-of-the-rabbit-hole.yaml": `${STUDY}links:\n  project: no-such-project\n`,
-      },
-    });
-    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /no-such-project/);
-  });
-
-  test("a study linked to a research item that does not exist stops the build", async () => {
-    const built = await build({
-      write: {
-        "studies/out-of-the-rabbit-hole.yaml": `${STUDY}links:\n  research: [no-such-item]\n`,
-      },
-    });
-    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /no-such-item/);
-  });
-
-  // Validation: a project or a study that exists in one language and is
-  // missing in the other.
+  // Validation: a project that exists in one language and is missing in the
+  // other.
   test("a project missing in one language stops the build", async () => {
     const built = await build({ remove: ["projects/out-of-the-rabbit-hole/en.md"] });
     assertStopped(built, /projects\/out-of-the-rabbit-hole/, /en\.md/);
@@ -335,26 +269,6 @@ describe("content in files", { concurrency: true }, () => {
   test("a project story in a folder without project.yaml stops the build", async () => {
     const built = await build({ remove: ["projects/out-of-the-rabbit-hole/project.yaml"] });
     assertStopped(built, /projects\/out-of-the-rabbit-hole/, /project\.yaml/);
-  });
-
-  test("a study missing in one language stops the build", async () => {
-    const built = await build({
-      write: {
-        "studies/out-of-the-rabbit-hole.yaml": STUDY.replace("  en: A test goal.\n", ""),
-      },
-    });
-    assertStopped(built, /studies\/out-of-the-rabbit-hole\.yaml/, /goal/, /en/);
-  });
-
-  test("the link of a study to a draft is left out of the published build", async () => {
-    const built = await build({
-      write: {
-        "studies/out-of-the-rabbit-hole.yaml": `${STUDY}links:\n  texts: [example-draft, example-study-note]\n`,
-      },
-    });
-    const { studies } = await contentOf(built);
-    const study = studies.find(({ id }) => id === "out-of-the-rabbit-hole");
-    assert.deepEqual(study?.links.texts, ["example-study-note"]);
   });
 });
 

@@ -8,7 +8,7 @@ import ProjectRows from "../components/ProjectRows.astro";
 import StructuredData from "../components/StructuredData.astro";
 import Base from "../layouts/Base.astro";
 import { content, versionIn } from "../lib/content.ts";
-import { dayIn, isoDayOf, monthIn } from "../lib/dates.ts";
+import { dayIn, isoDayOf } from "../lib/dates.ts";
 import { periodOf } from "../lib/experience.ts";
 import { DEFAULT_LANGUAGE, foreignLangOf, homeOf, languageOf } from "../lib/languages.ts";
 import { NAME } from "../lib/site.ts";
@@ -23,7 +23,7 @@ import {
 } from "../lib/pages.ts";
 
 const language = languageOf(Astro.currentLocale);
-const { pages, research, projects, roles, texts, studies } = await content();
+const { pages, research, projects, roles, texts } = await content();
 const phrases = pages[language];
 
 const paper = research.find((item) => item.type === "paper");
@@ -32,8 +32,6 @@ const paper = research.find((item) => item.type === "paper");
 const recentTexts = texts
   .slice(0, 3)
   .map((text) => ({ ...text, shown: versionIn(text, language) }));
-
-const studiesInProgress = studies.filter(({ status }) => status === "in-progress");
 
 // The experience goes from the year of the first role to the year the last
 // one ended, or to "today" while there is a current role.
@@ -110,9 +108,6 @@ const lastYear = experience?.end?.slice(0, 4);
     <a class="block exit writing" href={pathOf("writing", language)}>
       <strong>{phrases.writing.name}</strong>
     </a>
-    <a class="block exit studies" href={pathOf("studies", language)}>
-      <strong>{phrases.studies.name}</strong>
-    </a>
     <span class="plan-end" aria-hidden="true"></span>
   </div>
 
@@ -166,25 +161,6 @@ const lastYear = experience?.end?.slice(0, 4);
       </ul>
       <p class="more">
         <a href={pathOf("writing", language)}>{phrases.home.more.writing}</a>
-      </p>
-    </div>
-  </section>
-
-  <section class="section" id="studies">
-    <h2>{phrases.studies.name}</h2>
-    <div class="body">
-      <ul class="list">
-        {studiesInProgress.map(({ name, start }) => (
-          <li>
-            <strong>{name[language]}</strong>
-            <span class="caption">
-              {phrases.studies.since} <time datetime={start}>{monthIn(start, language)}</time>
-            </span>
-          </li>
-        ))}
-      </ul>
-      <p class="more">
-        <a href={pathOf("studies", language)}>{phrases.home.more.studies}</a>
       </p>
     </div>
   </section>

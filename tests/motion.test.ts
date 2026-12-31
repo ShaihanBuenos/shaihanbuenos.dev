@@ -28,13 +28,11 @@ const PROJECTS = ["out-of-the-rabbit-hole", "beto", "ensaio"];
 const READING_PAGES = [
   "writing.html",
   "writing/example-article-with-translation.html",
-  "studies.html",
   "research.html",
   "about.html",
   "404.html",
   "pt-br/textos.html",
   "pt-br/textos/exemplo-de-artigo-com-traducao.html",
-  "pt-br/estudos.html",
   "pt-br/pesquisa.html",
   "pt-br/sobre.html",
   "pt-br/404.html",

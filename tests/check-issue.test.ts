@@ -119,12 +119,10 @@ test("with no check issue open, the script opens one, assigned to Shaihan, with 
   // Each item of the check list of section 10 is a box to tick, in order.
   const boxes = issue.body.split("\n").filter((line) => line.startsWith("- [ ] "));
   const expected = [
-    /^- \[ \] \*\*Status dos estudos:\*\*.*O estudo que parou sai da lista/,
     /^- \[ \] \*\*Cargo atual:\*\*/,
     /^- \[ \] \*\*Estado dos projetos:\*\*/,
     /^- \[ \] \*\*Bio:\*\*/,
     /^- \[ \] \*\*Páginas fixas:\*\*.*as duas versões.*dizem a mesma coisa/,
-    /^- \[ \] Mudar a data "conferida em": `checkedOn`, em `src\/content\/lists\/studies\.yaml`/,
     /^- \[ \] Fechar esta issue/,
   ];
   assert.equal(boxes.length, expected.length);
