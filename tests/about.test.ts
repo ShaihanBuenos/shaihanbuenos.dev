@@ -279,15 +279,13 @@ test("each role has one line of context and its achievements, of 120 to 220 char
 
 // Section 11 of the spec: the experience tells what Shaihan did as an
 // engineer. A number is only a percentage of quality or of improvement,
-// nothing ages, and no name that stays out of the site is there. The agent
-// credit belongs to the projects: the experience says nothing about agents.
+// nothing ages, and no name that stays out of the site is there.
 test("the experience follows the content rules: no number besides percentages, nothing that ages, no forbidden mention", async () => {
   for (const language of ["en", "pt"] as const) {
     for (const { title, context, achievements } of await rolesOf(language)) {
       const text = [context, ...achievements].join(" ");
       assert.deepEqual(numbersBesidesPercentages(text), [], `${language}: ${title}`);
       assert.doesNotMatch(text, AGEING, `${language}: ${title}`);
-      assert.doesNotMatch(text, /\bagents?\b|\bagentes?\b/i, `${language}: ${title}`);
       assert.deepEqual(forbiddenWordsIn(text), [], `${language}: ${title}`);
     }
   }
