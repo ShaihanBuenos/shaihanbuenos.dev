@@ -120,7 +120,7 @@ research:
 about:
   name: About
   description: "Who Shaihan Buenos is: the bio, the experience as a software engineer, the education and the contact."
-  bio: "I'm a software engineer at ADP Labs, in Porto Alegre, where I work on backend services. My AI side comes from outside my job: I'm the first author of a paper published by IEEE on using LLMs in hypertension care, and I build my own projects with AI agents guided by specs. Right now I'm studying React and TypeScript, along with this way of writing code with agents, and I write here about what I learn."
+  bio: "I'm a software engineer at ADP Labs, in Porto Alegre, where I work on backend services. I'm the first author of a paper published by IEEE on using LLMs in hypertension care, and I build my own projects. I use AI guided by specs: I write the specs, plan and review. Right now I'm studying React and TypeScript, along with spec-driven development with AI agents, and I write here about what I learn."
   # The alternative text of the avatar.
   avatarAlt: Pixel art avatar of Shaihan Buenos
   # The end of a period while the role is the current one.
