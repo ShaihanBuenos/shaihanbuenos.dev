@@ -2,11 +2,8 @@
 .claude/
 # local notes, dossiers and prototypes: they never enter git
 .scratch/
-# drafts and screenshots of the design process
-.impeccable/review/
-.impeccable/mocks/
-.impeccable/questions/
-.impeccable/hook.cache.json
+# local files of the design tool
+.impeccable/
 # dependencies and outputs of the Astro project
 node_modules/
 dist/
