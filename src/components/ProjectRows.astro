@@ -22,7 +22,7 @@ const Name = `h${level}` as const;
         <span class="mark" aria-hidden="true" set:html={project.mark} />
         <Name>{project.name}</Name>
         <p>{project.stories[language].whatItIs}</p>
-        <span class="caption">{phrases.projects.states[project.state]}</span>
+        {project.state && <span class="caption">{phrases.projects.states[project.state]}</span>}
       </a>
     </li>
   ))}

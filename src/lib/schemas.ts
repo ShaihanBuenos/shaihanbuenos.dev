@@ -7,7 +7,7 @@ const phrase = z.string().trim().min(1);
 
 export const TEXT_TYPES = ["article", "study-note"] as const;
 
-export const PROJECT_STATES = ["works-locally", "in-development", "in-planning"] as const;
+export const PROJECT_STATES = ["in-development", "in-planning"] as const;
 
 export const STUDY_STATUSES = ["in-progress", "completed"] as const;
 
@@ -176,7 +176,8 @@ export const projectSchema = z.strictObject({
   name: phrase,
   // The position on the list of projects: the lowest number comes first.
   order: z.number(),
-  state: z.enum(PROJECT_STATES),
+  // Only when there is something to say about it.
+  state: z.enum(PROJECT_STATES).optional(),
   updatedOn: day,
 });
 

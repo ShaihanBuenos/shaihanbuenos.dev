@@ -102,7 +102,7 @@ const lastYear = experience?.end?.slice(0, 4);
           href={projectPathOf(project.id, language)}
           style={{ viewTransitionName: pageChangeNameOf(project.id) }}
         >
-          <span class="caption">{phrases.projects.states[project.state]}</span>
+          {project.state && <span class="caption">{phrases.projects.states[project.state]}</span>}
           <strong>{project.name}</strong>
         </a>
       ))}

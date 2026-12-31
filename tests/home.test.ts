@@ -91,7 +91,7 @@ describe("the content of Home", { concurrency: true }, () => {
       "pages/en.yaml": PAGES,
       "research/haxd-paper.yaml": PAPER,
       "projects/out-of-the-rabbit-hole/project.yaml":
-        "name: Out of the Rabbit Hole\norder: 4\nstate: works-locally\nupdatedOn: 2026-05-20\n",
+        "name: Out of the Rabbit Hole\norder: 4\nupdatedOn: 2026-05-20\n",
       "texts/newest-text/text.yaml":
         "publishedOn: 2026-05-01\ntype: article\ntopics: [backend]\noriginalLanguage: pt-br\n",
       "texts/newest-text/pt-br.md":
@@ -164,12 +164,16 @@ describe("the content of Home", { concurrency: true }, () => {
   });
 
   // What the card says the project is, is what the Projects page says.
-  test("a project card shows the state, what the project is and leads to its story", async () => {
-    const [card] = elements(element(await exampleHome("pt"), "section", "projects"), "li");
+  test("a project card shows what the project is, its state when it has one, and leads to its story", async () => {
+    const [card, next = ""] = elements(
+      element(await exampleHome("pt"), "section", "projects"),
+      "li",
+    );
     assert.ok(card, "the section has no project card");
     assert.deepEqual(hrefsOf(card), ["/pt-br/projetos/out-of-the-rabbit-hole"]);
     assert.match(card, /<svg\b/);
-    assert.match(textOf(card), /funciona localmente/);
+    assert.doesNotMatch(card, /class="caption"/);
+    assert.match(textOf(next), /em desenvolvimento/);
     const list = element(await readFile(`${root}dist/pt-br/projetos.html`, "utf8"), "main");
     const whatItIs = textOf(element(element(list, "li"), "p"));
     assert.ok(whatItIs.length > 0);

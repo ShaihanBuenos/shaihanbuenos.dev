@@ -100,9 +100,9 @@ _Evitar_: logo, ícone; "marca" sozinho (confunde com marca de idioma)
 _No código_: project mark (`mark.svg`)
 
 **Estado do projeto**:
-Em que pé um projeto está no dia: funciona localmente, em desenvolvimento ou em planejamento.
+Em que pé um projeto está no dia: em desenvolvimento ou WIP, quando ainda está em planejamento. Um projeto que já funciona não mostra estado.
 _Evitar_: status (é o do estudo), fase
-_No código_: project state (`state`): `works-locally`, `in-development`, `in-planning`
+_No código_: project state (`state`): `in-development`, `in-planning`
 
 **Decisão de engenharia**:
 Uma escolha técnica contada numa história do projeto, com o problema, a escolha e o que foi descartado.

@@ -22,7 +22,7 @@ function assertStopped({ failed, output }: Build, ...clues: RegExp[]): void {
 
 const PROJECT = `name: Test Project
 order: 1
-state: works-locally
+state: in-development
 updatedOn: 2026-05-20
 `;
 
@@ -209,8 +209,8 @@ describe("content in files", { concurrency: true }, () => {
 
   test("a project has its story in both languages, and what is not a phrase holds for both", async () => {
     const { projects } = await contentOf(await example);
-    const project = projects.find(({ id }) => id === "out-of-the-rabbit-hole");
-    assert.equal(project?.state, "works-locally");
+    const project = projects.find(({ id }) => id === "beto");
+    assert.equal(project?.state, "in-development");
     assert.match(project.mark, /^<svg\b/);
     assert.notEqual(project.stories.en.whatItIs, project.stories["pt-br"].whatItIs);
   });
@@ -239,13 +239,14 @@ describe("content in files", { concurrency: true }, () => {
     assert.deepEqual(starts, starts.toSorted().reverse());
   });
 
-  // Validation: a required field is missing, in the other collections.
-  test("a project without the project state stops the build", async () => {
+  // Validation: the project state is optional, but only the ones of the list
+  // are accepted.
+  test("a project with a state outside the list stops the build", async () => {
     const built = await build({
       write: {
         "projects/out-of-the-rabbit-hole/project.yaml": PROJECT.replace(
+          "state: in-development\n",
           "state: works-locally\n",
-          "",
         ),
       },
     });

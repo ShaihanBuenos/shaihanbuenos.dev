@@ -431,7 +431,7 @@ A página do texto mostra o título, o resumo de uma linha, o tipo de texto, a d
    ```yaml
    name: Nome do Projeto
    order: 3
-   state: in-development # o estado do projeto: works-locally, in-development ou in-planning
+   state: in-development # opcional: o estado do projeto, in-development ou in-planning (aparece como "WIP")
    updatedOn: 2026-05-20 # a data "atualizada em", sem aspas
    ```
 

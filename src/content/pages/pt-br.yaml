@@ -41,9 +41,8 @@ projects:
   description: "Os projetos que construo por conta própria, com agentes de IA guiados por especificação: o estado de cada um e as decisões de engenharia."
   # The name of each project state.
   states:
-    works-locally: funciona localmente
     in-development: em desenvolvimento
-    in-planning: em planejamento
+    in-planning: WIP
   # Comes before the "updated on" date of a project story.
   updatedOn: atualizada em
   # The title of the section of a project story that leads to the others.

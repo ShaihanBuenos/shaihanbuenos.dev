@@ -42,7 +42,7 @@ const otherProjects = projects.filter(({ id }) => id !== project.id);
     <div class="story-id">
       <h1>{project.name}</h1>
       <p class="caption story-state">
-        <span class="state">{phrases.projects.states[project.state]}</span>
+        {project.state && <span class="state">{phrases.projects.states[project.state]}</span>}
         <span>
           {phrases.projects.updatedOn}{" "}
           <time datetime={isoDayOf(project.updatedOn)}>{dayIn(project.updatedOn, language)}</time>
@@ -63,7 +63,7 @@ const otherProjects = projects.filter(({ id }) => id !== project.id);
             <li>
               <a class="row plain" href={projectPathOf(other.id, language)}>
                 <h3>{other.name}</h3>
-                <span class="caption">{phrases.projects.states[other.state]}</span>
+                {other.state && <span class="caption">{phrases.projects.states[other.state]}</span>}
               </a>
             </li>
           ))}

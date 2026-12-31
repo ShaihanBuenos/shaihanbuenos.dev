@@ -25,13 +25,13 @@ async function examplePage(file: string): Promise<string> {
 }
 
 // Section 7.2 of the spec: the projects, in the initial order, each with its
-// state. `words` names the list of words its story leaves out, `figures` is
+// state, when it says one. `words` names the list of words its story leaves out, `figures` is
 // how many images the story has, at least and at most, and `says` is what
 // the story has to say, by the content rules.
 interface Listed {
   id: string;
   name: string;
-  state: { en: string; pt: string };
+  state?: { en: string; pt: string };
   words: "rabbit-hole" | "beto" | "ensaio";
   figures: [number, number];
   says?: { en: RegExp; pt: RegExp };
@@ -41,7 +41,6 @@ const PROJECTS: Listed[] = [
   {
     id: "out-of-the-rabbit-hole",
     name: "Out of the Rabbit Hole",
-    state: { en: "works locally", pt: "funciona localmente" },
     words: "rabbit-hole",
     // From one to three captures of the demo, with made-up data.
     figures: [1, 3],
@@ -62,7 +61,7 @@ const PROJECTS: Listed[] = [
   {
     id: "ensaio",
     name: "Ensaio",
-    state: { en: "in planning", pt: "em planejamento" },
+    state: { en: "WIP", pt: "WIP" },
     words: "ensaio",
     // Nothing besides the project mark.
     figures: [0, 0],
@@ -81,7 +80,9 @@ function cardsOf(list: string) {
     href: hrefsOf(card).join(" "),
     name: textOf(element(card, "h2")),
     whatItIs: textOf(element(card, "p")),
-    state: textOf(elements(card, "span").at(-1) ?? ""),
+    state: elements(card, "span")
+      .filter((span) => span.includes('class="caption"'))
+      .map(textOf),
     hasMark: /<svg\b/.test(card),
   }));
 }
@@ -96,7 +97,7 @@ for (const language of ["en", "pt"] as const) {
       PROJECTS.map(({ id, name, state }) => ({
         href: STORY_PATH[language](id),
         name,
-        state: state[language],
+        state: state ? [state[language]] : [],
         hasMark: true,
       })),
     );
@@ -166,7 +167,7 @@ for (const { id, name, state } of PROJECTS) {
       const positions = positionsOf(read, {
         "project mark": "(mark)",
         name,
-        state: state[language],
+        ...(state && { state: state[language] }),
         "updated on": words.updatedOn,
         "what it is": card.whatItIs,
         "engineering decisions": words.decisions,
@@ -177,6 +178,7 @@ for (const { id, name, state } of PROJECTS) {
         positions,
         positions.toSorted((a, b) => a - b),
       );
+      assert.equal(top.includes('class="state"'), state !== undefined, "the state of the top");
       assert.equal(top.match(/<svg\b/g)?.length, 1, "the top has one project mark");
     });
   }
@@ -296,7 +298,7 @@ for (const { id, words, says } of PROJECTS) {
   });
 }
 
-test("a story leads to the other projects, each with its state", async () => {
+test("a story leads to the other projects, each with its state when it has one", async () => {
   const [first, ...rest] = PROJECTS;
   assert.ok(first);
   const story = await examplePage(STORY.pt(first.id));
@@ -309,7 +311,7 @@ test("a story leads to the other projects, each with its state", async () => {
   );
   assert.deepEqual(
     elements(others, "li").map(textOf),
-    rest.map(({ name, state }) => `${name} ${state.pt}`),
+    rest.map(({ name, state }) => (state ? `${name} ${state.pt}` : name)),
   );
 });
 
@@ -410,7 +412,7 @@ describe("the projects come from the content", { concurrency: true }, () => {
     assert.ok(others);
     assert.equal(textOf(element(others, "h2")), "Test other projects");
     assert.deepEqual(elements(others, "li").map(textOf), [
-      "Out of the Rabbit Hole test works locally",
+      "Out of the Rabbit Hole",
       "Betô test in development",
     ]);
   });

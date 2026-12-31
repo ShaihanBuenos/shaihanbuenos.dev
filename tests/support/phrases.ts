@@ -28,7 +28,6 @@ projects:
   name: Works
   description: Test description.
   states:
-    works-locally: test works locally
     in-development: test in development
     in-planning: test in planning
   updatedOn: test updated on

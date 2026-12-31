@@ -41,9 +41,8 @@ projects:
   description: "The projects I build on my own, with AI agents guided by specs: the state of each one and its engineering decisions."
   # The name of each project state.
   states:
-    works-locally: works locally
     in-development: in development
-    in-planning: in planning
+    in-planning: WIP
   # Comes before the "updated on" date of a project story.
   updatedOn: updated on
   # The title of the section of a project story that leads to the others.
