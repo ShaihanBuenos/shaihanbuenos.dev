@@ -29,7 +29,7 @@ description: "A história do Out of the Rabbit Hole: um app pessoal de finanças
 
 **O que foi descartado.** Deixar o modelo gravar direto o que leu.
 
-![[Exemplo] Aqui entra uma captura da demonstração, com dados fictícios: uma mudança proposta pela IA, à espera de ser aceita.](./image-to-come.svg "[Exemplo] Captura a fazer: uma mudança proposta pela IA, à espera de ser aceita. Dados fictícios.")
+![Uma conversa no app: eu digo que um jantar não foi delivery, e a IA propõe mudar a compra de categoria. Os valores de antes e de depois aparecem, com os botões Aplicar e Manter como está.](./proposal.png "Uma mudança proposta pela IA, à espera de ser aceita. Dados fictícios.")
 
 ## Como foi construído
 
@@ -39,4 +39,4 @@ O meu papel foi decidir o que construir, aprovar o documento de desenho, definir
 
 O app é escrito em TypeScript, com React, Express e Postgres, e usa o SDK da Anthropic para falar com o modelo. Os testes cobrem as rotas da API, as restrições do banco, as edições feitas por fora do app e cada tela, no computador e no celular. Uma demonstração roda com dados fictícios e sem chave de API.
 
-![[Exemplo] Aqui entra uma captura da demonstração, com dados fictícios: a tela que mostra para onde o dinheiro vai.](./image-to-come.svg "[Exemplo] Captura a fazer: a tela de gastos da demonstração. Dados fictícios.")
+![O gasto de outubro por categoria: mercado, delivery, compras online e eletrônicos, cada uma com uma barra e a comparação com a média dos três meses anteriores.](./spending.png "Para onde o dinheiro vai, por categoria. Dados fictícios.")

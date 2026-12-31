@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 736" width="400" height="736" role="img" fill="#14161b" style="font-family: var(--text)">
+  <title>A arquitetura do paper</title>
+  <desc>A leitura de pressão de um paciente simulado chega por webhook. O n8n orquestra três passos: busca os dados do paciente simulado na API em FastAPI, consulta a diretriz do fenótipo no serviço em Flask, que decide por regras, e monta o prompt. O LLM responde na conversa daquele paciente simulado. Uma guarda confere o JSON e tenta de novo quando ele é inválido. A resposta traz a classificação, o fenótipo, os medicamentos e o alerta crítico.</desc>
+  <rect width="400" height="736" fill="#fbfaf8" />
+  <rect x="24" y="24" width="352" height="80" fill="#e6e5e3" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="48" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">WEBHOOK</text>
+  <text x="40" y="71" font-size="15" font-weight="600">Leitura de pressão</text>
+  <text x="40" y="91" font-size="13.5">de um paciente simulado</text>
+  <path d="M200 104V139M195 132L200 139L205 132" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <rect x="24" y="140" width="352" height="236" fill="#f4dccf" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="164" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">N8N · ORQUESTRA</text>
+  <rect x="40" y="178" width="320" height="56" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
+  <text x="56" y="212" font-size="13" style="font-family: var(--mono); letter-spacing: 0.02em">1</text>
+  <text x="80" y="203" font-size="14.5" font-weight="600">Dados do paciente simulado</text>
+  <text x="80" y="221" font-size="13">API em FastAPI</text>
+  <rect x="40" y="242" width="320" height="56" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
+  <text x="56" y="276" font-size="13" style="font-family: var(--mono); letter-spacing: 0.02em">2</text>
+  <text x="80" y="267" font-size="14.5" font-weight="600">Diretriz do fenótipo</text>
+  <text x="80" y="285" font-size="13">serviço em Flask, por regras</text>
+  <rect x="40" y="306" width="320" height="56" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
+  <text x="56" y="340" font-size="13" style="font-family: var(--mono); letter-spacing: 0.02em">3</text>
+  <text x="80" y="331" font-size="14.5" font-weight="600">Prompt</text>
+  <text x="80" y="349" font-size="13">dados, diretriz e leitura</text>
+  <path d="M200 376V411M195 404L200 411L205 404" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <rect x="24" y="412" width="264" height="80" fill="#c3cbec" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="436" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">LLM · ASSISTANTS API</text>
+  <text x="40" y="459" font-size="15" font-weight="600">Uma conversa</text>
+  <text x="40" y="479" font-size="13.5">por paciente simulado</text>
+  <path d="M156 492V527M151 520L156 527L161 520" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <rect x="24" y="528" width="264" height="60" fill="#e6e5e3" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="551" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">GUARDA</text>
+  <text x="40" y="574" font-size="15" font-weight="600">Confere o JSON</text>
+  <path d="M288 558H312V452H289M296 447L289 452L296 457" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <text x="322" y="490" font-size="13">inválido:</text>
+  <text x="322" y="507" font-size="13">tenta</text>
+  <text x="322" y="524" font-size="13">de novo</text>
+  <path d="M156 588V623M151 616L156 623L161 616" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <rect x="24" y="624" width="352" height="88" fill="#efc8b6" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="648" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">RESPOSTA EM JSON</text>
+  <text x="40" y="671" font-size="15" font-weight="600">classificação · fenótipo</text>
+  <text x="40" y="693" font-size="15" font-weight="600">medicamentos · alerta crítico</text>
+</svg>

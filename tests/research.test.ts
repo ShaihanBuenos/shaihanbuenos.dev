@@ -211,22 +211,26 @@ test("the research items follow the rule of health, in both languages", async ()
   }
 });
 
-// Section 7.5 of the spec: the paper has a diagram and the thesis has no
-// image. The diagram itself belongs to issue #15: the page holds its place,
-// with a caption.
-test("the paper has the place of its diagram, with a caption, and the thesis has no image", async () => {
-  const captions = {
-    en: "[Example] The architecture diagram, redrawn in the style of the site, goes here.",
-    pt: "[Exemplo] O diagrama da arquitetura, redesenhado no estilo do site, entra aqui.",
-  };
+// Section 7.5 of the spec: the paper has a diagram, drawn for the site in
+// each language, and the thesis has no image. Whoever does not see the
+// diagram reads what it shows.
+test("the paper has its diagram, in the language of the page, with a title, a description and a caption, and the thesis has no image", async () => {
+  const titles = [];
   for (const language of ["en", "pt"] as const) {
     const [paper = "", thesis = ""] = itemsOf(await examplePage(language));
-    assert.deepEqual(
-      elements(paper, "figure").map((figure) => textOf(element(figure, "figcaption"))),
-      [captions[language]],
-    );
+    const [figure = "", ...others] = elements(paper, "figure");
+    assert.equal(others.length, 0, language);
+    const diagram = element(figure, "svg");
+    assert.match(diagram, /^<svg\b[^>]*\brole="img"/, language);
+    assert.ok(textOf(element(figure, "figcaption")).length > 0, language);
+    const described = `${textOf(element(diagram, "title"))} ${textOf(element(diagram, "desc"))}`;
+    assert.deepEqual(patientsNotSimulated(described), [], language);
+    assert.doesNotMatch(textOf(figure), CLINICAL_CLAIM, language);
+    assert.doesNotMatch(figure, PLACEHOLDER, language);
+    titles.push(textOf(element(diagram, "title")));
     assert.doesNotMatch(thesis, /<(figure|img|svg|picture|object)\b/, language);
   }
+  assert.notEqual(titles[0], titles[1]);
 });
 
 // Section 7.5 of the spec: no PDF on the site, and no figure copied from the
@@ -362,9 +366,11 @@ describe("the research items come from the content", { concurrency: true }, () =
   for (const language of ["en", "pt"] as const) {
     test(`Research (${language}) shows the numbers of each work only in its own item`, async () => {
       const [paper = "", thesis = ""] = itemsOf(await changedPage(language));
-      const withoutLinks = (item: string) => item.replace(/<a\b[^>]*>/g, "<a>");
-      assert.deepEqual(numbersOf(withoutLinks(paper)), PAPER_NUMBERS[language]);
-      assert.deepEqual(numbersOf(withoutLinks(thesis)), THESIS_NUMBERS[language]);
+      // The addresses and the diagram, which numbers its steps, are left out.
+      const wordsOf = (item: string) =>
+        item.replace(/<a\b[^>]*>/g, "<a>").replace(/<svg\b[\s\S]*?<\/svg>/g, " ");
+      assert.deepEqual(numbersOf(wordsOf(paper)), PAPER_NUMBERS[language]);
+      assert.deepEqual(numbersOf(wordsOf(thesis)), THESIS_NUMBERS[language]);
     });
   }
 

@@ -334,11 +334,13 @@
   margin-top: 0.8rem;
 }
 
-/* The place of a diagram that is still to be drawn: the frame of the
-   diagrams, dashed because it is empty. */
-.diagram-place {
-  aspect-ratio: 16 / 9;
-  border: 1.5px dashed var(--ink);
+/* The diagram, in the frame of the diagrams. It is drawn for a phone, and does
+   not grow past its own size. */
+.research-item figure svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1.5px solid var(--ink);
 }
 
 .research-item figcaption {

@@ -51,7 +51,12 @@ export type Project = CollectionEntry<"projects">["data"] & {
 };
 
 export type Role = CollectionEntry<"roles">["data"] & { id: string };
-export type ResearchItem = CollectionEntry<"research">["data"] & { id: string };
+export type ResearchItem = CollectionEntry<"research">["data"] & {
+  id: string;
+  // The diagram in each language, when the item has one: the SVG source, to
+  // go straight into the page, with its fonts.
+  diagram: Record<Language, string> | undefined;
+};
 
 export interface Content {
   // The phrases of the fixed pages, in each language.
@@ -71,6 +76,17 @@ export interface Content {
 const MARKS = new Map(
   Object.entries(
     import.meta.glob<string>("../content/projects/*/mark.svg", {
+      query: "?raw",
+      import: "default",
+      eager: true,
+    }),
+  ),
+);
+
+// The diagrams of the research items: research/<item>.<language>.svg.
+const DIAGRAMS = new Map(
+  Object.entries(
+    import.meta.glob<string>("../content/research/*.svg", {
       query: "?raw",
       import: "default",
       eager: true,
@@ -176,7 +192,15 @@ async function load(): Promise<Content> {
     errors.push(`projects/${folder}: project.yaml is missing`);
   }
 
-  const research = (await getCollection("research")).map(withId);
+  const research = (await getCollection("research")).map(({ id, data }): ResearchItem => {
+    const [en, ptBr] = LANGUAGES.map((language) =>
+      DIAGRAMS.get(`../content/research/${id}.${language}.svg`),
+    );
+    if ((en === undefined) !== (ptBr === undefined)) {
+      errors.push(`research/${id}: the diagram is missing in a language`);
+    }
+    return { ...data, id, diagram: en && ptBr ? { en, "pt-br": ptBr } : undefined };
+  });
 
   if (errors.length > 0) {
     throw new Error(`The content has errors:\n${errors.map((error) => `- ${error}`).join("\n")}`);

@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6">
-  <title>[Example] The place of the project mark, still to be drawn</title>
-  <rect x="21" y="21" width="78" height="78" />
-  <path d="M21 99 99 21" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>The letter ô, with two lines that become a single dot</title>
+  <g stroke="var(--sapphire)" stroke-width="6">
+    <path d="M7 52C32 52 36 74 62 74" />
+    <path d="M7 96C32 96 36 74 62 74" />
+  </g>
+  <g stroke="currentColor" stroke-width="10">
+    <circle cx="70" cy="74" r="32" />
+    <path d="M50 27 70 11 90 27" />
+  </g>
+  <circle cx="70" cy="74" r="10" fill="var(--sapphire)" />
 </svg>

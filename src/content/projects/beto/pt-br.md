@@ -13,7 +13,7 @@ description: "A história do Betô, um produto ainda não lançado: escritas que
 
 **O que foi descartado.** Fazer tudo numa instrução só, com uma CTE: sob concorrência, ela pode voltar vazia.
 
-![[Exemplo] Aqui entra um diagrama: o mesmo registro chega duas vezes ao servidor e é gravado uma vez só.](./image-to-come.svg "[Exemplo] Diagrama a fazer: dois envios do mesmo registro, uma gravação.")
+![O mesmo registro sai do aparelho duas vezes. No servidor, o primeiro envio grava uma linha, e o segundo encontra a chave única e só lê a linha que já existe.](./one-write.pt-br.svg "Dois envios do mesmo registro, uma gravação.")
 
 ### Nada é apagado: desfazer é marcar o registro como anulado
 

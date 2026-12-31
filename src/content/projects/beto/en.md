@@ -13,7 +13,7 @@ description: "The story of Betô, a product that is not launched yet: writes tha
 
 **What was ruled out.** Doing it all in one statement, with a CTE: under concurrency, it can come back empty.
 
-![[Example] A diagram goes here: the same record reaches the server twice and is stored once.](./image-to-come.svg "[Example] Diagram to come: two sends of the same record, one write.")
+![The same record leaves the device twice. On the server, the first send writes a row, and the second one finds the unique key and only reads the row that is already there.](./one-write.en.svg "Two sends of the same record, one write.")
 
 ### Nothing is deleted: undoing marks the record as voided
 

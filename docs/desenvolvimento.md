@@ -372,14 +372,7 @@ Tudo o que o site diz fica em `src/content/`. Trocar uma frase, um estado ou uma
 
 O nome do arquivo (ou da pasta) é o identificador do item: é ele que as ligações usam. Os campos de cada coleção estão em `src/lib/schemas.ts`. Os nomes dos campos e das pastas são em inglês; o que se escreve dentro deles segue o idioma do site.
 
-**Parte do conteúdo ainda é de exemplo.** O que é de exemplo é inventado, está marcado com `[Exemplo]` ou `[Example]`, e sai do repo antes do lançamento:
-
-- a marca de cada projeto, `mark.svg`;
-- `image-to-come.svg`, nas pastas de `out-of-the-rabbit-hole` e de `beto`: marca o lugar de uma captura ou de um diagrama que ainda vai ser feito, com o texto alternativo e a legenda também marcados;
-- a legenda do diagrama do paper, `research.diagramCaption`;
-- o avatar, `src/assets/avatar.png`.
-
-O resto é rascunho do conteúdo de verdade, à espera da redação final. O repo é público: nada dos dossiês locais entra aqui sem passar pelas regras da seção 11 da spec.
+O conteúdo do repo é o de verdade. Um trecho inventado, para guardar lugar, leva a marca `[Exemplo]` ou `[Example]`, e o teste `nothing on the site is still an example` barra qualquer página com ela. O repo é público: nada dos dossiês locais entra aqui sem passar pelas regras da seção 11 da spec.
 
 ### Criar um texto
 
@@ -478,7 +471,9 @@ Quem dá essa estrutura ao corpo é `src/lib/project-story.ts`. O Astro guarda o
 ![O que a imagem mostra, para quem não a vê](./diagrama.svg "A legenda, que aparece abaixo da imagem.")
 ```
 
-A imagem fica sozinha no parágrafo e aparece com a moldura de um fio; a legenda, entre aspas, é opcional. Cada imagem é um arquivo só, que encolhe até a largura da tela: um diagrama largo precisa continuar legível em 390 px. Um arquivo de imagem serve aos dois idiomas, com o texto alternativo e a legenda escritos em cada um. Use SVG para diagramas e PNG para capturas, com no máximo a largura da coluna em dobro (cerca de 1600 px). Enquanto uma imagem não existe, `image-to-come.svg` marca o lugar dela, com `[Exemplo]` no texto alternativo e na legenda.
+A imagem fica sozinha no parágrafo e aparece com a moldura de um fio; a legenda, entre aspas, é opcional. Cada imagem é um arquivo só, que encolhe até a largura da tela: um diagrama largo precisa continuar legível em 390 px. Uma captura serve aos dois idiomas, com o texto alternativo e a legenda escritos em cada um. Um diagrama com palavras tem um arquivo por idioma, como `one-write.en.svg` e `one-write.pt-br.svg`. Use SVG para diagramas e PNG para capturas, com no máximo a largura da coluna em dobro (cerca de 1600 px).
+
+As capturas do Out of the Rabbit Hole vêm da demonstração do app, que só tem dados fictícios.
 
 ### Criar um item de pesquisa
 
@@ -517,10 +512,10 @@ whatItIs:
 
 A página Pesquisa (`/research` e `/pt-br/pesquisa`) mostra os itens na ordem de `order`. Cada item mostra o título e os campos; os rótulos dos campos vêm de `research`, nos arquivos de `src/content/pages/`.
 
-- **Paper:** o título fica em inglês nos dois idiomas. Depois vêm o lugar da publicação, os autores, o resumo, o que foi construído, o resultado, o link "Ler no IEEE Xplore", que leva a `https://doi.org/<doi>`, e o lugar do diagrama. O link é o único link da página que sai do site.
+- **Paper:** o título fica em inglês nos dois idiomas. Depois vêm o lugar da publicação, os autores, o resumo, o que foi construído, o resultado, o link "Ler no IEEE Xplore", que leva a `https://doi.org/<doi>`, e o diagrama. O link é o único link da página que sai do site.
 - **TCC:** o título fica em português, com a tradução entre parênteses na página em inglês. Depois vêm o que é, o resumo, o que foi construído, o resultado e "disponível a pedido", que leva ao contato, na página Sobre (`/about#contact`). Não tem imagem.
 
-O diagrama do paper ainda não foi desenhado: a página guarda o lugar dele, com a legenda de `research.diagramCaption`. A página não tem PDF nem figura copiada dos trabalhos. Os números de cada trabalho ficam só no arquivo dele, e a regra de saúde da seção 11 da spec vale para cada frase: pacientes sempre "simulados", e número só junto da ressalva.
+O diagrama do paper é um SVG por idioma, ao lado do arquivo do item: `haxd-paper.en.svg` e `haxd-paper.pt-br.svg`. Ele entra direto na página, com as fontes dela, e a legenda é `research.diagramCaption`. Um item sem os dois arquivos não mostra figura; com um só, a construção para. A página não tem PDF nem figura copiada dos trabalhos. Os números de cada trabalho ficam só no arquivo dele, e a regra de saúde da seção 11 da spec vale para cada frase: pacientes sempre "simulados", e número só junto da ressalva.
 
 O nome do arquivo é o `id` do item na página: o Início leva a ele por `/research#<nome-do-item>`.
 
@@ -562,7 +557,7 @@ As seções têm `id`: "disponível a pedido", na página Pesquisa, leva a `/abo
 
 ### O avatar
 
-O avatar é pixel art de 48 por 48 pixels, guardado ampliado seis vezes em `src/assets/avatar.png` (288 por 288). O atual é provisório: o desenho final é da issue de conteúdo final. A página o importa (`import avatar from "../assets/avatar.png"`), e a construção copia o arquivo, sem mexer nele, para um endereço com o resumo do conteúdo no nome; a largura e a altura do HTML saem do próprio arquivo. O CSS o mostra em múltiplos inteiros de 48 (96 px no celular, 144 px a partir de 561 px), com `image-rendering: pixelated`.
+O avatar é pixel art de 48 por 48 pixels, guardado ampliado seis vezes em `src/assets/avatar.png` (288 por 288). A página o importa (`import avatar from "../assets/avatar.png"`), e a construção copia o arquivo, sem mexer nele, para um endereço com o resumo do conteúdo no nome; a largura e a altura do HTML saem do próprio arquivo. O CSS o mostra em múltiplos inteiros de 48 (96 px no celular, 144 px a partir de 561 px), com `image-rendering: pixelated`.
 
 Quem desenha o arquivo é `tools/avatar.py`, que precisa do [Pillow](https://python-pillow.org):
 

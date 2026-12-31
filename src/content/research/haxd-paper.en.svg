@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 736" width="400" height="736" role="img" fill="#14161b" style="font-family: var(--text)">
+  <title>The architecture of the paper</title>
+  <desc>The blood pressure reading of a simulated patient arrives through a webhook. n8n orchestrates three steps: it gets the data of the simulated patient from the FastAPI service, asks the Flask service, which decides by rules, for the guideline of the phenotype, and builds the prompt. The LLM answers in the conversation of that simulated patient. A guard checks the JSON and tries again when it is invalid. The answer has the classification, the phenotype, the medications and the critical alert.</desc>
+  <rect width="400" height="736" fill="#fbfaf8" />
+  <rect x="24" y="24" width="352" height="80" fill="#e6e5e3" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="48" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">WEBHOOK</text>
+  <text x="40" y="71" font-size="15" font-weight="600">Blood pressure reading</text>
+  <text x="40" y="91" font-size="13.5">of a simulated patient</text>
+  <path d="M200 104V139M195 132L200 139L205 132" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <rect x="24" y="140" width="352" height="236" fill="#f4dccf" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="164" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">N8N · ORCHESTRATES</text>
+  <rect x="40" y="178" width="320" height="56" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
+  <text x="56" y="212" font-size="13" style="font-family: var(--mono); letter-spacing: 0.02em">1</text>
+  <text x="80" y="203" font-size="14.5" font-weight="600">Data of the simulated patient</text>
+  <text x="80" y="221" font-size="13">FastAPI service</text>
+  <rect x="40" y="242" width="320" height="56" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
+  <text x="56" y="276" font-size="13" style="font-family: var(--mono); letter-spacing: 0.02em">2</text>
+  <text x="80" y="267" font-size="14.5" font-weight="600">Guideline of the phenotype</text>
+  <text x="80" y="285" font-size="13">Flask service, by rules</text>
+  <rect x="40" y="306" width="320" height="56" fill="#fbfaf8" stroke="#14161b" stroke-width="1.5" />
+  <text x="56" y="340" font-size="13" style="font-family: var(--mono); letter-spacing: 0.02em">3</text>
+  <text x="80" y="331" font-size="14.5" font-weight="600">Prompt</text>
+  <text x="80" y="349" font-size="13">data, guideline and reading</text>
+  <path d="M200 376V411M195 404L200 411L205 404" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <rect x="24" y="412" width="264" height="80" fill="#c3cbec" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="436" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">LLM · ASSISTANTS API</text>
+  <text x="40" y="459" font-size="15" font-weight="600">One conversation</text>
+  <text x="40" y="479" font-size="13.5">per simulated patient</text>
+  <path d="M156 492V527M151 520L156 527L161 520" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <rect x="24" y="528" width="264" height="60" fill="#e6e5e3" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="551" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">GUARD</text>
+  <text x="40" y="574" font-size="15" font-weight="600">Checks the JSON</text>
+  <path d="M288 558H312V452H289M296 447L289 452L296 457" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <text x="322" y="490" font-size="13">invalid:</text>
+  <text x="322" y="507" font-size="13">tries</text>
+  <text x="322" y="524" font-size="13">again</text>
+  <path d="M156 588V623M151 616L156 623L161 616" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <rect x="24" y="624" width="352" height="88" fill="#efc8b6" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="648" font-size="11" style="font-family: var(--mono); letter-spacing: 0.02em">ANSWER IN JSON</text>
+  <text x="40" y="671" font-size="15" font-weight="600">classification · phenotype</text>
+  <text x="40" y="693" font-size="15" font-weight="600">medications · critical alert</text>
+</svg>

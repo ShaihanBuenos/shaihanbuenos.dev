@@ -29,7 +29,7 @@ description: "The story of Out of the Rabbit Hole: a personal finance app that r
 
 **What was ruled out.** Letting the model write what it read straight to the database.
 
-![[Example] A capture of the demo goes here, with made-up data: a change proposed by the AI, waiting to be accepted.](./image-to-come.svg "[Example] Capture to come: a change proposed by the AI, waiting to be accepted. Made-up data.")
+![A conversation in the app: I say that a dinner was not delivery, and the AI proposes moving the purchase to another category. The amounts before and after are shown, with the buttons to apply it and to keep it as it is.](./proposal.png "A change proposed by the AI, waiting to be accepted. Made-up data; the app is in Portuguese.")
 
 ## How it was built
 
@@ -39,4 +39,4 @@ My part was to decide what to build, approve the design document, define how eac
 
 The app is written in TypeScript, with React, Express and Postgres, and uses the Anthropic SDK to talk to the model. The tests cover the API routes, the database constraints, the edits made outside the app and every screen, on desktop and on phone. A demo runs with made-up data and without an API key.
 
-![[Example] A capture of the demo goes here, with made-up data: the screen that shows where the money goes.](./image-to-come.svg "[Example] Capture to come: the spending screen of the demo. Made-up data.")
+![The spending of October by category: groceries, delivery, online shopping and electronics, each one with a bar and the comparison with the average of the three months before.](./spending.png "Where the money goes, by category. Made-up data; the app is in Portuguese.")

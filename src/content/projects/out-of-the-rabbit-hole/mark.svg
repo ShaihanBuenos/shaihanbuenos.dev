@@ -1,5 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="6">
-  <title>[Example] The place of the project mark, still to be drawn</title>
-  <rect x="21" y="21" width="78" height="78" />
-  <path d="M21 99 99 21" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="currentColor">
+  <title>Two ears coming out of the burrow</title>
+  <g transform="rotate(-9 47 86)">
+    <ellipse cx="47" cy="50" rx="10" ry="36" />
+    <ellipse cx="47" cy="52" rx="3.6" ry="24" fill="var(--copper)" />
+  </g>
+  <g transform="rotate(9 73 86)">
+    <ellipse cx="73" cy="50" rx="10" ry="36" />
+    <ellipse cx="73" cy="52" rx="3.6" ry="24" fill="var(--copper)" />
+  </g>
+  <ellipse cx="60" cy="94" rx="46" ry="14" />
 </svg>

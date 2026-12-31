@@ -1,5 +1,5 @@
 # The phrases of the fixed pages, in Portuguese. The file en.yaml has the same
-# keys, in English. Phrases marked with [Exemplo] are still to be written.
+# keys, in English.
 
 # Phrases of the layout shared by every page.
 common:
@@ -87,8 +87,8 @@ research:
   readPaper: Ler no IEEE Xplore
   # What the thesis says in place of a file. It is the link to the contact.
   onRequest: Disponível a pedido, pelo contato
-  # The caption of the paper's diagram. The diagram itself is still to be drawn.
-  diagramCaption: "[Exemplo] O diagrama da arquitetura, redesenhado no estilo do site, entra aqui."
+  # The caption of the paper's diagram.
+  diagramCaption: A arquitetura, da leitura de um paciente simulado à resposta em JSON. Desenho feito para o site, a partir do paper.
 
 about:
   name: Sobre

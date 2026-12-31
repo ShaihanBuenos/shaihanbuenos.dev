@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 404" width="400" height="404" fill="#14161b" style="font-family: system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>O mesmo registro chega duas vezes e é gravado uma vez só</title>
+  <desc>O aparelho manda o registro de identificador 7f3a e, sem saber se chegou, manda de novo. No servidor, o primeiro envio grava uma linha. O segundo encontra a chave única e só lê a linha que já existe.</desc>
+  <style>
+    .m {
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      letter-spacing: 0.02em;
+    }
+  </style>
+  <rect width="400" height="404" fill="#fbfaf8" />
+  <rect x="24" y="24" width="352" height="64" fill="#e6e5e3" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="48" font-size="11" class="m">APARELHO</text>
+  <text x="40" y="72" font-size="15" font-weight="600">Um registro, com o id 7f3a</text>
+  <path d="M112 88V155M107 148L112 155L117 148" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <text x="122" y="126" font-size="13">1º envio</text>
+  <path d="M264 88V155M259 148L264 155L269 148" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <text x="274" y="126" font-size="13">reenvio</text>
+  <rect x="24" y="156" width="352" height="64" fill="#c3cbec" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="180" font-size="11" class="m">SERVIDOR</text>
+  <text x="40" y="204" font-size="13.5" font-weight="600" class="m">INSERT … ON CONFLICT DO NOTHING</text>
+  <path d="M112 220V299M107 292L112 299L117 292" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <text x="122" y="264" font-size="13">grava a linha</text>
+  <path d="M264 220V299M259 292L264 299L269 292" fill="none" stroke="#14161b" stroke-width="1.5" />
+  <text x="274" y="258" font-size="13">já existe:</text>
+  <text x="274" y="275" font-size="13">só lê</text>
+  <rect x="24" y="300" width="352" height="72" fill="#efc8b6" stroke="#14161b" stroke-width="1.5" />
+  <text x="40" y="326" font-size="11" class="m">BANCO</text>
+  <text x="40" y="352" font-size="15" font-weight="600">Uma linha só: chave única (autor, id)</text>
+</svg>
