@@ -25,14 +25,15 @@ Quando os dois entram em conflito, manda quem avalia (confirmado por Shaihan em 
 
 ## Product Purpose
 
-O site pessoal de Shaihan Buenos, engenheiro de software com foco em backend e IA, e o README do perfil dele no GitHub. O site apresenta quem ele é, prova o que o rótulo afirma e publica o que ele escreve e estuda. Ele substitui o currículo público: não há currículo em PDF.
+O site pessoal de Shaihan Buenos, engenheiro de software, e o README do perfil dele no GitHub. O site apresenta quem ele é, prova o que o rótulo afirma e publica o que ele escreve e estuda. Ele substitui o currículo público: não há currículo em PDF.
 
 Sucesso é o visitante que avalia entender, sem sair da página inicial, o que Shaihan constrói e como, e ter como falar com ele.
 
 ## Positioning
 
-A frase de apresentação diz o que Shaihan constrói, e o site prova o que afirma com trabalho que pode ser conferido:
+Shaihan se apresenta como um profissional de várias frentes: analisa, planeja, implementa e testa. Backend e IA são parte disso, não o foco. A frase de apresentação diz onde ele trabalha e trabalhou e até onde vai o trabalho dele, e o site prova o que afirma com trabalho que pode ser conferido:
 
+- **O caminho inteiro, da análise ao código testado:** a experiência, com backend, frontend, mobile e liderança técnica, e as decisões de engenharia dos projetos.
 - **Sistemas que usam LLMs:** um paper publicado pelo IEEE, como primeiro autor.
 - **O método, com agentes de IA guiados por especificação:** não está na frase de apresentação. Aparece nos três projetos próprios, cada um com o crédito explícito aos agentes e, num deles, o método medido, com o resultado ruim incluído.
 
@@ -77,8 +78,8 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 ## Brand Commitments
 
 - **Nome:** Shaihan Buenos.
-- **Rótulo:** "Engenheiro de software com foco em backend e IA"; em inglês, "Software Engineer focused on backend and AI". "Full stack" não aparece.
-- **Frase de apresentação:** "Construo serviços de backend e sistemas que usam LLMs."; em inglês, "I build backend services and systems that use LLMs."
+- **Rótulo:** "Engenheiro de software"; em inglês, "Software Engineer". Sem área de foco, e "full stack" não aparece.
+- **Frase de apresentação:** "Hoje na ADP Labs, antes na Dell. Vou da análise da funcionalidade ao código testado."; em inglês, "Now at ADP Labs, previously at Dell. I go from feature analysis to tested code." Muda quando o emprego mudar.
 - **Voz:** primeira pessoa, frases diretas, sem anos de experiência e sem promessa de ritmo de publicação.
 - **Marcas dos projetos:** cada projeto tem uma marca desenhada, tipo logo, no mesmo estilo. São três: um recibo com orelhas de coelho (Out of the Rabbit Hole), um "b" que também é um "ô", com o registro marcado dentro (Betô), e uma palheta com o sinal de repetição (Ensaio). Cada uma mostra o que o projeto é.
 - **Referências que Shaihan indicou:** [joaoac.com](https://www.joaoac.com/pt-BR) e [yudiganeko.com](https://www.yudiganeko.com/). São referências de conteúdo e de estrutura; nenhuma direção visual foi fixada.

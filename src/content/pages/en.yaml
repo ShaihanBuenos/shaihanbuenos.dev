@@ -13,9 +13,9 @@ common:
 
 home:
   name: Home
-  description: "The site of Shaihan Buenos, a software engineer focused on backend and AI: projects, writing, research and experience."
-  label: Software Engineer focused on backend and AI
-  intro: I build backend services and systems that use LLMs.
+  description: "The site of Shaihan Buenos, a software engineer: projects, writing, research and experience."
+  label: Software Engineer
+  intro: Now at ADP Labs, previously at Dell. I go from feature analysis to tested code.
   # The blocks of the floor plan: the title of each one and, where the caption
   # does not come from another file, the caption.
   blocks:
@@ -95,7 +95,7 @@ research:
 about:
   name: About
   description: "Who Shaihan Buenos is: the bio, the experience as a software engineer, the education and the contact."
-  bio: "I'm a software engineer at ADP Labs, in Porto Alegre, where I analyze features and build backend services. I have also worked on the frontend, mostly in TypeScript with Stencil. I'm the first author of a paper published by IEEE on using LLMs in hypertension care, and I build my own projects. I use AI in a spec-driven way: I write the specs, plan the work and review it."
+  bio: "I'm a software engineer at ADP Labs, in Porto Alegre, and my work goes beyond writing code: I analyze features, plan, implement and test. Over my career, I have worked on backend, frontend, mobile and technical leadership. Today I also guide AI agents with specifications and review what they deliver. In my own projects, I decide what to build, and I define the architecture and how each part is verified."
   # The alternative text of the avatar.
   avatarAlt: Pixel art avatar of Shaihan Buenos
   # The end of a period while the role is the current one.

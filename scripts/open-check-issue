@@ -60,7 +60,7 @@ Chegou a hora da conferência: a revisão, feita a cada três meses, que confirm
 
 - [ ] **Cargo atual:** o cargo atual, em `src/content/roles/`, ainda é o de hoje, com o título, o período e as conquistas em dia.
 - [ ] **Estado dos projetos:** cada projeto está com o estado do projeto certo (em desenvolvimento, WIP ou nenhum) e com a data "atualizada em" de quando mudou, no `project.yaml` da pasta dele em `src/content/projects/`.
-- [ ] **Bio:** a bio (`about.bio`, nos dois arquivos de `src/content/pages/`) ainda conta onde você trabalha hoje, com o que já trabalhou, o que publicou e constrói, e como usa IA.
+- [ ] **Bio:** a bio (`about.bio`, nos dois arquivos de `src/content/pages/`) e a frase de apresentação (`home.intro`, nos mesmos arquivos) ainda contam onde você trabalha hoje, com o que já trabalhou, o que constrói e como usa IA.
 - [ ] **Páginas fixas:** as duas versões de cada página fixa, em inglês e em português, ainda dizem a mesma coisa.
 
 ## Para terminar

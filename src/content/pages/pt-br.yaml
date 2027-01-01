@@ -13,9 +13,9 @@ common:
 
 home:
   name: Início
-  description: "O site de Shaihan Buenos, engenheiro de software com foco em backend e IA: projetos, textos, pesquisa e experiência."
-  label: Engenheiro de software com foco em backend e IA
-  intro: Construo serviços de backend e sistemas que usam LLMs.
+  description: "O site de Shaihan Buenos, engenheiro de software: projetos, textos, pesquisa e experiência."
+  label: Engenheiro de software
+  intro: Hoje na ADP Labs, antes na Dell. Vou da análise da funcionalidade ao código testado.
   # The blocks of the floor plan: the title of each one and, where the caption
   # does not come from another file, the caption.
   blocks:
@@ -95,7 +95,7 @@ research:
 about:
   name: Sobre
   description: "Quem é Shaihan Buenos: a bio, a experiência como engenheiro de software, a formação e o contato."
-  bio: "Sou engenheiro de software na ADP Labs, em Porto Alegre, onde analiso funcionalidades e desenvolvo serviços de backend. Também já trabalhei com frontend, principalmente em TypeScript com Stencil. Sou primeiro autor de um paper publicado pelo IEEE sobre o uso de LLMs no acompanhamento da hipertensão, e construo projetos próprios. Uso IA guiada por especificação: eu escrevo as specs, planejo e reviso."
+  bio: "Sou engenheiro de software na ADP Labs, em Porto Alegre, e meu trabalho vai além de escrever código: analiso funcionalidades, planejo, implemento e testo. Ao longo da carreira, passei por backend, frontend, mobile e liderança técnica. Hoje também oriento agentes de IA com especificações e reviso o que eles entregam. Nos meus projetos, decido o que construir, defino a arquitetura e como cada parte é verificada."
   # The alternative text of the avatar.
   avatarAlt: Avatar de Shaihan Buenos em pixel art
   # The end of a period while the role is the current one.

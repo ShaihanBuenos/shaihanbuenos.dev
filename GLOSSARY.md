@@ -46,12 +46,12 @@ _Evitar_: título (é o de um texto), cargo (é o de cada emprego), headline, la
 _No código_: label
 
 **Frase de apresentação**:
-A frase, em primeira pessoa, que vem logo depois do rótulo e diz o que Shaihan constrói. Não cita empregador nem anos de experiência.
+A frase, em primeira pessoa, que vem logo depois do rótulo e diz onde Shaihan trabalha e trabalhou e o que faz. Não cita anos de experiência.
 _Evitar_: tagline, slogan, resumo; bio (é o parágrafo)
 _No código_: intro
 
 **Bio**:
-O parágrafo curto, em primeira pessoa, que conta onde Shaihan trabalha hoje, com o que já trabalhou, o que publicou e constrói, e como usa IA. Completa a frase de apresentação, não a substitui.
+O parágrafo curto, em primeira pessoa, que resume o que Shaihan faz: onde trabalha hoje, com o que trabalha e já trabalhou, o que constrói por conta própria e como usa IA. O paper fica em Pesquisa, não nela. Completa a frase de apresentação, não a substitui.
 _Evitar_: sobre mim, perfil, resumo
 _No código_: bio
 
