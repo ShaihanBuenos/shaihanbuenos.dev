@@ -19,6 +19,12 @@ const FORBIDDEN_WORDS_FILE =
   process.env.FORBIDDEN_WORDS_FILE ??
   new URL("../../.scratch/portfolio/dossiers/termos-proibidos.md", import.meta.url).pathname;
 
+// GitHub runs the tests without the list, and says so with this variable:
+// the tests then check everything but the words. Where the list exists, the
+// variable changes nothing.
+export const FORBIDDEN_WORDS_SKIPPED =
+  process.env.SKIP_FORBIDDEN_WORDS === "true" && !existsSync(FORBIDDEN_WORDS_FILE);
+
 // The groups of the list: the words of every page and the ones each project
 // story leaves out.
 type WordGroup = "everywhere" | "beto" | "rabbit-hole" | "ensaio";
@@ -50,6 +56,7 @@ function wordsOf(text: string): string[] {
 // The forbidden words a text has: the ones of every page and the ones of the
 // given list.
 export function forbiddenWordsIn(text: string, group?: Exclude<WordGroup, "everywhere">) {
+  if (FORBIDDEN_WORDS_SKIPPED) return [];
   const forbidden = new Set([
     ...forbiddenGroup("everywhere"),
     ...(group ? forbiddenGroup(group) : []),

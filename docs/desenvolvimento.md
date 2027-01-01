@@ -64,6 +64,12 @@ As regras de conteúdo da seção 11 da spec que uma máquina confere ficam em `
 
 Os testes do conteúdo, em `tests/content.test.ts`, constroem cópias do site numa pasta temporária, cada uma com um arquivo de conteúdo trocado, e conferem que a construção para no arquivo errado. Quem faz a cópia é `tests/support/copy.ts`.
 
+### No GitHub
+
+O mesmo `scripts/check` roda no GitHub em todo PR e em todo push no `master`, pelo workflow `.github/workflows/checks.yml`. A Cloudflare publica o que construir, sem rodar os testes: quem segura uma mudança quebrada é uma regra do repo, que só libera o merge no `master` com o check **All checks** verde.
+
+A lista de palavras proibidas não está no GitHub. Lá, a variável `SKIP_FORBIDDEN_WORDS` deixa só as palavras de fora: todo o resto é conferido, e o teste `the list of forbidden words is here, so the words are checked` aparece como pulado. Por isso, uma mudança de texto feita direto no GitHub ainda precisa de um `scripts/check` na máquina que tem a lista. Onde a lista existe, a variável não muda nada.
+
 ## Construir
 
 ```sh
@@ -124,7 +130,7 @@ Faça o push do branch. A Cloudflare constrói e publica, e deixa o endereço nu
 
 A prévia de um branch é pública: quem tem o endereço abre. A Cloudflare manda `X-Robots-Tag: noindex` por conta própria nos endereços de prévia em `*.workers.dev`.
 
-Uma prévia não some sozinha quando o branch é apagado. No plano gratuito, a Cloudflare guarda até 100 por Worker e, no limite, apaga a que está há mais tempo sem push. Para apagar uma à mão: `npx wrangler preview delete --name <branch>`, com a conta já ligada (`npx wrangler login`).
+A prévia some sozinha, em segundos, quando o branch é apagado no GitHub. No plano gratuito, a Cloudflare guarda até 100 por Worker e, no limite, apaga a que está há mais tempo sem push. Para apagar uma à mão: `npx wrangler preview delete --name <branch>`, com a conta já ligada (`npx wrangler login`).
 
 ### Conferir o deploy sem a conta
 
@@ -182,6 +188,7 @@ No ar, o mesmo `curl` vale com o endereço do site.
 | `src/lib/structured-data.ts` | Os dados estruturados: a pessoa do Início e o artigo de um texto. |
 | `tests/` | Os testes do site construído, os da issue de conferência e os do deploy. |
 | `scripts/check` | A conferência completa. |
+| `.github/workflows/checks.yml` | A conferência completa no GitHub, em cada PR e no `master`. |
 | `scripts/open-check-issue` | O script que abre a issue de conferência (ver "A issue de conferência", abaixo). |
 | `.github/workflows/check-issue.yml` | A tarefa agendada que roda esse script a cada três meses. |
 
