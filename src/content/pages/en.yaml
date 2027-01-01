@@ -13,9 +13,9 @@ common:
 
 home:
   name: Home
-  description: "The site of Shaihan Buenos, a software engineer focused on backend and AI: projects, writing, research and experience."
-  label: Software Engineer focused on backend and AI
-  intro: I build backend services and systems that use LLMs.
+  description: "The site of Shaihan Buenos, a software engineer: projects, writing, research and experience."
+  label: Software Engineer
+  intro: Now at ADP Labs, previously at Dell. I go from feature analysis to tested code.
   # The blocks of the floor plan: the title of each one and, where the caption
   # does not come from another file, the caption.
   blocks:

@@ -21,12 +21,12 @@ function exampleHome(language: keyof typeof HOME): Promise<string> {
 // PRODUCT.md: the label and the intro of each language.
 const OPENING = {
   en: {
-    label: "Software Engineer focused on backend and AI",
-    intro: "I build backend services and systems that use LLMs.",
+    label: "Software Engineer",
+    intro: "Now at ADP Labs, previously at Dell. I go from feature analysis to tested code.",
   },
   pt: {
-    label: "Engenheiro de software com foco em backend e IA",
-    intro: "Construo serviços de backend e sistemas que usam LLMs.",
+    label: "Engenheiro de software",
+    intro: "Hoje na ADP Labs, antes na Dell. Vou da análise da funcionalidade ao código testado.",
   },
 };
 

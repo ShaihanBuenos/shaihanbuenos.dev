@@ -354,8 +354,8 @@ function fileOf(address: string): string {
 }
 
 const LABEL = {
-  en: "Software Engineer focused on backend and AI",
-  pt: "Engenheiro de software com foco em backend e IA",
+  en: "Software Engineer",
+  pt: "Engenheiro de software",
 };
 
 // Section 9 of the spec: the tab title is "Page · Shaihan Buenos", and Home
@@ -836,12 +836,18 @@ const PERSON = {
 // Section 9 of the spec: structured data of a person on Home, with what the
 // content says: the label, the intro and the contact.
 for (const [language, file, address, intro, lang] of [
-  ["en", "index.html", SITE, "I build backend services and systems that use LLMs.", "en"],
+  [
+    "en",
+    "index.html",
+    SITE,
+    "Now at ADP Labs, previously at Dell. I go from feature analysis to tested code.",
+    "en",
+  ],
   [
     "pt",
     "pt-br.html",
     `${SITE}/pt-br`,
-    "Construo serviços de backend e sistemas que usam LLMs.",
+    "Hoje na ADP Labs, antes na Dell. Vou da análise da funcionalidade ao código testado.",
     "pt-BR",
   ],
 ] as const) {

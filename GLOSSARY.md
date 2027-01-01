@@ -46,7 +46,7 @@ _Evitar_: título (é o de um texto), cargo (é o de cada emprego), headline, la
 _No código_: label
 
 **Frase de apresentação**:
-A frase, em primeira pessoa, que vem logo depois do rótulo e diz o que Shaihan constrói. Não cita empregador nem anos de experiência.
+A frase, em primeira pessoa, que vem logo depois do rótulo e diz onde Shaihan trabalha e trabalhou e o que faz. Não cita anos de experiência.
 _Evitar_: tagline, slogan, resumo; bio (é o parágrafo)
 _No código_: intro
 
