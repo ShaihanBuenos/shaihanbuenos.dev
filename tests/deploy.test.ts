@@ -39,12 +39,14 @@ test('"not found" is answered with the nearest 404 page', async () => {
   assert.equal(assets.not_found_handling, "404-page");
 });
 
-// The domain is connected in the panel of Cloudflare, not in this file.
-test("the deploy connects no route and no domain", async () => {
+// The domain is connected in the panel of Cloudflare, not in this file. It is
+// the only address of the site, and the branches keep their previews.
+test("the deploy connects no route and no domain, and only the previews answer at *.workers.dev", async () => {
   const config = await deployConfig();
   assert.equal(config.route, undefined);
   assert.equal(config.routes, undefined);
-  assert.equal(config.workers_dev, true);
+  assert.equal(config.workers_dev, false);
+  assert.equal(config.preview_urls, true);
   assert.doesNotMatch(JSON.stringify(config), /shaihanbuenos\.dev/);
 });
 

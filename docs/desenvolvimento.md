@@ -81,20 +81,21 @@ Quem publica é a própria Cloudflare (Workers Builds), ligada a este repo no pa
 
 | O que acontece | O que a Cloudflare roda | Onde aparece |
 |---|---|---|
-| Um push no `master` | `npm run build` e `npx wrangler deploy` | No endereço da prévia, abaixo. |
+| Um push no `master` | `npm run build` e `npx wrangler deploy` | No endereço do site, abaixo. |
 | Um push em outro branch | `npm run build` e `npx wrangler preview` | Num endereço próprio do branch. |
 
-Endereço da prévia: <https://shaihanbuenos-dev.shaihanbreg.workers.dev>
+Endereço do site: <https://shaihanbuenos.dev>
 
 Os dois comandos de cada linha, o branch de produção e as prévias dos outros branches são ajustes do painel, e não deste repo: ver "O que fica no painel", abaixo.
 
-O site também responde em <https://shaihanbuenos.dev>, o endereço dele. O domínio é ligado no painel, na aba Domains do Worker, só para produção; o `wrangler.jsonc` não tem rota nem domínio. Toda página aponta para `shaihanbuenos.dev` como endereço canônico, também no `*.workers.dev`.
+O domínio é ligado no painel, na aba Domains do Worker, só para produção; o `wrangler.jsonc` não tem rota nem domínio. O site não responde em `*.workers.dev`: lá só existem as prévias dos branches, e as páginas delas apontam para `shaihanbuenos.dev` como endereço canônico.
 
 ### O que o `wrangler.jsonc` diz
 
 - `assets.directory`: a pasta servida, `./dist`. Sem `main`, não há código de Worker.
 - `assets.not_found_handling`: `404-page`. Para um endereço que não existe, a Cloudflare responde com o `404.html` mais próximo, e por isso um endereço sob `/pt-br` recebe o "não encontrado" em português.
-- `workers_dev`: `true`. O site responde no endereço `*.workers.dev`.
+- `workers_dev`: `false`. O site só responde no domínio. Desligar pelo painel não basta: o deploy seguinte ligaria de novo.
+- `preview_urls`: `true`. Os outros branches continuam com o endereço de prévia em `*.workers.dev`.
 - `previews`: o que a prévia de um branch tem de diferente. O bloco é vazio porque ela não precisa de nada além dos arquivos, mas o `wrangler preview` exige que ele exista.
 - `compatibility_date`: a data que fixa o comportamento da Cloudflare. Só muda de propósito.
 
@@ -142,7 +143,7 @@ curl -s http://localhost:8787/nao-existe | grep -o '<h1[^>]*>[^<]*'
 curl -s http://localhost:8787/pt-br/nao-existe | grep -o '<h1[^>]*>[^<]*'
 ```
 
-Na prévia de verdade, o mesmo `curl` vale com o endereço dela.
+No ar, o mesmo `curl` vale com o endereço do site.
 
 ## Onde fica cada coisa
 
