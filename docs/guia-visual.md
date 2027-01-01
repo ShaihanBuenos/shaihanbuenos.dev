@@ -158,7 +158,7 @@ As reservas são `"Helvetica Neue", Helvetica, Arial, sans-serif` nas duas prime
 
 | A partir de | O que muda |
 |---|---|
-| `561px` | Termo ao lado da resposta (coluna de 8.5rem), data e período em coluna própria, avatar ao lado da bio |
+| `561px` | Termo ao lado da resposta (coluna de 8.5rem), data e período em coluna própria, foto ao lado da bio |
 | `801px` | Seção em duas colunas (5fr e 8fr), topo da história em 8fr e 5fr, recuo de um módulo |
 | `1001px` | Planta de 26 por 16 no lugar da de 10 por 22, menu preso à grade, nome completo no botão de início |
 | `1251px` | O nome chega ao tamanho Display |
@@ -203,6 +203,7 @@ A marcação abaixo é o HTML que sai na página, resumido. Os textos do site n�
 | [Item de pesquisa](#item-de-pesquisa) | `.research-item` | `reading.css` | `views/Research.astro` |
 | [Bio e linha do tempo](#bio-e-linha-do-tempo) | `.about-bio`, `.company`, `.roles` | `reading.css` | `views/About.astro` |
 | [Marca do projeto e diagrama](#marca-do-projeto-e-diagrama) | `.mark`, `figure` | `sections.css`, `story.css`, `reading.css` | `src/content/` |
+| [Ícone do site](#ícone-do-site) | não se aplica | não se aplica | `lib/site-icon.ts` |
 | [Imagem de compartilhamento](#imagem-de-compartilhamento) | não se aplica | não se aplica | `lib/share-image-drawing.ts` |
 
 ### Moldura
@@ -425,7 +426,7 @@ O TCC usa `thesis` no lugar de `paper`: um passo menor, sem autores e sem figura
 ### Bio e linha do tempo
 
 ```html
-<div class="about-bio"><img src="…" alt="…" width="288" height="288" /><p>…</p></div>
+<div class="about-bio"><img src="…" alt="…" width="640" height="640" /><p>…</p></div>
 
 <section class="about-section" id="experience">
   <h2>…</h2>
@@ -442,7 +443,7 @@ O TCC usa `thesis` no lugar de `paper`: um passo menor, sem autores e sem figura
 </section>
 ```
 
-O avatar é pixel art de 48 por 48. Mostre só em múltiplos inteiros: 96px no celular, 144px a partir de 561px.
+A foto tem um fio de 1.5px em tinta: 144px no celular, 176px a partir de 561px.
 
 ### Marca do projeto e diagrama
 
@@ -459,6 +460,10 @@ O avatar é pixel art de 48 por 48. Mostre só em múltiplos inteiros: 96px no c
 - fundo de folha e caixas nas cores de camada, com fio de 1.5;
 - rótulo técnico em mono de 11 a 12, nome em texto 600 de 14 a 16, detalhe em texto de 13 a 13.5;
 - a figura ganha a moldura de 1.5px pelo CSS.
+
+### Ícone do site
+
+O rosto do avatar, em `/favicon.ico` (32 por 32) e `/icon.png` (192 por 192). A construção recorta os dois de `src/assets/avatar.png`.
 
 ### Imagem de compartilhamento
 

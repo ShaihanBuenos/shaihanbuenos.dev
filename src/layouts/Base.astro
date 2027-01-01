@@ -18,6 +18,7 @@ import {
 } from "../lib/languages.ts";
 import { addressOf, requestedPath, samePageIn } from "../lib/pages.ts";
 import { type ShareImage, SHARE_IMAGE_SIZE, defaultShareImage } from "../lib/share-image.ts";
+import { LARGE_ICON, TAB_ICON } from "../lib/site-icon.ts";
 import { NAME } from "../lib/site.ts";
 
 interface Props {
@@ -82,6 +83,14 @@ const shareImageAddress = addressOf(shareImage.path, site);
     {(!INDEXABLE || notFound) && <meta name="robots" content="noindex" />}
     <title>{tabTitle}</title>
     <meta name="description" content={description} />
+    <link rel="icon" href={TAB_ICON.path} sizes={`${TAB_ICON.size}x${TAB_ICON.size}`} />
+    <link
+      rel="icon"
+      type="image/png"
+      href={LARGE_ICON.path}
+      sizes={`${LARGE_ICON.size}x${LARGE_ICON.size}`}
+    />
+    <link rel="apple-touch-icon" href={LARGE_ICON.path} />
     {canonical && <link rel="canonical" href={canonical} />}
     {addresses && (
       <>

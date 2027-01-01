@@ -71,7 +71,7 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 
 **Terminologia:** os termos do site estão em `GLOSSARY.md`. Usar aqueles e evitar os que o glossário marca.
 
-**Sem foto:** em Sobre entra um avatar em pixel art, nas cores do site.
+**Foto:** em Sobre entra uma foto de verdade de Shaihan, só com corte e ajuste de luz. O avatar em pixel art, nas cores do site, é o ícone da aba.
 
 **Descoberta** (decidida em [Descoberta: feed, buscadores e redes sociais](https://github.com/ShaihanBuenos/ShaihanBuenos/issues/15)): um feed por idioma, descrição de uma linha por página, imagem de compartilhamento gerada, sem newsletter no lançamento.
 
@@ -95,7 +95,6 @@ O uso de IA no trabalho também é dito, na experiência e na bio, mas não serv
 
 - Nenhum texto publicado ainda. O site é lançado assim, e Shaihan publica com o tempo.
 - Capturas de tela, só as do Out of the Rabbit Hole, de uma demonstração com dados fictícios. Os outros projetos não têm.
-- Nenhuma foto de Shaihan foi fornecida.
 - Sem depoimentos, sem números de uso, sem logotipos de empresas.
 
 ## Product Principles

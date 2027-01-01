@@ -366,7 +366,7 @@
 
 /* ---------- the About page ---------- */
 
-/* The bio next to the avatar. Phone first: the avatar over the bio. */
+/* The bio next to the photo. Phone first: the photo over the bio. */
 .about-bio {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -376,13 +376,11 @@
   line-height: 1.68;
 }
 
-/* The avatar is pixel art of 48 by 48: it is shown at a whole multiple of
-   that, with sharp pixels. */
 .about-bio img {
   display: block;
-  width: 96px;
+  width: 144px;
   height: auto;
-  image-rendering: pixelated;
+  border: 1.5px solid var(--ink);
 }
 
 /* Where the page stops when a link leads to a section. */
@@ -464,14 +462,14 @@
     grid-column: 1 / -1;
   }
 
-  /* The avatar sits to the left of the bio, a step larger. */
+  /* The photo sits to the left of the bio, a step larger. */
   .about-bio {
-    grid-template-columns: 144px minmax(0, 1fr);
+    grid-template-columns: 176px minmax(0, 1fr);
     gap: 1.6rem;
   }
 
   .about-bio img {
-    width: 144px;
+    width: 176px;
   }
 }
 

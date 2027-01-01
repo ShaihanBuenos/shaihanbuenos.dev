@@ -744,6 +744,33 @@ test("every page points to a share image the build wrote, of 1200 by 630, and sa
 
 // Generated in the build, without an outside service: nothing a page shows
 // to the sites where it is shared comes from another domain.
+// The site icon: the face of the avatar, on the tab of every page.
+test("every page has the site icon, in the files the build wrote", async () => {
+  for (const file of await everyPage()) {
+    const icons = ((await built(file)).match(/<link\b[^>]*>/g) ?? [])
+      .map(attributesOf)
+      .filter(({ rel }) => rel === "icon" || rel === "apple-touch-icon")
+      .map(({ rel, href, sizes }) => [rel, href, sizes]);
+    assert.deepEqual(
+      icons,
+      [
+        ["icon", "/favicon.ico", "32x32"],
+        ["icon", "/icon.png", "192x192"],
+        ["apple-touch-icon", "/icon.png", undefined],
+      ],
+      file,
+    );
+  }
+  assert.deepEqual(await pngSizeOf("icon.png"), { width: 192, height: 192 });
+
+  // An .ico file with one image: its size, and where the PNG starts and ends.
+  const ico = await readFile(`${DIST_WITH_TEXTS}/favicon.ico`);
+  assert.deepEqual([...ico.subarray(0, 8)], [0, 0, 1, 0, 1, 0, 32, 32]);
+  const start = ico.readUInt32LE(18);
+  assert.equal(ico.toString("latin1", start + 1, start + 4), "PNG");
+  assert.equal(start + ico.readUInt32LE(14), ico.length);
+});
+
 test("no page points to an image outside the site", async () => {
   for (const file of await everyPage()) {
     const { meta } = headOf(await built(file));

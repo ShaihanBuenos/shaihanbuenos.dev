@@ -150,7 +150,7 @@ Na prévia de verdade, o mesmo `curl` vale com o endereço dela.
 |---|---|
 | `wrangler.jsonc` | A configuração do deploy na Cloudflare (ver "Deploy", acima). |
 | `astro.config.ts` | A configuração do Astro: endereço do site, idiomas, formato da saída e o arquivo `_headers`. |
-| `src/pages/` | Um arquivo por endereço. As páginas em inglês ficam na raiz. `projects/[project].astro` gera uma página por pasta de projeto, e `writing/[text].astro`, uma página por texto que tem versão em inglês. Também ficam aqui os arquivos que não são páginas: os feeds (`rss.xml.ts`), o mapa do site (`sitemap.xml.ts`), o `robots.txt.ts` e as imagens de compartilhamento (`share/[...image].png.ts`). |
+| `src/pages/` | Um arquivo por endereço. As páginas em inglês ficam na raiz. `projects/[project].astro` gera uma página por pasta de projeto, e `writing/[text].astro`, uma página por texto que tem versão em inglês. Também ficam aqui os arquivos que não são páginas: os feeds (`rss.xml.ts`), o mapa do site (`sitemap.xml.ts`), o `robots.txt.ts`, o ícone do site (`favicon.ico.ts` e `icon.png.ts`) e as imagens de compartilhamento (`share/[...image].png.ts`). |
 | `src/pages/pt-br/` | As páginas em português. `textos/[text].astro` gera uma página por texto que tem versão em português. |
 | `src/layouts/Base.astro` | O layout comum a todas as páginas: a moldura, o menu, o botão de idioma, o rodapé e a troca de página. Ele monta o `<head>` de toda página: o título da aba, a descrição, o endereço canônico, o hreflang, o feed do idioma e a imagem de compartilhamento (ver "Descoberta", abaixo). O slot `head` recebe o que uma página acrescenta ao `<head>`: o movimento, nas páginas que têm, e os dados estruturados. |
 | `src/layouts/Reading.astro` | A coluna de leitura simples: o título e, abaixo dele, o que a página puser. É a da lista de textos, da página de um texto, da página Pesquisa, da página Sobre e do "não encontrado". |
@@ -159,7 +159,7 @@ Na prévia de verdade, o mesmo `curl` vale com o endereço dela.
 | `src/styles/` | O CSS do sistema visual, portado do protótipo: `fonts`, `base`, `frame` (a moldura), `reading` (a leitura: a coluna, o corpo de um texto, a lista de textos, os itens de pesquisa e a página Sobre), `plan` (a planta do Início), `sections` (as seções, as linhas de projeto e as listas) e `story` (a história do projeto). Parte do celular e cresce com `min-width`. O movimento "Traçado" fica em três arquivos: `page-change` (a troca de página, em todas as páginas), `motion-opening` (a abertura e os pulsos, só no Início) e `motion-scroll` (a barra de progresso e a revelação das seções). |
 | `src/scripts/` | O JavaScript que roda no navegador: `motion.ts`, o do movimento (ver "Movimento", abaixo). |
 | `public/fonts/` | As três fontes, servidas pelo próprio site. |
-| `src/assets/` | As imagens que as páginas importam: hoje, o avatar (ver "O avatar", abaixo). |
+| `src/assets/` | As imagens que as páginas importam: a foto da página Sobre. Também fica aqui o avatar, de onde sai o ícone do site (ver "A foto e o avatar", abaixo). |
 | `tools/avatar.py` | O script que desenha o avatar. |
 | `src/lib/config.ts` | A chave do lançamento (ver abaixo). |
 | `src/lib/languages.ts` | Os dois idiomas e o `lang` de cada um. |
@@ -177,6 +177,7 @@ Na prévia de verdade, o mesmo `curl` vale com o endereço dela.
 | `src/fontkit.d.ts` | Os tipos da parte do `fontkit` que o desenho das imagens usa; o pacote não traz os seus. |
 | `src/lib/share-image.ts` | As imagens de compartilhamento: quais existem, onde fica cada uma e o que cada uma diz. |
 | `src/lib/share-image-drawing.ts` | O desenho de uma imagem de compartilhamento, e o PNG. |
+| `src/lib/site-icon.ts` | O ícone do site: recorta o rosto do avatar e faz o PNG e o `.ico`. |
 | `src/lib/structured-data.ts` | Os dados estruturados: a pessoa do Início e o artigo de um texto. |
 | `tests/` | Os testes do site construído, os da issue de conferência e os do deploy. |
 | `scripts/check` | A conferência completa. |
@@ -364,7 +365,7 @@ Tudo o que o site diz fica em `src/content/`. Trocar uma frase, um estado ou uma
 
 | Pasta | O que guarda | Formato |
 |---|---|---|
-| `pages/` | As frases das páginas fixas: nomes do menu, descrições das páginas, rótulo, frase de apresentação, as frases do Início (blocos da planta, chamada do paper, links das seções), os nomes dos estados do projeto, dos tipos de texto e dos temas, as frases da página de um texto (a nota de tradução, "atualizado em"), as frases da página Pesquisa (os rótulos dos campos, o link do DOI, "disponível a pedido" e a legenda do diagrama), as frases da página Sobre (bio, texto alternativo do avatar, "hoje", formação e o título do contato) a descrição do "não encontrado" e as frases do layout comum. | `en.yaml` e `pt-br.yaml`, com as mesmas chaves. |
+| `pages/` | As frases das páginas fixas: nomes do menu, descrições das páginas, rótulo, frase de apresentação, as frases do Início (blocos da planta, chamada do paper, links das seções), os nomes dos estados do projeto, dos tipos de texto e dos temas, as frases da página de um texto (a nota de tradução, "atualizado em"), as frases da página Pesquisa (os rótulos dos campos, o link do DOI, "disponível a pedido" e a legenda do diagrama), as frases da página Sobre (bio, texto alternativo da foto, "hoje", formação e o título do contato) a descrição do "não encontrado" e as frases do layout comum. | `en.yaml` e `pt-br.yaml`, com as mesmas chaves. |
 | `texts/` | Os textos. | Uma pasta por texto: `text.yaml` e um `.md` por idioma. |
 | `projects/` | Os projetos e as histórias do projeto. | Uma pasta por projeto: `project.yaml`, `mark.svg` e a história do projeto em `en.md` e `pt-br.md`. |
 | `roles/` | Os cargos da experiência. | Um `.yaml` por cargo, com os dois idiomas dentro. |
@@ -551,23 +552,25 @@ Para tirar um cargo, apague o arquivo. O conteúdo de verdade segue a regra de c
 
 ### A página Sobre
 
-A página mostra, nesta ordem: a bio ao lado do avatar, a experiência, a formação e o contato. A bio e a linha da formação vêm de `about.bio` e `about.education`, nos dois arquivos de `src/content/pages/`. Os títulos das seções também vêm dali: o da experiência é `home.blocks.experienceCaption`, o mesmo do bloco do Início; o da formação é `about.educationTitle`; o do contato é `about.contact`.
+A página mostra, nesta ordem: a bio ao lado da foto, a experiência, a formação e o contato. A bio e a linha da formação vêm de `about.bio` e `about.education`, nos dois arquivos de `src/content/pages/`. Os títulos das seções também vêm dali: o da experiência é `home.blocks.experienceCaption`, o mesmo do bloco do Início; o da formação é `about.educationTitle`; o do contato é `about.contact`.
 
 O contato mostra os canais de `src/lib/contact.ts`, os mesmos do rodapé: são os únicos links da página que saem do site. A página não tem tabela de skills, telefone, e-mail pessoal nem PDF.
 
 As seções têm `id`: "disponível a pedido", na página Pesquisa, leva a `/about#contact`. Quem monta esses endereços é `aboutSectionPathOf`, em `src/lib/pages.ts`.
 
-### O avatar
+### A foto e o avatar
 
-O avatar é pixel art de 48 por 48 pixels, guardado ampliado seis vezes em `src/assets/avatar.png` (288 por 288). A página o importa (`import avatar from "../assets/avatar.png"`), e a construção copia o arquivo, sem mexer nele, para um endereço com o resumo do conteúdo no nome; a largura e a altura do HTML saem do próprio arquivo. O CSS o mostra em múltiplos inteiros de 48 (96 px no celular, 144 px a partir de 561 px), com `image-rendering: pixelated`.
+A foto da página Sobre é `src/assets/photo.jpg`, quadrada, de 640 por 640. A página a importa (`import photo from "../assets/photo.jpg"`), e a construção copia o arquivo, sem mexer nele, para um endereço com o resumo do conteúdo no nome; a largura e a altura do HTML saem do próprio arquivo. O texto alternativo é `about.photoAlt`.
 
-Quem desenha o arquivo é `tools/avatar.py`, que precisa do [Pillow](https://python-pillow.org):
+Para trocar a foto, ponha outra quadrada no mesmo lugar. O repo é público: antes, tire os metadados da câmera (local, data e aparelho).
+
+O avatar é pixel art de 48 por 48 pixels, guardado ampliado seis vezes em `src/assets/avatar.png` (288 por 288). Ele só serve para o ícone do site: a construção recorta o rosto e escreve `favicon.ico` e `icon.png`. Quem o desenha é `tools/avatar.py`, que precisa do [Pillow](https://python-pillow.org):
 
 ```sh
 python tools/avatar.py src/assets/avatar.png
 ```
 
-Para mudar o desenho, edite as formas do script e rode de novo. O texto alternativo é `about.avatarAlt`.
+Para mudar o desenho, edite as formas do script e rode de novo. Depois, confira o recorte (`FACE`, em `src/lib/site-icon.ts`) e veja o ícone numa aba.
 
 ### Mudar a ordem de uma lista
 
