@@ -96,8 +96,8 @@ about:
   name: About
   description: "Who Shaihan Buenos is: the bio, the experience as a software engineer, the education and the contact."
   bio: "I'm a software engineer at ADP Labs, in Porto Alegre, and my work goes beyond writing code: I analyze features, plan, implement and test. Over my career, I have worked on backend, frontend, mobile and technical leadership. Today I also guide AI agents with specifications and review what they deliver. In my own projects, I decide what to build, and I define the architecture and how each part is verified."
-  # The alternative text of the avatar.
-  avatarAlt: Pixel art avatar of Shaihan Buenos
+  # The alternative text of the photo.
+  photoAlt: Photo of Shaihan Buenos
   # The end of a period while the role is the current one.
   present: Present
   # The title of the section of the education, and the education in one line.

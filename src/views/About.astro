@@ -1,5 +1,5 @@
 ---
-import avatar from "../assets/avatar.png";
+import photo from "../assets/photo.jpg";
 import ContactLinks from "../components/ContactLinks.astro";
 import Period from "../components/Period.astro";
 import Reading from "../layouts/Reading.astro";
@@ -14,12 +14,7 @@ const phrases = pages[language];
 
 <Reading title={phrases.about.name} description={phrases.about.description}>
   <div class="about-bio">
-    <img
-      src={avatar.src}
-      alt={phrases.about.avatarAlt}
-      width={avatar.width}
-      height={avatar.height}
-    />
+    <img src={photo.src} alt={phrases.about.photoAlt} width={photo.width} height={photo.height} />
     <p>{phrases.about.bio}</p>
   </div>
 

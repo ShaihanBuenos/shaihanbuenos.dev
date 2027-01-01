@@ -158,7 +158,7 @@ As reservas são `"Helvetica Neue", Helvetica, Arial, sans-serif` nas duas prime
 
 | A partir de | O que muda |
 |---|---|
-| `561px` | Termo ao lado da resposta (coluna de 8.5rem), data e período em coluna própria, avatar ao lado da bio |
+| `561px` | Termo ao lado da resposta (coluna de 8.5rem), data e período em coluna própria, foto ao lado da bio |
 | `801px` | Seção em duas colunas (5fr e 8fr), topo da história em 8fr e 5fr, recuo de um módulo |
 | `1001px` | Planta de 26 por 16 no lugar da de 10 por 22, menu preso à grade, nome completo no botão de início |
 | `1251px` | O nome chega ao tamanho Display |
@@ -426,7 +426,7 @@ O TCC usa `thesis` no lugar de `paper`: um passo menor, sem autores e sem figura
 ### Bio e linha do tempo
 
 ```html
-<div class="about-bio"><img src="…" alt="…" width="288" height="288" /><p>…</p></div>
+<div class="about-bio"><img src="…" alt="…" width="640" height="640" /><p>…</p></div>
 
 <section class="about-section" id="experience">
   <h2>…</h2>
@@ -443,7 +443,7 @@ O TCC usa `thesis` no lugar de `paper`: um passo menor, sem autores e sem figura
 </section>
 ```
 
-O avatar é pixel art de 48 por 48. Mostre só em múltiplos inteiros: 96px no celular, 144px a partir de 561px.
+A foto tem um fio de 1.5px em tinta: 144px no celular, 176px a partir de 561px.
 
 ### Marca do projeto e diagrama
 

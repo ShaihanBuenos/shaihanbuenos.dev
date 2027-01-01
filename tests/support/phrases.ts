@@ -66,7 +66,7 @@ about:
   name: About
   description: Test description.
   bio: Test bio.
-  avatarAlt: Test avatar
+  photoAlt: Test photo
   present: test present
   educationTitle: Test education title
   education: Test education.

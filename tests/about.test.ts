@@ -28,7 +28,7 @@ async function examplePage(language: keyof typeof ABOUT): Promise<string> {
   return element(await readFile(`${root}dist/${ABOUT[language]}`, "utf8"), "main");
 }
 
-// What opens the page, before its sections: the bio and the avatar.
+// What opens the page, before its sections: the bio and the photo.
 function openingOf(page: string): string {
   return page.split(/<section\b/)[0] ?? "";
 }
@@ -95,8 +95,8 @@ test("the bio follows the content rules: no number, nothing that ages, no forbid
   }
 });
 
-// The avatar: what the <img> of the bio says in the HTML.
-function avatarOf(page: string) {
+// The photo: what the <img> of the bio says in the HTML.
+function photoOf(page: string) {
   const [image = ""] = openingOf(page).match(/<img\b[^>]*>/) ?? [];
   const attribute = (name: string) => image.match(new RegExp(`\\b${name}="([^"]*)"`))?.[1];
   return {
@@ -107,18 +107,18 @@ function avatarOf(page: string) {
   };
 }
 
-// Section 7.6 of the spec: the bio sits next to the pixel art avatar. The
-// avatar is the file src/assets/avatar.png, of 288 by 288 pixels, served by
-// the site itself.
-test("the bio has the avatar next to it, with alternative text, width and height, served from a file of the repo", async () => {
+// Section 7.6 of the spec: the bio sits next to the photo. The photo is
+// the file src/assets/photo.jpg, of 640 by 640 pixels, served by the site
+// itself.
+test("the bio has the photo next to it, with alternative text, width and height, served from a file of the repo", async () => {
   const alts = {
-    en: "Pixel art avatar of Shaihan Buenos",
-    pt: "Avatar de Shaihan Buenos em pixel art",
+    en: "Photo of Shaihan Buenos",
+    pt: "Foto de Shaihan Buenos",
   };
-  const file = await readFile(`${root}src/assets/avatar.png`);
+  const file = await readFile(`${root}src/assets/photo.jpg`);
   for (const language of ["en", "pt"] as const) {
-    const { src, ...avatar } = avatarOf(await examplePage(language));
-    assert.deepEqual(avatar, { alt: alts[language], width: "288", height: "288" }, language);
+    const { src, ...photo } = photoOf(await examplePage(language));
+    assert.deepEqual(photo, { alt: alts[language], width: "640", height: "640" }, language);
     assert.match(src, /^\/(?!\/)/, language);
     assert.deepEqual(await readFile(`${root}dist${src}`), file, language);
   }
@@ -329,7 +329,7 @@ test("the contact shows LinkedIn, GitHub and the e-mail of the site, and no othe
 });
 
 // Section 7.6 of the spec: no logo, no table of skills, no résumé in PDF, no
-// phone and no personal e-mail. The avatar is the only image of the page.
+// phone and no personal e-mail. The photo is the only image of the page.
 test("About has no logo, no table, no phone, no personal e-mail and no link to a PDF", async () => {
   for (const language of ["en", "pt"] as const) {
     const page = await examplePage(language);
@@ -481,14 +481,14 @@ describe("the experience comes from the content", { concurrency: true }, () => {
     }
   });
 
-  test("the bio, the titles of the sections, “Present”, the education and the alternative text of the avatar come from the phrases file", async () => {
+  test("the bio, the titles of the sections, “Present”, the education and the alternative text of the photo come from the phrases file", async () => {
     const page = await changedPage("en");
     assert.deepEqual(partsOf(page), {
       title: "About",
       bio: ["Test bio."],
       sections: ["Test experience caption", "Test education title", "Test contact"],
     });
-    assert.equal(avatarOf(page).alt, "Test avatar");
+    assert.equal(photoOf(page).alt, "Test photo");
     assert.deepEqual(
       timelineOf(page)
         .at(0)

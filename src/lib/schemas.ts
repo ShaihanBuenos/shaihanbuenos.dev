@@ -87,8 +87,8 @@ export const pagesSchema = z.strictObject({
   }),
   about: page.extend({
     bio: phrase,
-    // The alternative text of the avatar.
-    avatarAlt: phrase,
+    // The alternative text of the photo.
+    photoAlt: phrase,
     // The end of a period while the role is the current one: "Present".
     present: phrase,
     // The title of the section of the education, and the education in one line.
