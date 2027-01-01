@@ -966,21 +966,21 @@ describe("the structured data holds any title", () => {
   });
 });
 
-// ---------- launch day ----------
+// ---------- indexing ----------
 
-// On launch day the only change is the switch in src/lib/config.ts. A copy
-// of the site with the switch on shows what the day leaves behind.
-describe("on launch day", () => {
-  const launched = build({
-    write: { "../lib/config.ts": "export const INDEXABLE: boolean = true;\n" },
-  });
+// Search engines may index every page of the site, except "not found", which
+// answers at every address that does not exist.
+test('every page can be indexed, except "not found"', async () => {
+  const marked = [];
+  for (const file of await everyPage()) {
+    if (headOf(await built(file)).robots?.includes("noindex")) marked.push(file);
+  }
+  assert.deepEqual(marked, NOT_FOUND);
+});
 
-  test('every page can be indexed, except "not found"', async () => {
-    const site = await launched;
-    const marked = [];
-    for (const file of await everyPage()) {
-      if (headOf(await site.read(file)).robots?.includes("noindex")) marked.push(file);
-    }
-    assert.deepEqual(marked, NOT_FOUND);
-  });
+// The host (Cloudflare) reads the _headers file and sends what it says on
+// every file. The build only writes it to keep the whole site out.
+test("no header keeps the site out of search engines", async () => {
+  const files = await readdir(DIST_WITH_TEXTS);
+  assert.ok(!files.includes("_headers"));
 });

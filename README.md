@@ -1,6 +1,6 @@
 # shaihanbuenos.dev
 
-The source code of [shaihanbuenos.dev](https://shaihanbuenos.dev), the personal site of Shaihan Buenos. The site is not live yet.
+The source code of [shaihanbuenos.dev](https://shaihanbuenos.dev), the personal site of Shaihan Buenos.
 
 Static site in two languages: English at the root and Portuguese under `/pt-br`.
 
@@ -22,6 +22,6 @@ More in [`docs/desenvolvimento.md`](docs/desenvolvimento.md) (in Portuguese).
 - `src/pages/`: one file per address; Portuguese pages under `src/pages/pt-br/`
 - `src/layouts/`: the document shared by every page
 - `src/content/`: the content, in files; the fields of each collection are in `src/lib/schemas.ts`
-- `src/lib/`: languages, the launch switch, the feed and the checked content
+- `src/lib/`: languages, the indexing switch, the feed and the checked content
 - `tests/`: tests that run against the built site
 - `DESIGN.md`, `PRODUCT.md`, `GLOSSARY.md`: the design system, what the site is for and its vocabulary
