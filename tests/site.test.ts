@@ -322,21 +322,6 @@ test("nothing on the site is still an example", async () => {
   assert.deepEqual(examples, []);
 });
 
-// Until launch, nothing that is built may be indexed. The test looks at every
-// HTML file in dist/, so it also holds for the pages still to come.
-test("no built page can be indexed", async () => {
-  const files = (await readdir(DIST, { recursive: true })).filter((f) => f.endsWith(".html"));
-  assert.ok(files.length >= 16, `expected the pages of section 4, found ${files.length}`);
-
-  const indexable = [];
-  for (const file of files) {
-    const html = await readFile(`${DIST}/${file}`, "utf8");
-    const robots = html.match(/<meta[^>]*\bname="robots"[^>]*\bcontent="([^"]*)"/)?.[1] ?? "";
-    if (!robots.split(/\s*,\s*/).includes("noindex")) indexable.push(file);
-  }
-  assert.deepEqual(indexable, []);
-});
-
 // Each feed answers in its language. What a feed has inside is checked in
 // tests/discovery.test.ts.
 for (const { path, language } of [
@@ -351,10 +336,3 @@ for (const { path, language } of [
     assert.equal(xml.match(/<language>([^<]*)<\/language>/)?.[1]?.toLowerCase(), language);
   });
 }
-
-// Feeds and other files that are not HTML carry no <meta>. For them the host
-// (Cloudflare) reads the _headers file and sends the header on everything.
-test("what is not a page is also marked not to be indexed", async () => {
-  const headers = await readFile(`${DIST}/_headers`, "utf8");
-  assert.match(headers, /^\/\*\n[ \t]+X-Robots-Tag: noindex$/m);
-});

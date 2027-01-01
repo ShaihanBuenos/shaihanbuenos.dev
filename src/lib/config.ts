@@ -1,4 +1,3 @@
-// The single launch switch. While it is `false`, every page is marked so that
-// search engines do not index it. On launch day, change it to `true`: it is
-// the only change needed to allow indexing.
-export const INDEXABLE: boolean = false;
+// The indexing switch. While it is `true`, search engines may index the site.
+// With `false`, every page and every file is marked so that they do not.
+export const INDEXABLE: boolean = true;

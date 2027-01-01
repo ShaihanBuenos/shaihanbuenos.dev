@@ -39,8 +39,7 @@ test('"not found" is answered with the nearest 404 page', async () => {
   assert.equal(assets.not_found_handling, "404-page");
 });
 
-// Until launch the site lives only at *.workers.dev. Connecting the domain
-// belongs to launch day.
+// The domain is connected in the panel of Cloudflare, not in this file.
 test("the deploy connects no route and no domain", async () => {
   const config = await deployConfig();
   assert.equal(config.route, undefined);

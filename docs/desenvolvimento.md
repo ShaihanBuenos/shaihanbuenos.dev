@@ -40,7 +40,7 @@ npm test            # constrói o site do zero e roda os testes
 
 O `npm test` constrói o site duas vezes: em `dist/`, com o conteúdo do repo, como vai ao ar, e em `dist-with-texts/`, com os três textos de exemplo de `tests/fixtures/texts/`, que só existem para os testes. O que há para conferir num texto é conferido neles, então publicar um texto não muda teste nenhum.
 
-Os testes em `tests/` olham o site construído: sobem uma das pastas num servidor local e pedem cada endereço, como um visitante faria. Eles conferem que cada endereço responde no idioma certo e que nada pode ser indexado. Testes de uma função ficam ao lado dela, em `src/lib/<nome>.test.ts`.
+Os testes em `tests/` olham o site construído: sobem uma das pastas num servidor local e pedem cada endereço, como um visitante faria. Eles conferem que cada endereço responde no idioma certo. Testes de uma função ficam ao lado dela, em `src/lib/<nome>.test.ts`.
 
 Os testes do Início, em `tests/home.test.ts`, olham a página construída com o conteúdo do repo e a de uma cópia com o conteúdo trocado.
 
@@ -54,7 +54,7 @@ Os testes de Sobre, em `tests/about.test.ts`, olham a página Sobre: com o conte
 
 Os testes do movimento, em `tests/motion.test.ts`, olham as páginas, o CSS e o JavaScript construídos: o que é animado, o que sobra com o movimento reduzido e com o JavaScript desligado, onde cada parte do movimento existe e quanto JavaScript vai para o navegador. Quem lê o CSS construído é `tests/support/css.ts`. Ver "Movimento", abaixo.
 
-Os testes da descoberta, em `tests/discovery.test.ts`, olham os dois feeds, o `<head>` de cada página, as imagens de compartilhamento, o mapa do site e o `robots.txt`: com os textos de exemplo e em cópias com um texto criado, traduzido e revisado, e com a chave do lançamento ligada. Ver "Descoberta", abaixo.
+Os testes da descoberta, em `tests/discovery.test.ts`, olham os dois feeds, o `<head>` de cada página, as imagens de compartilhamento, o mapa do site e o `robots.txt`: com os textos de exemplo e em cópias com um texto criado, traduzido e revisado. Ver "Descoberta", abaixo.
 
 Os testes da issue de conferência, em `tests/check-issue.test.ts`, não olham o site: rodam `scripts/open-check-issue` com um `gh` falso, sem a rede, e leem o arquivo do workflow. Ver "A issue de conferência", abaixo.
 
@@ -88,7 +88,7 @@ Endereço da prévia: <https://shaihanbuenos-dev.shaihanbreg.workers.dev>
 
 Os dois comandos de cada linha, o branch de produção e as prévias dos outros branches são ajustes do painel, e não deste repo: ver "O que fica no painel", abaixo.
 
-Até o lançamento, esse endereço `*.workers.dev` é o único do site. O `wrangler.jsonc` não tem rota nem domínio: ligar `shaihanbuenos.dev` é do dia do lançamento.
+O site também responde em <https://shaihanbuenos.dev>, o endereço dele. O domínio é ligado no painel, na aba Domains do Worker, só para produção; o `wrangler.jsonc` não tem rota nem domínio. Toda página aponta para `shaihanbuenos.dev` como endereço canônico, também no `*.workers.dev`.
 
 ### O que o `wrangler.jsonc` diz
 
@@ -98,7 +98,7 @@ Até o lançamento, esse endereço `*.workers.dev` é o único do site. O `wrang
 - `previews`: o que a prévia de um branch tem de diferente. O bloco é vazio porque ela não precisa de nada além dos arquivos, mas o `wrangler preview` exige que ele exista.
 - `compatibility_date`: a data que fixa o comportamento da Cloudflare. Só muda de propósito.
 
-O arquivo `_headers` não fica no `wrangler.jsonc`: a construção o escreve em `dist/` (ver "Não indexar até o lançamento", abaixo), e a Cloudflare o lê de lá.
+O arquivo `_headers` não fica no `wrangler.jsonc`: a construção o escreve em `dist/` só quando o site não pode ser indexado (ver "A indexação", abaixo), e a Cloudflare o lê de lá.
 
 ### O que fica no painel
 
@@ -121,7 +121,7 @@ A Cloudflare instala as dependências sozinha, pelo `package-lock.json`, antes d
 
 Faça o push do branch. A Cloudflare constrói e publica, e deixa o endereço num comentário no PR do branch. O estado de cada construção aparece como uma conferência (check) do commit no GitHub, e o painel mostra as prévias na página do Worker. O endereço tem a forma `<branch>-shaihanbuenos-dev.<subdomínio>.workers.dev` e sempre mostra o último push do branch.
 
-A prévia de um branch é pública: quem tem o endereço abre. A Cloudflare manda `X-Robots-Tag: noindex` por conta própria nos endereços de prévia em `*.workers.dev`, e o `_headers` do site manda o mesmo cabeçalho em todos os endereços.
+A prévia de um branch é pública: quem tem o endereço abre. A Cloudflare manda `X-Robots-Tag: noindex` por conta própria nos endereços de prévia em `*.workers.dev`.
 
 Uma prévia não some sozinha quando o branch é apagado. No plano gratuito, a Cloudflare guarda até 100 por Worker e, no limite, apaga a que está há mais tempo sem push. Para apagar uma à mão: `npx wrangler preview delete --name <branch>`, com a conta já ligada (`npx wrangler login`).
 
@@ -135,10 +135,10 @@ npx wrangler dev                 # serve dist/ como a Cloudflare, em http://loca
 npx wrangler deploy --dry-run    # lê a configuração e a pasta, sem publicar
 ```
 
-Com o `wrangler dev` rodando, confira o cabeçalho e o "não encontrado" nos dois idiomas:
+Com o `wrangler dev` rodando, confira o "não encontrado" nos dois idiomas:
 
 ```sh
-curl -sI http://localhost:8787/rss.xml | grep -i x-robots-tag
+curl -s http://localhost:8787/nao-existe | grep -o '<h1[^>]*>[^<]*'
 curl -s http://localhost:8787/pt-br/nao-existe | grep -o '<h1[^>]*>[^<]*'
 ```
 
@@ -161,7 +161,7 @@ Na prévia de verdade, o mesmo `curl` vale com o endereço dela.
 | `public/fonts/` | As três fontes, servidas pelo próprio site. |
 | `src/assets/` | As imagens que as páginas importam: a foto da página Sobre. Também fica aqui o avatar, de onde sai o ícone do site (ver "A foto e o avatar", abaixo). |
 | `tools/avatar.py` | O script que desenha o avatar. |
-| `src/lib/config.ts` | A chave do lançamento (ver abaixo). |
+| `src/lib/config.ts` | A chave da indexação (ver "A indexação", abaixo). |
 | `src/lib/languages.ts` | Os dois idiomas e o `lang` de cada um. |
 | `src/lib/pages.ts` | Os endereços das páginas fixas nos dois idiomas, o equivalente de cada página, para o botão de idioma e para o hreflang, os endereços de uma história do projeto, de um texto, de um item de pesquisa e de uma seção da página Sobre, o equivalente de um texto e o endereço absoluto de um caminho (`addressOf`). |
 | `src/lib/project-story.ts` | A estrutura do corpo de uma história do projeto: transforma o Markdown nas seções da página e barra o corpo fora do formato. |
@@ -200,20 +200,20 @@ Cada versão de um texto tem um endereço só, sob o prefixo do seu idioma e com
 
 O "não encontrado" tem uma página por idioma: `404.html` na raiz e `pt-br/404.html`. Quem escolhe qual mostrar é a hospedagem. Na Cloudflare, quem pede isso é a opção que procura o `404.html` mais próximo do endereço pedido (`not_found_handling`, com o valor `404-page`), no `wrangler.jsonc`. Rodando com `npm run dev`, a página em português já aparece para endereços sob `/pt-br`.
 
-## Não indexar até o lançamento
+## A indexação
 
-Até o lançamento, nada do site pode ser indexado. A construção faz duas coisas:
+O site pode ser indexado desde o lançamento. Quem manda nisso é uma chave só, em `src/lib/config.ts`:
+
+```ts
+export const INDEXABLE: boolean = true;
+```
+
+Com `false`, a construção tira o site inteiro dos buscadores de dois jeitos:
 
 - toda página sai com `<meta name="robots" content="noindex">`;
 - a pasta `dist/` ganha um arquivo `_headers`, que a Cloudflare lê para mandar o cabeçalho `X-Robots-Tag: noindex` em todos os arquivos, inclusive nos feeds.
 
-Quem manda nas duas é uma chave só, em `src/lib/config.ts`:
-
-```ts
-export const INDEXABLE: boolean = false;
-```
-
-No dia do lançamento, troque para `true`. Os dois testes de não indexar, em `tests/site.test.ts`, passam a falhar e saem junto. O "não encontrado" continua marcado para não ser indexado depois do lançamento. O que mais muda nesse dia está em "Descoberta", abaixo.
+O "não encontrado" é sempre marcado para não ser indexado.
 
 ## Descoberta
 
@@ -241,7 +241,7 @@ npm run build
 curl -s https://validator.w3.org/feed/check.cgi --data-urlencode "rawdata@dist/rss.xml" --data-urlencode "manual=1" --data-urlencode "output=soap12"
 ```
 
-A resposta traz `<m:validity>true</m:validity>` quando o feed segue o formato. O aviso "Self reference doesn't match document location" é esperado enquanto o feed é colado, e não buscado no endereço dele; depois do lançamento, valide pelo endereço. Os testes conferem a estrutura a cada `npm test`, mas não substituem o validador.
+A resposta traz `<m:validity>true</m:validity>` quando o feed segue o formato. O aviso "Self reference doesn't match document location" é esperado enquanto o feed é colado, e não buscado no endereço dele. Os testes conferem a estrutura a cada `npm test`, mas não substituem o validador.
 
 ### O título, a descrição e os endereços de cada página
 
@@ -292,18 +292,17 @@ Para mudar o desenho, edite `share-image-drawing.ts`: as medidas estão em pixel
 
 - **Mapa do site:** `/sitemap.xml`, montado em `src/pages/sitemap.xml.ts` com as páginas fixas de `src/lib/pages.ts` e os projetos e os textos de `content()`. Lista todas as páginas dos dois idiomas pelo endereço canônico, menos o "não encontrado". Um texto e uma história do projeto levam a data da última mudança. Um teste confere que a lista é igual à das páginas construídas: uma página nova que não entrar no mapa faz o teste falhar.
 - **Dados estruturados:** em JSON-LD, montados em `src/lib/structured-data.ts` e postos no `<head>` por `StructuredData.astro`. O Início tem os de pessoa (`Person`): o nome, o rótulo, a frase de apresentação e os canais do contato. Cada texto tem os de artigo (`Article`): o título, o resumo de uma linha, as datas, o tipo de texto, os temas, o idioma e a imagem de compartilhamento.
-- **Robôs:** `/robots.txt` libera todos os robôs, inclusive os de IA, e aponta para o mapa do site. O site não tem `llms.txt`. Até o lançamento, quem segura a indexação é a marca de não indexar, e não o `robots.txt`: o robô precisa poder ler a página para ver a marca.
+- **Robôs:** `/robots.txt` libera todos os robôs, inclusive os de IA, e aponta para o mapa do site. O site não tem `llms.txt`. Se um dia o site não puder ser indexado, quem segura é a marca de não indexar, e não o `robots.txt`: o robô precisa poder ler a página para ver a marca.
 
 O bloco de JSON-LD é uma lista de um item só (`[{...}]`). Os testes do movimento rodam todos os `<script>` do Início como JavaScript e somam o tamanho deles no teto de 6 kB; a lista é JSON-LD válido e também é lida sem erro nesses testes. Os dados de pessoa ocupam cerca de 0,6 kB desse teto, embora o navegador não os rode.
 
-### O que muda no dia do lançamento
+### Conferir com ferramentas de fora
 
-1. Troque `INDEXABLE` para `true` em `src/lib/config.ts` e tire os dois testes de não indexar de `tests/site.test.ts`. O teste "on launch day", em `tests/discovery.test.ts`, já confere uma cópia do site com a chave ligada.
-2. Com o domínio apontando para o site, valide os dois feeds pelo endereço, no validador do W3C.
-3. Cole o endereço de uma página de cada tipo num depurador de cartões (o do LinkedIn, por exemplo) e confira a imagem de compartilhamento. Até o lançamento, o `og:image` aponta para `https://shaihanbuenos.dev`, que ainda não responde: na prévia, a imagem só abre pelo endereço da própria prévia.
-4. Envie `https://shaihanbuenos.dev/sitemap.xml` ao Google Search Console e ao Bing Webmaster Tools.
+- Os dois feeds, pelo endereço, no validador do W3C.
+- Uma página de cada tipo num depurador de cartões (o do LinkedIn, por exemplo), para ver a imagem de compartilhamento.
+- O mapa do site, `https://shaihanbuenos.dev/sitemap.xml`, no Google Search Console e no Bing Webmaster Tools.
 
-O Cloudflare Web Analytics também entra nesse dia, e é da issue do lançamento.
+O Cloudflare Web Analytics é ligado no painel: a Cloudflare põe o script dele nas páginas do domínio, e por isso o HTML no ar tem uma linha a mais do que o da construção.
 
 ## Movimento
 
