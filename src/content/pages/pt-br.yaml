@@ -95,7 +95,7 @@ research:
 about:
   name: Sobre
   description: "Quem é Shaihan Buenos: a bio, a experiência como engenheiro de software, a formação e o contato."
-  bio: "Sou engenheiro de software na ADP Labs, em Porto Alegre, onde analiso funcionalidades e as implemento, do código aos testes. Meu foco é o backend: microsserviços em Java e Spring Boot, com atenção ao desempenho e aos contratos entre os serviços. Também já trabalhei com frontend, principalmente em TypeScript com Stencil. Nos meus projetos, decido o que construir e a arquitetura, e uso agentes de IA guiados por especificação como ferramenta."
+  bio: "Sou engenheiro de software na ADP Labs, em Porto Alegre, e meu trabalho vai além de escrever código: analiso funcionalidades, planejo, implemento e testo. Ao longo da carreira, passei por backend, frontend, mobile e liderança técnica. Hoje também oriento agentes de IA com especificações e reviso o que eles entregam. Nos meus projetos, decido o que construir, defino a arquitetura e como cada parte é verificada."
   # The alternative text of the avatar.
   avatarAlt: Avatar de Shaihan Buenos em pixel art
   # The end of a period while the role is the current one.
