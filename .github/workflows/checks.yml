@@ -1,0 +1,40 @@
+# Runs scripts/check on every pull request and on master. Cloudflare builds
+# and publishes the site without running the tests, so a rule of the repo asks
+# for this check before a merge. See "No GitHub" in docs/desenvolvimento.md.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+# A new push to a pull request makes the run of the one before it useless.
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    # The rule of the repo asks for the check by this name.
+    name: All checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run every check
+        run: scripts/check
+        env:
+          # The list of forbidden words is only on the machine of the owner.
+          SKIP_FORBIDDEN_WORDS: "true"
+      - name: Say what was not checked
+        run: echo "::notice title=Forbidden words not checked::The list is not in the repo. Run scripts/check on the machine that has it."

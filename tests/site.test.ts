@@ -6,7 +6,7 @@ import { readdir, readFile } from "node:fs/promises";
 import { after, before, test } from "node:test";
 import { preview } from "astro";
 import { DIST, DIST_WITH_TEXTS } from "./support/dist.ts";
-import { PLACEHOLDER, forbiddenWordsIn } from "./support/rules.ts";
+import { FORBIDDEN_WORDS_SKIPPED, PLACEHOLDER, forbiddenWordsIn } from "./support/rules.ts";
 
 const root = new URL("..", import.meta.url).pathname;
 
@@ -308,6 +308,17 @@ test("no page and no feed has a word the story of Betô leaves out", async () =>
     assert.deepEqual(forbiddenWordsIn(written, "beto"), [], file);
   }
 });
+
+// Every test that looks for forbidden words needs the list. Where it is left
+// out on purpose, this test shows as skipped, so that nobody takes the words
+// as checked.
+test(
+  "the list of forbidden words is here, so the words are checked",
+  { skip: FORBIDDEN_WORDS_SKIPPED && "the list is only on the machine of the owner" },
+  () => {
+    assert.deepEqual(forbiddenWordsIn("a text with nothing to hide", "beto"), []);
+  },
+);
 
 // The made-up content of the construction carries a mark, "[Example]", and
 // none of it goes to the visitors.
