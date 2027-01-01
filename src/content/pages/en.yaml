@@ -23,7 +23,7 @@ home:
     methodCaption: Project method
     method: Agents guided by specs
     experienceCaption: Experience
-    experience: From analysis to code
+    experience: Analysis to code
   # The end of the experience while the current role has none.
   today: today
   # The paper callout: one plain sentence, without numbers.
