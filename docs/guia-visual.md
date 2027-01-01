@@ -203,6 +203,7 @@ A marcação abaixo é o HTML que sai na página, resumido. Os textos do site n�
 | [Item de pesquisa](#item-de-pesquisa) | `.research-item` | `reading.css` | `views/Research.astro` |
 | [Bio e linha do tempo](#bio-e-linha-do-tempo) | `.about-bio`, `.company`, `.roles` | `reading.css` | `views/About.astro` |
 | [Marca do projeto e diagrama](#marca-do-projeto-e-diagrama) | `.mark`, `figure` | `sections.css`, `story.css`, `reading.css` | `src/content/` |
+| [Ícone do site](#ícone-do-site) | não se aplica | não se aplica | `lib/site-icon.ts` |
 | [Imagem de compartilhamento](#imagem-de-compartilhamento) | não se aplica | não se aplica | `lib/share-image-drawing.ts` |
 
 ### Moldura
@@ -459,6 +460,10 @@ O avatar é pixel art de 48 por 48. Mostre só em múltiplos inteiros: 96px no c
 - fundo de folha e caixas nas cores de camada, com fio de 1.5;
 - rótulo técnico em mono de 11 a 12, nome em texto 600 de 14 a 16, detalhe em texto de 13 a 13.5;
 - a figura ganha a moldura de 1.5px pelo CSS.
+
+### Ícone do site
+
+O rosto do avatar, em `/favicon.ico` (32 por 32) e `/icon.png` (192 por 192). A construção recorta os dois de `src/assets/avatar.png`.
 
 ### Imagem de compartilhamento
 

@@ -348,6 +348,9 @@ O retângulo opaco do nome: fundo de chão, fio de 1.5px, o nome em Display, o r
 - **Lista de contato:** os mesmos contatos do rodapé, com as mesmas regras, numa fileira que quebra de linha.
 - **Diagrama de página:** desenhado primeiro para o celular, em 400 de largura, e não cresce além disso no computador.
 
+### Ícone do site
+O rosto do avatar, na aba do navegador, nos favoritos e na tela inicial do celular. É o quadrado de 32 por 32 do pixel art, sobre a safira do próprio avatar, e só aparece em múltiplos inteiros dele (32 e 192), com pixels nítidos. O avatar inteiro não se lê no tamanho de uma aba.
+
 ### Imagem de compartilhamento
 A imagem do cartão quando um endereço do site é colado numa rede social ou numa conversa. É uma página pequena do site, de 1200 por 630, gerada na construção: as medidas são as do CSS numa página de 600 por 315, em dobro.
 - **Base, nas três:** o chão por fora, a folha por dentro da moldura de um fio (1.5px), a fileira de dentes embaixo, e `shaihanbuenos.dev` em legenda (Martian Mono, caixa alta) no canto inferior esquerdo. O recuo lateral é de um módulo.

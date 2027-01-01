@@ -150,7 +150,7 @@ Na prévia de verdade, o mesmo `curl` vale com o endereço dela.
 |---|---|
 | `wrangler.jsonc` | A configuração do deploy na Cloudflare (ver "Deploy", acima). |
 | `astro.config.ts` | A configuração do Astro: endereço do site, idiomas, formato da saída e o arquivo `_headers`. |
-| `src/pages/` | Um arquivo por endereço. As páginas em inglês ficam na raiz. `projects/[project].astro` gera uma página por pasta de projeto, e `writing/[text].astro`, uma página por texto que tem versão em inglês. Também ficam aqui os arquivos que não são páginas: os feeds (`rss.xml.ts`), o mapa do site (`sitemap.xml.ts`), o `robots.txt.ts` e as imagens de compartilhamento (`share/[...image].png.ts`). |
+| `src/pages/` | Um arquivo por endereço. As páginas em inglês ficam na raiz. `projects/[project].astro` gera uma página por pasta de projeto, e `writing/[text].astro`, uma página por texto que tem versão em inglês. Também ficam aqui os arquivos que não são páginas: os feeds (`rss.xml.ts`), o mapa do site (`sitemap.xml.ts`), o `robots.txt.ts`, o ícone do site (`favicon.ico.ts` e `icon.png.ts`) e as imagens de compartilhamento (`share/[...image].png.ts`). |
 | `src/pages/pt-br/` | As páginas em português. `textos/[text].astro` gera uma página por texto que tem versão em português. |
 | `src/layouts/Base.astro` | O layout comum a todas as páginas: a moldura, o menu, o botão de idioma, o rodapé e a troca de página. Ele monta o `<head>` de toda página: o título da aba, a descrição, o endereço canônico, o hreflang, o feed do idioma e a imagem de compartilhamento (ver "Descoberta", abaixo). O slot `head` recebe o que uma página acrescenta ao `<head>`: o movimento, nas páginas que têm, e os dados estruturados. |
 | `src/layouts/Reading.astro` | A coluna de leitura simples: o título e, abaixo dele, o que a página puser. É a da lista de textos, da página de um texto, da página Pesquisa, da página Sobre e do "não encontrado". |
@@ -177,6 +177,7 @@ Na prévia de verdade, o mesmo `curl` vale com o endereço dela.
 | `src/fontkit.d.ts` | Os tipos da parte do `fontkit` que o desenho das imagens usa; o pacote não traz os seus. |
 | `src/lib/share-image.ts` | As imagens de compartilhamento: quais existem, onde fica cada uma e o que cada uma diz. |
 | `src/lib/share-image-drawing.ts` | O desenho de uma imagem de compartilhamento, e o PNG. |
+| `src/lib/site-icon.ts` | O ícone do site: recorta o rosto do avatar e faz o PNG e o `.ico`. |
 | `src/lib/structured-data.ts` | Os dados estruturados: a pessoa do Início e o artigo de um texto. |
 | `tests/` | Os testes do site construído, os da issue de conferência e os do deploy. |
 | `scripts/check` | A conferência completa. |
@@ -568,6 +569,8 @@ python tools/avatar.py src/assets/avatar.png
 ```
 
 Para mudar o desenho, edite as formas do script e rode de novo. O texto alternativo é `about.avatarAlt`.
+
+O ícone do site sai do mesmo arquivo: a construção recorta o rosto e escreve `favicon.ico` e `icon.png`. Se o avatar mudar, confira o recorte (`FACE`, em `src/lib/site-icon.ts`) e veja o ícone numa aba. Uma foto no lugar do pixel art pede outro recorte e outro jeito de reduzir.
 
 ### Mudar a ordem de uma lista
 

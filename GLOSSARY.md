@@ -192,6 +192,11 @@ A frase que buscadores e redes sociais mostram de uma página fixa ou de uma his
 _Evitar_: meta description, resumo (é dos textos)
 _No código_: page description (`description`)
 
+**Ícone do site**:
+O rosto do avatar, que o navegador mostra na aba, nos favoritos e na tela inicial do celular.
+_Evitar_: favicon, logo
+_No código_: site icon
+
 **Imagem de compartilhamento**:
 A imagem que aparece no cartão quando alguém cola um endereço do site numa rede social ou numa conversa.
 _Evitar_: OG image, capa, thumbnail
